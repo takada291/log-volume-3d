@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>丸太材積</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#5d4037">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="丸太材積">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- ONNX Runtime Web v1.31.1 (ローカル同梱 / WebGPU + WASM 自動切替) -->
+    <script src="./ort-webgpu/ort.webgpu.min.js"></script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WXBP6CPKLP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WXBP6CPKLP');
+    </script>
+
+    <style>
+        body { font-family: -apple-system, sans-serif; padding: 10px; background: #fdf5e6; color: #333; margin: 0; padding-bottom: 40px; }
+        .card { background: white; padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 14px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #8b4513; padding-bottom: 6px; margin-bottom: 10px; gap: 6px; }
+        h2 { margin: 0; font-size: 1.08em; color: #5d4037; }
+        h3 { margin: 0 0 8px 0; font-size: 0.96em; color: #5d4037; }
+
+        .badge { font-size: 0.72em; background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; padding: 3px 8px; border-radius: 99px; font-weight: bold; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+        .badge.gpu-on { background: #fff3e0; color: #e65100; border-color: #ffb74d; }
+        .badge.wasm-on { background: #e8f5e9; color: #2e7d32; border-color: #a5d6a7; }
+
+        .hint { font-size: 0.82em; color: #5d4037; background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.45; }
+        #statusText { font-weight: bold; font-size: 0.9em; color: #1565c0; text-align: center; margin: 8px 0; line-height: 1.4; }
+
+        .btn { display: block; width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.98rem; color: white; cursor: pointer; text-align: center; box-sizing: border-box; touch-action: manipulation; }
+        .btn-blue { background: #1565c0; }
+        .btn-cyan { background: #0288d1; }
+        .btn-green { background: #2e7d32; }
+        .btn-orange { background: #e65100; }
+        .btn-teal { background: #00897b; }
+        .btn:disabled { background: #bdbdbd !important; cursor: not-allowed; }
+
+        .slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .slot-box { border: 2px dashed #bcaaa4; border-radius: 10px; padding: 8px; background: #fafafa; text-align: center; }
+        .slot-box.ready { border-style: solid; border-color: #4caf50; background: #f1f8e9; }
+        .slot-title { font-weight: bold; font-size: 0.88em; color: #5d4037; margin-bottom: 6px; }
+        .slot-btns { display: flex; gap: 5px; margin-bottom: 6px; }
+        .slot-btn { flex: 1; padding: 8px 4px; border-radius: 6px; font-size: 0.82em; font-weight: bold; color: #fff; cursor: pointer; display: block; text-align: center; }
+        .slot-meta { font-size: 0.78em; color: #555; min-height: 1.3em; }
+
+        .canvas-wrap { width: 100%; background: #111; border-radius: 8px; overflow: hidden; margin-top: 6px; border: 1px solid #ccc; }
+        canvas { display: block; width: 100%; height: auto; }
+
+        .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+        .metric { background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px; text-align: center; }
+        .metric.highlight { background: #e8f5e9; border: 2px solid #4caf50; grid-column: 1 / -1; }
+        .metric-label { font-size: 0.75em; color: #666; }
+        .metric-val { font-size: 1.35em; font-weight: bold; color: #333; margin-top: 2px; }
+        .metric.highlight .metric-val { font-size: 1.65em; color: #1b5e20; }
+
+        .param-table { width: 100%; border-collapse: collapse; font-size: 0.82em; margin-bottom: 10px; }
+        .param-table th, .param-table td { border: 1px solid #e0d6cf; padding: 6px; text-align: center; }
+        .param-table th { background: #efebe9; color: #5d4037; }
+
+        .mode-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+        .tab-btn { flex: 1; padding: 9px 4px; border: 2px solid #bcaaa4; border-radius: 8px; background: #fff; color: #5d4037; font-weight: bold; font-size: 0.84em; cursor: pointer; touch-action: manipulation; }
+        .tab-btn.active { background: #5d4037; color: #fff; border-color: #5d4037; }
+
+        .legend { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; font-size: 0.78em; margin: 6px 0 8px; color: #444; }
+        .legend-item { display: flex; align-items: center; gap: 4px; }
+        .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid #333; }
+
+        .option-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; background: #f3e5f5; border: 1px solid #ce93d8; padding: 8px 10px; border-radius: 8px; font-size: 0.85em; }
+        .option-row select { padding: 6px 8px; border-radius: 6px; border: 1px solid #ab47bc; font-weight: bold; font-size: 0.92em; background: #fff; }
+
+        .license-note { text-align: center; font-size: 0.72em; color: #8d6e63; margin-top: 6px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.1 星座実験</span></h2>
+        <span class="badge" id="backendBadge">⚡ WebGPU対応 ⇄</span>
+    </div>
+
+    <div class="hint">
+        <b>🧪 星座マッチング検証：</b>左右に <b>3〜4割重なる2枚</b> の写真を選ぶと、YOLOX-Sの検出座標だけで重複丸太を自動判定・除外します（多め検出15%固定）。
+    </div>
+
+    <!-- 2枚の写真スロット -->
+    <div class="slot-grid">
+        <div class="slot-box" id="slotBox1">
+            <div class="slot-title">① 1枚目（左エリア）</div>
+            <div class="slot-btns">
+                <label class="slot-btn btn-blue">📸 撮影
+                    <input type="file" id="inputCam1" accept="image/*" capture="environment" style="display:none;">
+                </label>
+                <label class="slot-btn btn-cyan">🖼️ 選択
+                    <input type="file" id="inputFile1" accept="image/*" style="display:none;">
+                </label>
+            </div>
+            <div class="slot-meta" id="meta1">未選択</div>
+        </div>
+
+        <div class="slot-box" id="slotBox2">
+            <div class="slot-title">② 2枚目（右エリア）</div>
+            <div class="slot-btns">
+                <label class="slot-btn btn-blue">📸 撮影
+                    <input type="file" id="inputCam2" accept="image/*" capture="environment" style="display:none;">
+                </label>
+                <label class="slot-btn btn-cyan">🖼️ 選択
+                    <input type="file" id="inputFile2" accept="image/*" style="display:none;">
+                </label>
+            </div>
+            <div class="slot-meta" id="meta2">未選択</div>
+        </div>
+    </div>
+
+    <!-- 一致判定の許容度（実験用） -->
+    <div class="option-row">
+        <span style="font-weight:bold; color:#4a148c;">🔭 星座照合の許容幅</span>
+        <select id="matchTolerance" onchange="if(photo1.boxes.length && photo2.boxes.length) runMatchingAndRender();">
+            <option value="0.65">厳しめ（高精度向け）</option>
+            <option value="0.80" selected>標準（推奨）</option>
+            <option value="1.05">広め（手ブレ・距離差あり）</option>
+        </select>
+    </div>
+
+    <button class="btn btn-green" id="btnRunMatch" onclick="runAllExperiment()" disabled>⚡ 2枚を検知して星座マッチングを実行</button>
+    <div id="statusText">1枚目と2枚目の重ね撮り写真を読み込んでください</div>
+</div>
+
+<!-- 結果サマリー＆全天の星座マップ -->
+<div class="card" id="resultCard" style="display:none;">
+    <h3>📊 マッチング結果</h3>
+
+    <div class="summary-grid">
+        <div class="metric highlight">
+            <div class="metric-label">重複除外後の合計本数（1枚目 ＋ 2枚目新規）</div>
+            <div class="metric-val"><span id="resMergedTotal">0</span> 本</div>
+        </div>
+        <div class="metric">
+            <div class="metric-label">1枚目 検知</div>
+            <div class="metric-val"><span id="resCount1">0</span> 本</div>
+        </div>
+        <div class="metric">
+            <div class="metric-label">2枚目 検知（新規 / 重複）</div>
+            <div class="metric-val" style="font-size:1.1em;">
+                <span id="resCount2">0</span> 本
+                <div style="font-size:0.72em; color:#555;">新規 <b id="resNew2" style="color:#2e7d32;">0</b> / 重複 <b id="resDup2" style="color:#c62828;">0</b></div>
+            </div>
+        </div>
+    </div>
+
+    <table class="param-table">
+        <thead>
+            <tr>
+                <th>一致ペア</th>
+                <th>横ズレ</th>
+                <th>縦ズレ</th>
+                <th>傾き</th>
+                <th>縮尺比</th>
+                <th>平均誤差</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="pPairs">-</td>
+                <td id="pDx">-</td>
+                <td id="pDy">-</td>
+                <td id="pRot">-</td>
+                <td id="pScale">-</td>
+                <td id="pErr">-</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 全天の星座マップ ⇄ 自動合成写真 の切替 -->
+    <div class="mode-tabs">
+        <button type="button" class="tab-btn active" id="tabConstellation" onclick="setMergedViewMode('constellation')">🌌 全天の星座マップ</button>
+        <button type="button" class="tab-btn" id="tabOverlay" onclick="setMergedViewMode('overlay')">🖼️ 座標ベース合成写真</button>
+    </div>
+
+    <div class="legend" id="mergedLegend">
+        <span class="legend-item"><span class="dot" style="background:#39ff14;"></span>1枚目のみ</span>
+        <span class="legend-item"><span class="dot" style="background:#00e5ff;"></span>重複一致（ペア）</span>
+        <span class="legend-item"><span class="dot" style="background:#ffea00;"></span>2枚目 新規加算</span>
+    </div>
+
+    <div class="canvas-wrap">
+        <canvas id="mergedCanvas"></canvas>
+    </div>
+</div>
+
+<!-- 個別確認（1枚目・2枚目の枠色分け） -->
+<div class="card" id="detailCard" style="display:none;">
+    <h3>🔍 個別判定の確認（ペア番号で照合チェック）</h3>
+    <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:#00e5ff;"></span>一致ペア</span>
+        <span class="legend-item"><span class="dot" style="background:#9e9e9e;"></span>重複除外（2枚目）</span>
+        <span class="legend-item"><span class="dot" style="background:#39ff14;"></span>加算対象</span>
+    </div>
+
+    <div style="font-weight:bold; font-size:0.84em; color:#5d4037; margin-top:6px;">① 1枚目（左エリア）</div>
+    <div class="canvas-wrap"><canvas id="canvas1"></canvas></div>
+
+    <div style="font-weight:bold; font-size:0.84em; color:#5d4037; margin-top:12px;">② 2枚目（右エリア：グレー枠が重複除外）</div>
+    <div class="canvas-wrap"><canvas id="canvas2"></canvas></div>
+</div>
+
+<div class="license-note">ONNX Runtime Web v1.31.1 (MIT) / YOLOX-S Custom Model v47 (Apache-2.0)</div>
+
+<script>
+    // ==========================================
+    // YOLOX-S ONNX 推論設定（WebGPU優先 + WASM自動退避 / 15%多め固定）
+    // ==========================================
+    const ONNX_MODEL_PARTS = [
+        './yolox_s_log.onnx.part1',
+        './yolox_s_log.onnx.part2'
+    ];
+    const WASM_PARTS = [
+        './ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm.part1',
+        './ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm.part2'
+    ];
+    const ORT_MJS_PATH = './ort-webgpu/ort-wasm-simd-threaded.asyncify.mjs';
+    const MODEL_CACHE_NAME = 'log-volume-3d-yolox-v47';
+    const WASM_CACHE_NAME = 'log-volume-3d-ort-webgpu-v1.31.1-asyncify';
+    const BACKEND_PREF_KEY = 'ort_backend_pref_v1';
+
+    const MODEL_INPUT_SIZE = 640;
+    const CONF_THRESHOLD = 0.15;
+    const IOU_THRESHOLD = 0.50;
+    const MAX_OBJECTS = 2000;
+
+    const statusText = document.getElementById('statusText');
+    const backendBadge = document.getElementById('backendBadge');
+    const btnRunMatch = document.getElementById('btnRunMatch');
+
+    // バックエンド状態
+    let ortSession = null;
+    let activeBackend = null; // 'webgpu' | 'wasm' | null
+    let forceWasmFallback = (localStorage.getItem(BACKEND_PREF_KEY) === 'wasm');
+    let webgpuVerifiedOk = false;
+    let webgpuErrorReason = forceWasmFallback ? 'この端末はWASM固定で稼働中' : '';
+    let wasmBlobUrl = null;
+    let prepCanvas = null;
+
+    // 2枚の写真データ
+    const photo1 = { canvas: null, w: 0, h: 0, boxes: [], sec: 0 };
+    const photo2 = { canvas: null, w: 0, h: 0, boxes: [], sec: 0 };
+    let lastMatchResult = null;
+    let mergedViewMode = 'constellation'; // 'constellation' | 'overlay'
+
+    window.addEventListener('load', () => {
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+                .then(reg => reg.update())
+                .catch(err => console.log('SW fail', err));
+        }
+        updateBackendBadge();
+    });
+
+    function updateBackendBadge() {
+        if (activeBackend === 'webgpu') {
+            backendBadge.innerText = '⚡ WebGPU ⇄';
+            backendBadge.className = 'badge gpu-on';
+            backendBadge.onclick = toggleBackendPreference;
+        } else if (activeBackend === 'wasm') {
+            backendBadge.innerText = '🐢 WASM ⇄';
+            backendBadge.className = 'badge wasm-on';
+            backendBadge.onclick = toggleBackendPreference;
+        } else {
+            backendBadge.innerText = forceWasmFallback ? '🐢 WASM固定 ⇄' : '⚡ WebGPU対応 ⇄';
+            backendBadge.className = forceWasmFallback ? 'badge wasm-on' : 'badge';
+            backendBadge.onclick = toggleBackendPreference;
+        }
+    }
+
+    async function releaseCurrentSession() {
+        if (ortSession) {
+            try {
+                if (typeof ortSession.release === 'function') await ortSession.release();
+            } catch (e) {}
+            ortSession = null;
+        }
+        activeBackend = null;
+        updateBackendBadge();
+    }
+
+    async function toggleBackendPreference() {
+        const isCurrentlyWasm = (activeBackend === 'wasm') || (!activeBackend && forceWasmFallback);
+        const nextMode = isCurrentlyWasm ? 'webgpu' : 'wasm';
+        const reasonNote = webgpuErrorReason ? `\n（状態: ${webgpuErrorReason}）` : '';
+        const msg = (nextMode === 'wasm')
+            ? `推論モードを「🐢 WASM（安定）」へ切り替えますか？${reasonNote}`
+            : `推論モードを「⚡ WebGPU（高速）」へ切り替えますか？${reasonNote}`;
+        if (!confirm(msg)) return;
+
+        forceWasmFallback = (nextMode === 'wasm');
+        webgpuVerifiedOk = false;
+        webgpuErrorReason = forceWasmFallback ? '手動でWASMへ切替済み' : '';
+        localStorage.setItem(BACKEND_PREF_KEY, nextMode);
+        await releaseCurrentSession();
+        statusText.innerText = (nextMode === 'wasm')
+            ? '🐢 WASMへ切り替えました。再度実行してください'
+            : '⚡ WebGPUへ切り替えました。再度実行してください';
+        statusText.style.color = '#1565c0';
+    }
+
+    // ==========================================
+    // 写真読み込み（最大1280pxに正規化）
+    // ==========================================
+    function loadPhotoToSlot(file, slotNum) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                const maxSide = 1280;
+                let w = img.naturalWidth || img.width;
+                let h = img.naturalHeight || img.height;
+                const scale = Math.min(1, maxSide / Math.max(w, h));
+                w = Math.max(1, Math.round(w * scale));
+                h = Math.max(1, Math.round(h * scale));
+
+                const off = document.createElement('canvas');
+                off.width = w;
+                off.height = h;
+                const octx = off.getContext('2d', { willReadFrequently: true });
+                octx.imageSmoothingEnabled = true;
+                octx.imageSmoothingQuality = 'high';
+                octx.drawImage(img, 0, 0, w, h);
+
+                const target = (slotNum === 1) ? photo1 : photo2;
+                target.canvas = off;
+                target.w = w;
+                target.h = h;
+                target.boxes = [];
+                target.sec = 0;
+
+                document.getElementById(`slotBox${slotNum}`).classList.add('ready');
+                document.getElementById(`meta${slotNum}`).innerText = `読込済 (${w}×${h})`;
+
+                // 読み込んだ画像をそのまま個別キャンバスへプレビュー
+                const viewCanvas = document.getElementById(`canvas${slotNum}`);
+                viewCanvas.width = w;
+                viewCanvas.height = h;
+                viewCanvas.getContext('2d').drawImage(off, 0, 0);
+                document.getElementById('detailCard').style.display = 'block';
+
+                const readyBoth = !!(photo1.canvas && photo2.canvas);
+                btnRunMatch.disabled = !readyBoth;
+                if (readyBoth) {
+                    statusText.innerText = '✅ 2枚そろいました！「星座マッチングを実行」を押してください';
+                    statusText.style.color = '#2e7d32';
+                } else {
+                    statusText.innerText = `もう片方（${slotNum === 1 ? '2枚目' : '1枚目'}）の写真を読み込んでください`;
+                    statusText.style.color = '#1565c0';
+                }
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    document.getElementById('inputCam1').addEventListener('change', (e) => { loadPhotoToSlot(e.target.files[0], 1); e.target.value = ''; });
+    document.getElementById('inputFile1').addEventListener('change', (e) => { loadPhotoToSlot(e.target.files[0], 1); e.target.value = ''; });
+    document.getElementById('inputCam2').addEventListener('change', (e) => { loadPhotoToSlot(e.target.files[0], 2); e.target.value = ''; });
+    document.getElementById('inputFile2').addEventListener('change', (e) => { loadPhotoToSlot(e.target.files[0], 2); e.target.value = ''; });
+
+    // ==========================================
+    // ONNX 推論エンジン（WebGPU優先 + WASM自動退避）
+    // ==========================================
+    async function fetchPartWithCache(url, cacheName) {
+        if ('caches' in window) {
+            try {
+                const cache = await caches.open(cacheName);
+                const cached = await cache.match(url);
+                if (cached) return await cached.arrayBuffer();
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`${url} の取得に失敗 (HTTP ${res.status})`);
+                await cache.put(url, res.clone());
+                return await res.arrayBuffer();
+            } catch (e) {
+                console.warn('Cache API fallback:', e);
+            }
+        }
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`${url} の取得に失敗 (HTTP ${res.status})`);
+        return await res.arrayBuffer();
+    }
+
+    async function fetchAndMergeParts(urls, cacheName) {
+        const buffers = await Promise.all(urls.map(u => fetchPartWithCache(u, cacheName)));
+        const total = buffers.reduce((s, b) => s + b.byteLength, 0);
+        const merged = new Uint8Array(total);
+        let offset = 0;
+        for (const buf of buffers) {
+            merged.set(new Uint8Array(buf), offset);
+            offset += buf.byteLength;
+        }
+        return merged;
+    }
+
+    async function ensureOnnxSession() {
+        if (ortSession) return ortSession;
+        if (typeof ort === 'undefined') {
+            throw new Error("推論エンジンが読み込まれていません。初回はオンライン環境で開いてください。");
+        }
+
+        if (!wasmBlobUrl) {
+            const wasmMerged = await fetchAndMergeParts(WASM_PARTS, WASM_CACHE_NAME);
+            wasmBlobUrl = URL.createObjectURL(new Blob([wasmMerged], { type: 'application/wasm' }));
+        }
+
+        ort.env.wasm.wasmPaths = {
+            mjs: new URL(ORT_MJS_PATH, window.location.href).href,
+            wasm: wasmBlobUrl
+        };
+        ort.env.wasm.numThreads = 1;
+        ort.env.wasm.simd = true;
+
+        const modelBytes = await fetchAndMergeParts(ONNX_MODEL_PARTS, MODEL_CACHE_NAME);
+
+        if (!forceWasmFallback) {
+            if (!('gpu' in navigator) || !navigator.gpu) {
+                webgpuErrorReason = 'ブラウザがWebGPUに非対応です';
+            } else {
+                try {
+                    const adapter = await navigator.gpu.requestAdapter();
+                    if (!adapter) {
+                        webgpuErrorReason = 'GPUアダプタを取得できませんでした';
+                    } else {
+                        ortSession = await ort.InferenceSession.create(modelBytes, {
+                            executionProviders: ['webgpu'],
+                            graphOptimizationLevel: 'all'
+                        });
+                        activeBackend = 'webgpu';
+                        webgpuErrorReason = '';
+                        updateBackendBadge();
+                        return ortSession;
+                    }
+                } catch (gpuErr) {
+                    webgpuErrorReason = `WebGPU初期化失敗: ${gpuErr && gpuErr.message ? gpuErr.message : String(gpuErr)}`;
+                }
+            }
+        }
+
+        ortSession = await ort.InferenceSession.create(modelBytes, {
+            executionProviders: ['wasm'],
+            graphOptimizationLevel: 'all'
+        });
+        activeBackend = 'wasm';
+        updateBackendBadge();
+        return ortSession;
+    }
+
+    function preprocessImageToTensor(srcCanvas) {
+        if (!prepCanvas) {
+            prepCanvas = document.createElement('canvas');
+            prepCanvas.width = MODEL_INPUT_SIZE;
+            prepCanvas.height = MODEL_INPUT_SIZE;
+        }
+        const pctx = prepCanvas.getContext('2d', { willReadFrequently: true });
+        pctx.imageSmoothingEnabled = true;
+        pctx.imageSmoothingQuality = 'high';
+        pctx.drawImage(srcCanvas, 0, 0, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE);
+
+        const imgData = pctx.getImageData(0, 0, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE).data;
+        const area = MODEL_INPUT_SIZE * MODEL_INPUT_SIZE;
+        const floatData = new Float32Array(3 * area);
+        for (let i = 0; i < area; i++) {
+            const p = i << 2;
+            floatData[i] = imgData[p + 2];
+            floatData[area + i] = imgData[p + 1];
+            floatData[2 * area + i] = imgData[p];
+        }
+        return new ort.Tensor('float32', floatData, [1, 3, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE]);
+    }
+
+    function calcIoU(a, b) {
+        const ix1 = Math.max(a.x1, b.x1), iy1 = Math.max(a.y1, b.y1);
+        const ix2 = Math.min(a.x2, b.x2), iy2 = Math.min(a.y2, b.y2);
+        const iw = Math.max(0, ix2 - ix1), ih = Math.max(0, iy2 - iy1);
+        const inter = iw * ih;
+        if (inter <= 0) return 0;
+        const aA = (a.x2 - a.x1) * (a.y2 - a.y1);
+        const aB = (b.x2 - b.x1) * (b.y2 - b.y1);
+        return inter / (aA + aB - inter + 1e-6);
+    }
+
+    function postprocessYoloxOutput(data, dims, imgW, imgH, confThreshold) {
+        const numAnchors = dims[1];
+        const numProps = dims[2];
+        const numClasses = numProps - 5;
+        const scaleX = imgW / MODEL_INPUT_SIZE;
+        const scaleY = imgH / MODEL_INPUT_SIZE;
+
+        const boxes = [];
+        for (let i = 0; i < numAnchors; i++) {
+            const offset = i * numProps;
+            const objConf = data[offset + 4];
+            if (objConf < confThreshold) continue;
+            let bestCls = 0;
+            for (let c = 0; c < numClasses; c++) {
+                const s = data[offset + 5 + c];
+                if (s > bestCls) bestCls = s;
+            }
+            const score = objConf * bestCls;
+            if (score < confThreshold) continue;
+
+            const cx = data[offset], cy = data[offset + 1];
+            const bw = data[offset + 2], bh = data[offset + 3];
+            const x1 = Math.max(0, (cx - bw / 2) * scaleX);
+            const y1 = Math.max(0, (cy - bh / 2) * scaleY);
+            const x2 = Math.min(imgW, (cx + bw / 2) * scaleX);
+            const y2 = Math.min(imgH, (cy + bh / 2) * scaleY);
+            if ((x2 - x1) > 2 && (y2 - y1) > 2) {
+                boxes.push({
+                    x1, y1, x2, y2, score,
+                    cx: (x1 + x2) / 2,
+                    cy: (y1 + y2) / 2,
+                    rx: (x2 - x1) / 2,
+                    ry: (y2 - y1) / 2,
+                    r: ((x2 - x1) + (y2 - y1)) / 4
+                });
+            }
+        }
+
+        boxes.sort((a, b) => b.score - a.score);
+        const kept = [];
+        for (let i = 0; i < boxes.length; i++) {
+            let sup = false;
+            for (let j = 0; j < kept.length; j++) {
+                if (calcIoU(boxes[i], kept[j]) > IOU_THRESHOLD) { sup = true; break; }
+            }
+            if (!sup) {
+                kept.push(boxes[i]);
+                if (kept.length >= MAX_OBJECTS) break;
+            }
+        }
+        return kept;
+    }
+
+    function inspectYoloxOutputHealth(data, dims) {
+        const numAnchors = dims[1], numProps = dims[2];
+        let maxObjConf = 0, hasInvalid = false;
+        for (let i = 0; i < numAnchors; i++) {
+            const v = data[i * numProps + 4];
+            if (!Number.isFinite(v)) { hasInvalid = true; break; }
+            if (v > maxObjConf) maxObjConf = v;
+        }
+        return { hasInvalid, maxObjConf };
+    }
+
+    function disposeOrtResources(inputTensor, results) {
+        if (inputTensor && typeof inputTensor.dispose === 'function') {
+            try { inputTensor.dispose(); } catch (e) {}
+        }
+        if (results) {
+            Object.values(results).forEach(t => {
+                if (t && typeof t.dispose === 'function') {
+                    try { t.dispose(); } catch (e) {}
+                }
+            });
+        }
+    }
+
+    async function runInferenceOnCanvas(srcCanvas) {
+        await ensureOnnxSession();
+        let inputTensor = null, results = null;
+        try {
+            inputTensor = preprocessImageToTensor(srcCanvas);
+            const inputName = ortSession.inputNames[0] || 'images';
+            const outputName = ortSession.outputNames[0] || 'output';
+            results = await ortSession.run({ [inputName]: inputTensor });
+            const outputTensor = results[outputName];
+            const outputData = (typeof outputTensor.getData === 'function')
+                ? await outputTensor.getData()
+                : outputTensor.data;
+            const dets = postprocessYoloxOutput(outputData, outputTensor.dims, srcCanvas.width, srcCanvas.height, CONF_THRESHOLD);
+
+            if (activeBackend === 'webgpu') {
+                const health = inspectYoloxOutputHealth(outputData, outputTensor.dims);
+                if (health.hasInvalid || health.maxObjConf < 0.001) {
+                    disposeOrtResources(inputTensor, results);
+                    inputTensor = null; results = null;
+                    webgpuErrorReason = health.hasInvalid ? 'WebGPU出力異常(NaN)' : 'WebGPU出力異常(全0)';
+                    forceWasmFallback = true;
+                    localStorage.setItem(BACKEND_PREF_KEY, 'wasm');
+                    await releaseCurrentSession();
+                    await ensureOnnxSession();
+                    return await runInferenceOnCanvas(srcCanvas);
+                }
+                if (dets.length === 0 && !webgpuVerifiedOk) {
+                    disposeOrtResources(inputTensor, results);
+                    inputTensor = null; results = null;
+                    forceWasmFallback = true;
+                    await releaseCurrentSession();
+                    await ensureOnnxSession();
+                    const wasmDets = await runInferenceOnCanvas(srcCanvas);
+                    if (wasmDets.length > 0) {
+                        webgpuErrorReason = 'WebGPUで0本誤出力のためWASMへ切替';
+                        localStorage.setItem(BACKEND_PREF_KEY, 'wasm');
+                        updateBackendBadge();
+                    }
+                    return wasmDets;
+                }
+                if (dets.length > 0) webgpuVerifiedOk = true;
+            }
+            return dets;
+        } catch (err) {
+            if (activeBackend === 'webgpu') {
+                disposeOrtResources(inputTensor, results);
+                inputTensor = null; results = null;
+                webgpuErrorReason = `WebGPU推論失敗: ${err && err.message ? err.message : String(err)}`;
+                forceWasmFallback = true;
+                localStorage.setItem(BACKEND_PREF_KEY, 'wasm');
+                await releaseCurrentSession();
+                await ensureOnnxSession();
+                return await runInferenceOnCanvas(srcCanvas);
+            }
+            throw err;
+        } finally {
+            disposeOrtResources(inputTensor, results);
+        }
+    }
+
+    // ==========================================
+    // 星座マッチング（2D相似変換：平行移動・回転・拡縮）
+    // ==========================================
+    function buildNeighborPairs(boxes, indices, kNeighbors) {
+        const pairs = [];
+        for (let a = 0; a < indices.length; a++) {
+            const idxA = indices[a];
+            const pA = boxes[idxA];
+            const dists = [];
+            for (let b = 0; b < indices.length; b++) {
+                if (a === b) continue;
+                const idxB = indices[b];
+                const pB = boxes[idxB];
+                const dx = pB.cx - pA.cx;
+                const dy = pB.cy - pA.cy;
+                const d = Math.hypot(dx, dy);
+                if (d > (pA.r + pB.r) * 0.6) {
+                    dists.push({ idxB, d, dx, dy });
+                }
+            }
+            dists.sort((u, v) => u.d - v.d);
+            const limit = Math.min(kNeighbors, dists.length);
+            for (let k = 0; k < limit; k++) {
+                const nb = dists[k];
+                const pB = boxes[nb.idxB];
+                pairs.push({
+                    i: idxA,
+                    j: nb.idxB,
+                    x1: pA.cx, y1: pA.cy, r1: pA.r,
+                    x2: pB.cx, y2: pB.cy, r2: pB.r,
+                    d: nb.d,
+                    dx: nb.dx,
+                    dy: nb.dy,
+                    ang: Math.atan2(nb.dy, nb.dx)
+                });
+            }
+        }
+        return pairs;
+    }
+
+    function fitSimilarityLSQ(matchedPairs, boxes1, boxes2) {
+        const n = matchedPairs.length;
+        if (n < 2) return null;
+
+        let mx1 = 0, my1 = 0, mx2 = 0, my2 = 0;
+        for (let k = 0; k < n; k++) {
+            const p1 = boxes1[matchedPairs[k].i1];
+            const p2 = boxes2[matchedPairs[k].i2];
+            mx1 += p1.cx; my1 += p1.cy;
+            mx2 += p2.cx; my2 += p2.cy;
+        }
+        mx1 /= n; my1 /= n; mx2 /= n; my2 /= n;
+
+        let denom = 0, numA = 0, numB = 0;
+        for (let k = 0; k < n; k++) {
+            const p1 = boxes1[matchedPairs[k].i1];
+            const p2 = boxes2[matchedPairs[k].i2];
+            const x = p1.cx - mx1, y = p1.cy - my1;
+            const u = p2.cx - mx2, v = p2.cy - my2;
+            denom += x * x + y * y;
+            numA += x * u + y * v;
+            numB += x * v - y * u;
+        }
+        if (denom < 1e-6) return null;
+
+        const a = numA / denom;
+        const b = numB / denom;
+        const tx = mx2 - (a * mx1 - b * my1);
+        const ty = my2 - (b * mx1 + a * my1);
+        const scale = Math.hypot(a, b);
+        const rotRad = Math.atan2(b, a);
+        return { a, b, tx, ty, scale, rotRad };
+    }
+
+    function findOneToOneMatches(boxes1, boxes2, tf, tolFactor) {
+        const candidates = [];
+        const s = tf.scale;
+        for (let i1 = 0; i1 < boxes1.length; i1++) {
+            const p1 = boxes1[i1];
+            const ux = tf.a * p1.cx - tf.b * p1.cy + tf.tx;
+            const uy = tf.b * p1.cx + tf.a * p1.cy + tf.ty;
+            // 写真2の領域外に大きく外れる点はスキップ
+            if (ux < -80 || ux > photo2.w + 80 || uy < -80 || uy > photo2.h + 80) continue;
+
+            const expectedR = p1.r * s;
+            let bestI2 = -1;
+            let bestDist = Infinity;
+
+            for (let i2 = 0; i2 < boxes2.length; i2++) {
+                const p2 = boxes2[i2];
+                const d = Math.hypot(ux - p2.cx, uy - p2.cy);
+                const maxD = Math.max(10, ((expectedR + p2.r) * 0.5) * tolFactor);
+                if (d <= maxD && d < bestDist) {
+                    // サイズ比が極端に違う誤マッチを除外
+                    const rRatio = p2.r / Math.max(1, expectedR);
+                    if (rRatio >= 0.52 && rRatio <= 1.9) {
+                        bestDist = d;
+                        bestI2 = i2;
+                    }
+                }
+            }
+            if (bestI2 !== -1) {
+                candidates.push({ i1, i2: bestI2, dist: bestDist });
+            }
+        }
+
+        // 誤差の小さいペアから一対一で確定
+        candidates.sort((a, b) => a.dist - b.dist);
+        const used1 = new Set();
+        const used2 = new Set();
+        const matched = [];
+        for (let k = 0; k < candidates.length; k++) {
+            const c = candidates[k];
+            if (!used1.has(c.i1) && !used2.has(c.i2)) {
+                used1.add(c.i1);
+                used2.add(c.i2);
+                matched.push(c);
+            }
+        }
+        return matched;
+    }
+
+    function matchConstellations(boxes1, boxes2, w1, h1, w2, h2, tolFactor) {
+        if (boxes1.length < 2 || boxes2.length < 2) {
+            return { ok: false, reason: '各写真に2本以上の丸太が必要です', matched: [], tf: null };
+        }
+
+        // 計算量制御のため、1枚目は右側優先・2枚目は左側優先で最大110本まで抽出（110本以下なら全本使用）
+        const idx1 = boxes1.map((_, i) => i).sort((a, b) => boxes1[b].cx - boxes1[a].cx).slice(0, 110);
+        const idx2 = boxes2.map((_, i) => i).sort((a, b) => boxes2[a].cx - boxes2[b].cx).slice(0, 110);
+
+        const pairs1 = buildNeighborPairs(boxes1, idx1, 5);
+        const pairs2 = buildNeighborPairs(boxes2, idx2, 5);
+
+        // 写真2の高速近傍参照用グリッド構築
+        const avgR2 = boxes2.reduce((s, b) => s + b.r, 0) / boxes2.length;
+        const cellSize = Math.max(24, avgR2 * 2.2);
+        const grid2 = new Map();
+        for (let i2 = 0; i2 < boxes2.length; i2++) {
+            const gx = Math.floor(boxes2[i2].cx / cellSize);
+            const gy = Math.floor(boxes2[i2].cy / cellSize);
+            const key = `${gx},${gy}`;
+            if (!grid2.has(key)) grid2.set(key, []);
+            grid2.get(key).push(i2);
+        }
+
+        // 角度・スケール・サイズ比で有望な相似変換仮説を収集
+        const maxRotRad = 20 * Math.PI / 180; // ±20°以内（手持ち撮影想定）
+        const hyps = [];
+        const maxHyps = 2400;
+        const step1 = Math.max(1, Math.floor(pairs1.length / 260));
+        const step2 = Math.max(1, Math.floor(pairs2.length / 260));
+
+        for (let a = 0; a < pairs1.length; a += step1) {
+            const p1 = pairs1[a];
+            for (let b = 0; b < pairs2.length; b += step2) {
+                const p2 = pairs2[b];
+
+                const scale = p2.d / p1.d;
+                if (scale < 0.72 || scale > 1.38) continue;
+
+                let dAng = p2.ang - p1.ang;
+                while (dAng > Math.PI) dAng -= 2 * Math.PI;
+                while (dAng < -Math.PI) dAng += 2 * Math.PI;
+                if (Math.abs(dAng) > maxRotRad) continue;
+
+                // 木口半径の比率チェック
+                const rCheck1 = p2.r1 / Math.max(1, p1.r1 * scale);
+                const rCheck2 = p2.r2 / Math.max(1, p1.r2 * scale);
+                if (rCheck1 < 0.65 || rCheck1 > 1.5 || rCheck2 < 0.65 || rCheck2 > 1.5) continue;
+
+                const cos = Math.cos(dAng), sin = Math.sin(dAng);
+                const sa = scale * cos, sb = scale * sin;
+                const tx = p2.x1 - (sa * p1.x1 - sb * p1.y1);
+                const ty = p2.y1 - (sb * p1.x1 + sa * p1.y1);
+
+                // 縦ズレが画像高さの65%を超える非現実的な仮説を枝刈り
+                if (Math.abs(ty) > Math.max(h1, h2) * 0.65) continue;
+
+                hyps.push({ a: sa, b: sb, tx, ty, scale, rotRad: dAng });
+                if (hyps.length >= maxHyps) break;
+            }
+            if (hyps.length >= maxHyps) break;
+        }
+
+        if (hyps.length === 0) {
+            return { ok: false, reason: '一致する丸太配置が見つかりませんでした（重なり不足・角度差大の可能性）', matched: [], tf: null };
+        }
+
+        // グリッドを使った超高速インライア評価
+        let bestTf = null;
+        let bestScore = -1;
+        let bestErrSum = Infinity;
+        const roughTol = tolFactor * 0.9;
+
+        for (let h = 0; h < hyps.length; h++) {
+            const tf = hyps[h];
+            let inliers = 0;
+            let errSum = 0;
+
+            for (let i1 = 0; i1 < boxes1.length; i1++) {
+                const p1 = boxes1[i1];
+                const ux = tf.a * p1.cx - tf.b * p1.cy + tf.tx;
+                const uy = tf.b * p1.cx + tf.a * p1.cy + tf.ty;
+                if (ux < -30 || ux > w2 + 30 || uy < -30 || uy > h2 + 30) continue;
+
+                const gx = Math.floor(ux / cellSize);
+                const gy = Math.floor(uy / cellSize);
+                const expR = p1.r * tf.scale;
+                let minD = Infinity;
+
+                for (let ox = -1; ox <= 1; ox++) {
+                    for (let oy = -1; oy <= 1; oy++) {
+                        const bucket = grid2.get(`${gx + ox},${gy + oy}`);
+                        if (!bucket) continue;
+                        for (let k = 0; k < bucket.length; k++) {
+                            const p2 = boxes2[bucket[k]];
+                            const d = Math.hypot(ux - p2.cx, uy - p2.cy);
+                            if (d < minD) {
+                                const maxD = Math.max(10, ((expR + p2.r) * 0.5) * roughTol);
+                                if (d <= maxD) minD = d;
+                            }
+                        }
+                    }
+                }
+                if (minD < Infinity) {
+                    inliers++;
+                    errSum += minD;
+                }
+            }
+
+            if (inliers > bestScore || (inliers === bestScore && errSum < bestErrSum)) {
+                bestScore = inliers;
+                bestErrSum = errSum;
+                bestTf = tf;
+            }
+        }
+
+        if (!bestTf || bestScore < 3) {
+            return { ok: false, reason: `一致ペアが少なすぎます（最大 ${Math.max(0, bestScore)} ペア）。重なりが3割以上ある写真でお試しください`, matched: [], tf: null };
+        }
+
+        // 最小二乗法（Procrustes）で2回反復精密化
+        let refinedTf = bestTf;
+        let matched = findOneToOneMatches(boxes1, boxes2, refinedTf, tolFactor);
+        for (let iter = 0; iter < 2; iter++) {
+            const fitted = fitSimilarityLSQ(matched, boxes1, boxes2);
+            if (!fitted) break;
+            refinedTf = fitted;
+            matched = findOneToOneMatches(boxes1, boxes2, refinedTf, tolFactor);
+        }
+
+        if (matched.length < 3) {
+            return { ok: false, reason: `精密化後の一致ペアが不足しました（${matched.length} ペア）`, matched: [], tf: null };
+        }
+
+        const avgErr = matched.reduce((s, m) => s + m.dist, 0) / matched.length;
+        return { ok: true, matched, tf: refinedTf, avgErr };
+    }
+
+    // ==========================================
+    // 実行フロー＆結果描画
+    // ==========================================
+    async function runAllExperiment() {
+        if (!photo1.canvas || !photo2.canvas) return;
+        btnRunMatch.disabled = true;
+        btnRunMatch.innerText = '⏳ 2枚を検知・照合中...';
+        statusText.style.color = '#1565c0';
+
+        try {
+            statusText.innerText = '⏳ 1枚目をAI検知中...';
+            const t1 = performance.now();
+            photo1.boxes = await runInferenceOnCanvas(photo1.canvas);
+            photo1.sec = ((performance.now() - t1) / 1000).toFixed(2);
+            document.getElementById('meta1').innerText = `検知 ${photo1.boxes.length}本 (${photo1.sec}秒)`;
+
+            statusText.innerText = '⏳ 2枚目をAI検知中...';
+            const t2 = performance.now();
+            photo2.boxes = await runInferenceOnCanvas(photo2.canvas);
+            photo2.sec = ((performance.now() - t2) / 1000).toFixed(2);
+            document.getElementById('meta2').innerText = `検知 ${photo2.boxes.length}本 (${photo2.sec}秒)`;
+
+            runMatchingAndRender();
+        } catch (err) {
+            console.error(err);
+            alert('エラー: ' + err.message);
+            statusText.innerText = 'エラー: ' + err.message;
+            statusText.style.color = '#d32f2f';
+        } finally {
+            btnRunMatch.disabled = false;
+            btnRunMatch.innerText = '⚡ 2枚を検知して星座マッチングを実行';
+        }
+    }
+
+    function runMatchingAndRender() {
+        const tol = parseFloat(document.getElementById('matchTolerance').value) || 0.80;
+        const tM = performance.now();
+        const res = matchConstellations(photo1.boxes, photo2.boxes, photo1.w, photo1.h, photo2.w, photo2.h, tol);
+        const matchMs = Math.round(performance.now() - tM);
+        lastMatchResult = res;
+
+        document.getElementById('resultCard').style.display = 'block';
+        document.getElementById('detailCard').style.display = 'block';
+
+        const modeLabel = (activeBackend === 'webgpu') ? 'WebGPU' : 'WASM';
+
+        if (!res.ok) {
+            document.getElementById('resMergedTotal').innerText = '-';
+            document.getElementById('resCount1').innerText = photo1.boxes.length;
+            document.getElementById('resCount2').innerText = photo2.boxes.length;
+            document.getElementById('resNew2').innerText = '-';
+            document.getElementById('resDup2').innerText = '-';
+            ['pPairs','pDx','pDy','pRot','pScale','pErr'].forEach(id => document.getElementById(id).innerText = '-');
+            statusText.innerText = `⚠️ マッチング失敗: ${res.reason}`;
+            statusText.style.color = '#d32f2f';
+            drawIndividualViews(null);
+            clearMergedCanvas('一致する星座パターンが見つかりませんでした');
+            return;
+        }
+
+        const dupCount = res.matched.length;
+        const new2Count = photo2.boxes.length - dupCount;
+        const mergedTotal = photo1.boxes.length + new2Count;
+
+        // 1枚目座標系で見た2枚目の原点ズレ（右へ移動していればプラス）
+        const s2 = res.tf.a * res.tf.a + res.tf.b * res.tf.b;
+        const shiftX = -(res.tf.a * res.tf.tx + res.tf.b * res.tf.ty) / s2;
+        const shiftY = -(-res.tf.b * res.tf.tx + res.tf.a * res.tf.ty) / s2;
+        const rotDeg = (res.tf.rotRad * 180 / Math.PI).toFixed(1);
+        const scalePct = (res.tf.scale * 100).toFixed(1);
+
+        document.getElementById('resMergedTotal').innerText = mergedTotal;
+        document.getElementById('resCount1').innerText = photo1.boxes.length;
+        document.getElementById('resCount2').innerText = photo2.boxes.length;
+        document.getElementById('resNew2').innerText = new2Count;
+        document.getElementById('resDup2').innerText = dupCount;
+
+        document.getElementById('pPairs').innerText = `${dupCount}組`;
+        document.getElementById('pDx').innerText = `${Math.round(shiftX)}px`;
+        document.getElementById('pDy').innerText = `${Math.round(shiftY)}px`;
+        document.getElementById('pRot').innerText = `${rotDeg}°`;
+        document.getElementById('pScale').innerText = `${scalePct}%`;
+        document.getElementById('pErr').innerText = `${res.avgErr.toFixed(1)}px`;
+
+        statusText.innerText = `✅ マッチング成功！（${modeLabel}・照合 ${matchMs}ms）重複 ${dupCount}本を自動除外 → 合計 ${mergedTotal}本`;
+        statusText.style.color = '#2e7d32';
+
+        drawIndividualViews(res);
+        drawMergedView(res);
+    }
+
+    function setMergedViewMode(mode) {
+        mergedViewMode = mode;
+        document.getElementById('tabConstellation').classList.toggle('active', mode === 'constellation');
+        document.getElementById('tabOverlay').classList.toggle('active', mode === 'overlay');
+        document.getElementById('mergedLegend').style.display = (mode === 'constellation') ? 'flex' : 'none';
+        if (lastMatchResult && lastMatchResult.ok) drawMergedView(lastMatchResult);
+    }
+
+    function clearMergedCanvas(msg) {
+        const mc = document.getElementById('mergedCanvas');
+        mc.width = 800; mc.height = 240;
+        const mctx = mc.getContext('2d');
+        mctx.fillStyle = '#111';
+        mctx.fillRect(0, 0, mc.width, mc.height);
+        mctx.fillStyle = '#ffcc80';
+        mctx.font = 'bold 20px sans-serif';
+        mctx.textAlign = 'center';
+        mctx.fillText(msg, mc.width / 2, mc.height / 2);
+    }
+
+    function drawIndividualViews(res) {
+        const map1ToPair = new Map();
+        const map2ToPair = new Map();
+        if (res && res.ok) {
+            res.matched.forEach((m, idx) => {
+                map1ToPair.set(m.i1, idx + 1);
+                map2ToPair.set(m.i2, idx + 1);
+            });
+        }
+
+        // 1枚目
+        const c1 = document.getElementById('canvas1');
+        c1.width = photo1.w; c1.height = photo1.h;
+        const ctx1 = c1.getContext('2d');
+        ctx1.drawImage(photo1.canvas, 0, 0);
+        photo1.boxes.forEach((b, i) => {
+            const pairNo = map1ToPair.get(i);
+            const color = pairNo ? '#00e5ff' : '#39ff14';
+            drawEllipseMark(ctx1, b, color, pairNo ? `#${pairNo}` : null);
+        });
+
+        // 2枚目
+        const c2 = document.getElementById('canvas2');
+        c2.width = photo2.w; c2.height = photo2.h;
+        const ctx2 = c2.getContext('2d');
+        ctx2.drawImage(photo2.canvas, 0, 0);
+        photo2.boxes.forEach((b, i) => {
+            const pairNo = map2ToPair.get(i);
+            const color = pairNo ? '#9e9e9e' : '#39ff14';
+            drawEllipseMark(ctx2, b, color, pairNo ? `#${pairNo}` : null, !!pairNo);
+        });
+    }
+
+    function drawEllipseMark(targetCtx, b, color, label, isDimmed = false) {
+        targetCtx.save();
+        targetCtx.beginPath();
+        targetCtx.ellipse(b.cx, b.cy, b.rx, b.ry, 0, 0, 2 * Math.PI);
+        if (isDimmed) {
+            targetCtx.fillStyle = 'rgba(158, 158, 158, 0.35)';
+            targetCtx.fill();
+        }
+        targetCtx.strokeStyle = color;
+        targetCtx.lineWidth = isDimmed ? 2 : 3;
+        targetCtx.stroke();
+
+        if (label) {
+            const fs = Math.max(13, Math.min(20, Math.round(b.r * 0.75)));
+            targetCtx.font = `bold ${fs}px Arial`;
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.lineWidth = 3;
+            targetCtx.strokeStyle = '#000';
+            targetCtx.strokeText(label, b.cx, b.cy);
+            targetCtx.fillStyle = isDimmed ? '#e0e0e0' : '#00e5ff';
+            targetCtx.fillText(label, b.cx, b.cy);
+        }
+        targetCtx.restore();
+    }
+
+    function drawMergedView(res) {
+        const tf = res.tf;
+        const s2 = tf.a * tf.a + tf.b * tf.b;
+        const ia = tf.a / s2;
+        const ib = tf.b / s2;
+        const invTx = -(ia * tf.tx + ib * tf.ty);
+        const invTy = -(-ib * tf.tx + ia * tf.ty);
+
+        const to1 = (u, v) => ({
+            x: ia * u + ib * v + invTx,
+            y: -ib * u + ia * v + invTy
+        });
+
+        // 1枚目と変換後2枚目の4隅から全体バウンディング領域を算出
+        const corners = [
+            { x: 0, y: 0 }, { x: photo1.w, y: 0 }, { x: 0, y: photo1.h }, { x: photo1.w, y: photo1.h },
+            to1(0, 0), to1(photo2.w, 0), to1(0, photo2.h), to1(photo2.w, photo2.h)
+        ];
+        const minX = Math.min(...corners.map(p => p.x));
+        const maxX = Math.max(...corners.map(p => p.x));
+        const minY = Math.min(...corners.map(p => p.y));
+        const maxY = Math.max(...corners.map(p => p.y));
+
+        const worldW = maxX - minX;
+        const worldH = maxY - minY;
+        const pad = 20;
+        const maxCanvasW = 1400;
+        const drawScale = Math.min(1, (maxCanvasW - pad * 2) / Math.max(1, worldW));
+
+        const mc = document.getElementById('mergedCanvas');
+        mc.width = Math.max(200, Math.round(worldW * drawScale + pad * 2));
+        mc.height = Math.max(160, Math.round(worldH * drawScale + pad * 2));
+        const mctx = mc.getContext('2d');
+
+        mctx.fillStyle = '#0d1117';
+        mctx.fillRect(0, 0, mc.width, mc.height);
+
+        mctx.save();
+        mctx.translate(pad - minX * drawScale, pad - minY * drawScale);
+        mctx.scale(drawScale, drawScale);
+
+        if (mergedViewMode === 'overlay') {
+            // 1枚目をそのまま描画
+            mctx.drawImage(photo1.canvas, 0, 0);
+            // 2枚目を相似逆変換して半透明オーバーレイ描画（ズレ具合を直感確認）
+            mctx.save();
+            mctx.globalAlpha = 0.65;
+            mctx.transform(ia, -ib, ib, ia, invTx, invTy);
+            mctx.drawImage(photo2.canvas, 0, 0);
+            mctx.restore();
+
+            // 1枚目・2枚目の撮影枠を点線で表示
+            mctx.strokeStyle = 'rgba(57, 255, 20, 0.7)';
+            mctx.lineWidth = 3 / drawScale;
+            mctx.strokeRect(0, 0, photo1.w, photo1.h);
+
+            mctx.save();
+            mctx.transform(ia, -ib, ib, ia, invTx, invTy);
+            mctx.strokeStyle = 'rgba(255, 234, 0, 0.85)';
+            mctx.setLineDash([12 / drawScale, 8 / drawScale]);
+            mctx.lineWidth = 3 / drawScale;
+            mctx.strokeRect(0, 0, photo2.w, photo2.h);
+            mctx.restore();
+        } else {
+            // 🌌 全天の星座マップ（楕円プロット）
+            // 写真枠ガイド
+            mctx.strokeStyle = 'rgba(255,255,255,0.18)';
+            mctx.lineWidth = 2 / drawScale;
+            mctx.strokeRect(0, 0, photo1.w, photo1.h);
+            mctx.save();
+            mctx.transform(ia, -ib, ib, ia, invTx, invTy);
+            mctx.setLineDash([10 / drawScale, 8 / drawScale]);
+            mctx.strokeRect(0, 0, photo2.w, photo2.h);
+            mctx.restore();
+
+            const matched1Set = new Set(res.matched.map(m => m.i1));
+            const matched2Set = new Set(res.matched.map(m => m.i2));
+
+            // 1枚目の丸太（緑＝単独、水色＝重複一致）
+            photo1.boxes.forEach((b, i) => {
+                const isDup = matched1Set.has(i);
+                mctx.beginPath();
+                mctx.ellipse(b.cx, b.cy, b.rx, b.ry, 0, 0, 2 * Math.PI);
+                mctx.fillStyle = isDup ? 'rgba(0, 229, 255, 0.45)' : 'rgba(57, 255, 20, 0.45)';
+                mctx.fill();
+                mctx.strokeStyle = isDup ? '#00e5ff' : '#39ff14';
+                mctx.lineWidth = 2 / drawScale;
+                mctx.stroke();
+            });
+
+            // 2枚目の新規丸太（黄）を1枚目座標系へ変換してプロット
+            const invScale = 1 / tf.scale;
+            photo2.boxes.forEach((b, i) => {
+                if (matched2Set.has(i)) return; // 重複はすでに水色でプロット済み
+                const p = to1(b.cx, b.cy);
+                mctx.beginPath();
+                mctx.ellipse(p.x, p.y, b.rx * invScale, b.ry * invScale, -tf.rotRad, 0, 2 * Math.PI);
+                mctx.fillStyle = 'rgba(255, 234, 0, 0.45)';
+                mctx.fill();
+                mctx.strokeStyle = '#ffea00';
+                mctx.lineWidth = 2 / drawScale;
+                mctx.stroke();
+            });
+        }
+
+        mctx.restore();
+    }
+</script>
+</body>
+</html>
