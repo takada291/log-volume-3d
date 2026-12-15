@@ -27,57 +27,112 @@
         body { font-family: -apple-system, sans-serif; padding: 10px; background: #fdf5e6; color: #333; margin: 0; padding-bottom: 40px; }
         .card { background: white; padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 14px; }
         .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #8b4513; padding-bottom: 6px; margin-bottom: 10px; gap: 6px; }
-        h2 { margin: 0; font-size: 1.08em; color: #5d4037; }
+        .header-right { display: flex; align-items: center; gap: 6px; }
+        h2 { margin: 0; font-size: 1.06em; color: #5d4037; }
         h3 { margin: 0 0 8px 0; font-size: 0.96em; color: #5d4037; }
 
         .badge { font-size: 0.72em; background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; padding: 3px 8px; border-radius: 99px; font-weight: bold; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
         .badge.gpu-on { background: #fff3e0; color: #e65100; border-color: #ffb74d; }
         .badge.wasm-on { background: #e8f5e9; color: #2e7d32; border-color: #a5d6a7; }
+        .settings-btn { background: #6c757d; color: white; padding: 5px 9px; font-size: 0.8em; border-radius: 20px; border: none; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
 
-        .hint { font-size: 0.82em; color: #5d4037; background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.45; }
-        #statusText { font-weight: bold; font-size: 0.9em; color: #1565c0; text-align: center; margin: 8px 0 4px; line-height: 1.4; }
+        #statusText { font-weight: bold; font-size: 0.88em; color: #1565c0; text-align: center; margin: 6px 0 2px; line-height: 1.4; }
 
-        .btn { display: block; width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.98rem; color: white; cursor: pointer; text-align: center; box-sizing: border-box; touch-action: manipulation; }
+        .btn { display: block; width: 100%; padding: 11px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.95rem; color: white; cursor: pointer; text-align: center; box-sizing: border-box; touch-action: manipulation; }
         .btn-blue { background: #1565c0; }
         .btn-cyan { background: #0288d1; }
         .btn-green { background: #2e7d32; }
         .btn-orange { background: #e65100; }
+        .btn-teal { background: #00897b; }
+        .btn-purple { background: #5e35b1; }
         .btn-gray { background: #757575; }
-        .btn-red { background: #c62828; }
+        .btn-zoom { background: #1976d2; }
+        .btn-zoom.zoom-active { background: #e65100; }
         .btn:disabled { background: #bdbdbd !important; cursor: not-allowed; }
 
         .action-row { display: flex; gap: 8px; margin-bottom: 8px; }
         .action-row > * { flex: 1; margin-bottom: 0; }
 
-        .dir-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #efebe9; border: 1px solid #d7ccc8; border-radius: 8px; padding: 7px 10px; margin-bottom: 10px; font-size: 0.84em; font-weight: bold; color: #5d4037; }
+        .dir-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #efebe9; border: 1px solid #d7ccc8; border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; font-size: 0.84em; font-weight: bold; color: #5d4037; }
         .dir-btns { display: flex; gap: 4px; }
         .dir-btn { padding: 5px 10px; border: 1.5px solid #a1887f; border-radius: 6px; background: #fff; color: #5d4037; font-weight: bold; font-size: 0.86em; cursor: pointer; touch-action: manipulation; }
         .dir-btn.active { background: #5d4037; color: #fff; border-color: #5d4037; }
 
-        .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
-        .metric { background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px; text-align: center; }
-        .metric.highlight { background: #e8f5e9; border: 2px solid #4caf50; grid-column: 1 / -1; }
-        .metric-label { font-size: 0.75em; color: #666; }
-        .metric-val { font-size: 1.3em; font-weight: bold; color: #333; margin-top: 2px; }
-        .metric.highlight .metric-val { font-size: 1.75em; color: #1b5e20; }
-
         .mode-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
-        .tab-btn { flex: 1; padding: 9px 4px; border: 2px solid #bcaaa4; border-radius: 8px; background: #fff; color: #5d4037; font-weight: bold; font-size: 0.84em; cursor: pointer; touch-action: manipulation; }
+        .tab-btn { flex: 1; padding: 8px 4px; border: 2px solid #bcaaa4; border-radius: 8px; background: #fff; color: #5d4037; font-weight: bold; font-size: 0.82em; cursor: pointer; touch-action: manipulation; }
         .tab-btn.active { background: #5d4037; color: #fff; border-color: #5d4037; }
 
         .slider-box { display: flex; align-items: center; gap: 8px; background: #fff3e0; border: 1px solid #ffcc80; border-radius: 8px; padding: 6px 10px; margin-bottom: 8px; font-size: 0.8em; font-weight: bold; color: #e65100; }
         .slider-box input[type="range"] { flex: 1; accent-color: #e65100; }
         .chk-inline { display: flex; align-items: center; gap: 4px; font-size: 0.92em; color: #5d4037; cursor: pointer; white-space: nowrap; }
 
-        .canvas-wrap { width: 100%; background: #0d1117; border-radius: 8px; overflow: hidden; border: 1px solid #ccc; }
-        canvas { display: block; width: 100%; height: auto; }
+        /* 統合キャンバス（iOSボケ対策：will-change不使用） */
+        .canvas-wrap { width: 100%; background: #0d1117; border-radius: 8px; overflow: hidden; border: 1px solid #ccc; margin-bottom: 8px; text-align: center; }
+        #mergedCanvas { display: block; max-width: 100%; height: auto; margin: 0 auto; touch-action: none; cursor: crosshair; transform-origin: center center; }
 
-        .frame-table { width: 100%; border-collapse: collapse; font-size: 0.78em; margin-top: 6px; }
-        .frame-table th, .frame-table td { border: 1px solid #e0d6cf; padding: 5px 3px; text-align: center; }
-        .frame-table th { background: #efebe9; color: #5d4037; }
+        /* 拡大パネル（＋ － ← → ↑ ↓） */
+        #zoom-controls { display: none; gap: 5px; margin-bottom: 8px; padding: 7px; background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; }
+        .zoom-ctrl-btn { flex: 1; height: 40px; border: 1px solid #64b5f6; border-radius: 6px; background: #fff; color: #0d47a1; font-size: 1.15rem; font-weight: bold; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; display: flex; align-items: center; justify-content: center; padding: 0; }
+        .zoom-ctrl-btn:active { background: #bbdefb; transform: scale(0.96); }
+        .zoom-ctrl-btn.zoom-pm { background: #1565c0; color: #fff; border-color: #0d47a1; }
+
+        /* 編集ツールバー（ポール・消去・追加・戻す） */
+        .edit-panel { background: #fff8e1; border: 2px solid #ffb74d; border-radius: 10px; padding: 9px; margin-bottom: 10px; }
+        .edit-guide { font-size: 0.82em; font-weight: bold; color: #e65100; text-align: center; margin-bottom: 7px; line-height: 1.35; }
+        .mode-switch-btns { display: flex; gap: 5px; margin-bottom: 7px; }
+        .mode-btn { flex: 1; padding: 9px 2px; border: 2px solid #bdbdbd; border-radius: 6px; background: #fff; color: #424242; font-weight: bold; font-size: 0.8em; cursor: pointer; touch-action: manipulation; text-align: center; white-space: nowrap; }
+        .mode-btn.active-pole { background: #ede7f6; border-color: #6a1b9a; color: #4a148c; }
+        .mode-btn.active-eraser { background: #ffebee; border-color: #d32f2f; color: #b71c1c; }
+        .mode-btn.active-add { background: #e0f7fa; border-color: #00838f; color: #006064; }
+        .mode-btn.undo-btn { flex: 0.75; background: #f5f5f5; border-color: #9e9e9e; color: #333; }
+        .mode-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+        #add-size-bar { display: none; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 7px; padding: 6px 8px; background: #e0f7fa; border: 1.5px solid #4dd0e1; border-radius: 8px; }
+        .add-size-label { font-size: 0.78em; font-weight: bold; color: #006064; white-space: nowrap; }
+        .add-size-btns { display: flex; gap: 5px; flex: 1; justify-content: flex-end; }
+        .add-size-btn { padding: 6px 9px; border: 1px solid #0097a7; border-radius: 6px; background: #fff; color: #006064; font-weight: bold; font-size: 0.82em; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+        .add-size-btn.pm { background: #00838f; color: #fff; min-width: 48px; }
+        .add-size-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* 検尺条件エリア */
+        .spec-box { background: #f9fbe7; border: 1.5px solid #aed581; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+        .spec-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+        .spec-row label { font-size: 0.85em; font-weight: bold; color: #33691e; width: 35%; }
+        .spec-row select, .spec-row input[type="number"] { width: 63%; padding: 8px; border: 1px solid #c5e1a5; border-radius: 6px; font-size: 0.96rem; font-weight: bold; background: #fff; box-sizing: border-box; }
+
+        .quick-btns { display: flex; gap: 5px; margin-bottom: 9px; }
+        .quick-btn { flex: 1; padding: 6px 0; background: #fff; border: 1px solid #a1887f; border-radius: 5px; font-weight: bold; font-size: 0.82rem; color: #5d4037; cursor: pointer; touch-action: manipulation; }
+        .quick-btn.active-val { background: #5d4037; color: #fff; border-color: #3e2723; }
+
+        .qual-btns { display: flex; gap: 5px; width: 63%; }
+        .qual-btn { flex: 1; padding: 7px 0; background: #fff; border: 1.5px solid #90a4ae; border-radius: 6px; font-weight: bold; font-size: 0.85em; color: #37474f; cursor: pointer; touch-action: manipulation; }
+        .qual-btn.active-q { background: #2e7d32; color: #fff; border-color: #1b5e20; }
+
+        .round-box { background: #fff; border: 1px solid #c5e1a5; border-radius: 6px; padding: 7px 10px; margin-top: 2px; }
+        .round-label { display: flex; align-items: center; gap: 8px; font-size: 0.85em; font-weight: bold; color: #33691e; cursor: pointer; }
+        .round-label input { width: 17px; height: 17px; accent-color: #2e7d32; margin: 0; }
+
+        /* 結果サマリー＆集計テーブル */
+        .result-banner { background: #e8f5e9; border: 2px solid #4caf50; border-radius: 10px; padding: 12px; text-align: center; margin-bottom: 10px; }
+        .result-main { font-size: 1.75em; font-weight: bold; color: #d32f2f; }
+        .result-sub { font-size: 0.84em; color: #1b5e20; font-weight: bold; margin-top: 4px; }
+        .result-meta { font-size: 0.78em; color: #555; margin-top: 3px; }
+
+        .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+        .export-grid .full { grid-column: 1 / -1; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.79em; margin-top: 4px; }
+        th, td { border: 1px solid #e0d6cf; padding: 5px 3px; text-align: center; }
+        th { background: #efebe9; color: #5d4037; }
         .color-chip { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 3px; vertical-align: middle; border: 1px solid #333; }
 
+        details { margin-top: 8px; }
+        summary { cursor: pointer; font-weight: bold; font-size: 0.86em; color: #5d4037; padding: 4px 0; }
         .license-note { text-align: center; font-size: 0.72em; color: #8d6e63; margin-top: 6px; }
+
+        /* モーダル共通 */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 900; overflow-y: auto; }
+        .modal-content { background: white; margin: 7% auto; padding: 16px; width: 92%; max-width: 420px; border-radius: 12px; text-align: center; box-sizing: border-box; }
 
         /* ========== フルスクリーン連続撮影カメラUI ========== */
         #cameraModal {
@@ -85,109 +140,55 @@
             flex-direction: column; justify-content: space-between; overflow: hidden;
             user-select: none; -webkit-user-select: none;
         }
-        .cam-top-bar {
-            display: flex; justify-content: space-between; align-items: center; gap: 6px;
-            padding: 8px 10px; background: rgba(0,0,0,0.78); color: #fff; z-index: 10;
-        }
+        .cam-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 10px; background: rgba(0,0,0,0.78); color: #fff; z-index: 10; }
         .cam-pill { font-size: 0.82em; font-weight: bold; background: rgba(255,255,255,0.14); padding: 5px 9px; border-radius: 99px; white-space: nowrap; }
         .cam-pill.ok { background: rgba(46, 125, 50, 0.85); }
         .cam-top-btn { border: none; border-radius: 8px; padding: 6px 10px; font-weight: bold; font-size: 0.82em; color: #fff; cursor: pointer; touch-action: manipulation; }
 
-        .cam-stage {
-            position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
-            overflow: hidden; background: #000;
-        }
+        .cam-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; }
         #camVideo { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
-        #ghostOverlay {
-            position: absolute; pointer-events: none; z-index: 4;
-        }
-        #levelOverlay {
-            position: absolute; inset: 0; pointer-events: none; z-index: 6;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .level-readout {
-            position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
-            background: rgba(0,0,0,0.62); color: #fff; padding: 4px 10px; border-radius: 99px;
-            font-size: 0.78em; font-weight: bold; white-space: nowrap; border: 1px solid rgba(255,255,255,0.25);
-        }
+        #ghostOverlay { position: absolute; pointer-events: none; z-index: 4; }
+        #levelOverlay { position: absolute; inset: 0; pointer-events: none; z-index: 6; display: flex; align-items: center; justify-content: center; }
+        .level-readout { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.62); color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 0.78em; font-weight: bold; white-space: nowrap; border: 1px solid rgba(255,255,255,0.25); }
         .level-readout.is-level { background: rgba(46,125,50,0.85); border-color: #69f0ae; }
 
-        /* ロール水準器（中央水平バー） */
         .roll-guide { position: relative; width: 58%; max-width: 260px; height: 2px; }
         .roll-ref { position: absolute; inset: 0; border-top: 1.5px dashed rgba(255,255,255,0.5); }
-        .roll-bar {
-            position: absolute; left: 10%; right: 10%; top: -1px; height: 3px;
-            background: #ffca28; border-radius: 2px; box-shadow: 0 0 6px rgba(0,0,0,0.8);
-            transform-origin: center center; transition: background-color 0.12s;
-        }
+        .roll-bar { position: absolute; left: 10%; right: 10%; top: -1px; height: 3px; background: #ffca28; border-radius: 2px; box-shadow: 0 0 6px rgba(0,0,0,0.8); transform-origin: center center; transition: background-color 0.12s; }
         .roll-bar.is-level { background: #00e676; box-shadow: 0 0 10px #00e676; }
 
-        /* ピッチ水準器（右端縦バブル） */
-        .pitch-track {
-            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-            width: 14px; height: 110px; border-radius: 99px;
-            background: rgba(0,0,0,0.55); border: 1.5px solid rgba(255,255,255,0.5);
-        }
-        .pitch-center {
-            position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,0.75);
-        }
-        .pitch-bubble {
-            position: absolute; left: 2px; width: 10px; height: 10px; border-radius: 50%;
-            background: #ffca28; top: 50%; transform: translateY(-50%);
-        }
+        .pitch-track { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 14px; height: 110px; border-radius: 99px; background: rgba(0,0,0,0.55); border: 1.5px solid rgba(255,255,255,0.5); }
+        .pitch-center { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,0.75); }
+        .pitch-bubble { position: absolute; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #ffca28; top: 50%; transform: translateY(-50%); }
         .pitch-bubble.is-level { background: #00e676; box-shadow: 0 0 8px #00e676; }
 
-        /* 撮影結果トースト */
-        #camToast {
-            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-            background: rgba(0,0,0,0.82); color: #fff; padding: 7px 14px; border-radius: 10px;
-            font-size: 0.84em; font-weight: bold; z-index: 9; max-width: 90%; text-align: center;
-            display: none; border: 1.5px solid rgba(255,255,255,0.3);
-        }
+        #camToast { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.82); color: #fff; padding: 7px 14px; border-radius: 10px; font-size: 0.84em; font-weight: bold; z-index: 9; max-width: 90%; text-align: center; display: none; border: 1.5px solid rgba(255,255,255,0.3); }
         #camToast.ok { background: rgba(27, 94, 32, 0.92); border-color: #69f0ae; }
         #camToast.err { background: rgba(183, 28, 28, 0.92); border-color: #ff8a80; }
+        #camFlash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 12; transition: opacity 0.18s ease-out; }
 
-        #camFlash {
-            position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 12;
-            transition: opacity 0.18s ease-out;
-        }
-
-        .cam-bottom-bar {
-            background: rgba(0,0,0,0.86); padding: 8px 12px 14px; color: #fff; z-index: 10;
-        }
-        .cam-ghost-row {
-            display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.78em;
-        }
+        .cam-bottom-bar { background: rgba(0,0,0,0.86); padding: 8px 12px 14px; color: #fff; z-index: 10; }
+        .cam-ghost-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.78em; }
         .cam-ghost-row input[type="range"] { flex: 1; accent-color: #00e5ff; }
-        .cam-controls {
-            display: flex; align-items: center; justify-content: space-between; gap: 10px;
-        }
-        .cam-side-btn {
-            flex: 1; padding: 10px 6px; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 10px;
-            background: rgba(255,255,255,0.12); color: #fff; font-weight: bold; font-size: 0.82em;
-            cursor: pointer; touch-action: manipulation;
-        }
+        .cam-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .cam-side-btn { flex: 1; padding: 10px 6px; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 10px; background: rgba(255,255,255,0.12); color: #fff; font-weight: bold; font-size: 0.82em; cursor: pointer; touch-action: manipulation; }
         .cam-side-btn:disabled { opacity: 0.35; cursor: not-allowed; }
         .cam-side-btn.finish { background: #2e7d32; border-color: #69f0ae; }
-        .shutter-btn {
-            width: 68px; height: 68px; border-radius: 50%; border: 4px solid #fff;
-            background: #e53935; cursor: pointer; flex-shrink: 0; position: relative;
-            box-shadow: 0 0 12px rgba(229,57,53,0.6); touch-action: manipulation;
-        }
+        .shutter-btn { width: 68px; height: 68px; border-radius: 50%; border: 4px solid #fff; background: #e53935; cursor: pointer; flex-shrink: 0; box-shadow: 0 0 12px rgba(229,57,53,0.6); touch-action: manipulation; }
         .shutter-btn:active { transform: scale(0.93); }
         .shutter-btn:disabled { background: #757575; border-color: #bdbdbd; }
     </style>
 </head>
 <body>
 
+<!-- 1. 撮影・連結カード -->
 <div class="card">
     <div class="header">
-        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.3 連続連結</span></h2>
-        <span class="badge" id="backendBadge">⚡ WebGPU対応 ⇄</span>
-    </div>
-
-    <div class="hint">
-        <b>📸 Step 1（連続連結＋水準器＆ゴースト）：</b>カメラを起動し、前回の端（35%半透明）に丸太を重ねて連続撮影すると、3枚以上でも自動で1つの座標系へ連結します。
+        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.4 ポール検尺</span></h2>
+        <div class="header-right">
+            <span class="badge" id="backendBadge">⚡ WebGPU対応 ⇄</span>
+            <button type="button" class="settings-btn" onclick="openSettings()">⚙️ 設定</button>
+        </div>
     </div>
 
     <div class="dir-bar">
@@ -207,43 +208,33 @@
     </div>
 
     <div class="action-row" style="margin-bottom:4px;">
-        <button type="button" class="btn btn-orange" id="btnUndoFrame" onclick="undoLastFrame()" disabled style="padding:9px; font-size:0.88rem;">↩️ 最後の1枚を取消</button>
-        <button type="button" class="btn btn-gray" id="btnResetAll" onclick="resetAllFrames()" disabled style="padding:9px; font-size:0.88rem;">🗑️ 全リセット</button>
+        <button type="button" class="btn btn-orange" id="btnUndoFrame" onclick="undoLastFrame()" disabled style="padding:8px; font-size:0.86rem;">↩️ 最後の1枚取消</button>
+        <button type="button" class="btn btn-gray" id="btnResetAll" onclick="resetAllFrames()" disabled style="padding:8px; font-size:0.86rem;">🗑️ 全リセット</button>
     </div>
 
-    <div id="statusText">「📷 連続撮影カメラ」または「🖼️ 写真を追加」から開始してください</div>
+    <div id="statusText">1. ポールを置いた椪積を「📷 連続撮影」または「🖼️ 写真を追加」してください</div>
 </div>
 
-<!-- 統合結果＆全天星座マップ / 座標ベース合成写真 -->
-<div class="card" id="resultCard" style="display:none;">
-    <h3>📊 連続連結の結果</h3>
-
-    <div class="summary-grid">
-        <div class="metric highlight">
-            <div class="metric-label">重複除外後の合計本数（全 <span id="resFrameCount">0</span> 枚連結）</div>
-            <div class="metric-val"><span id="resTotalLogs">0</span> 本</div>
-        </div>
-        <div class="metric">
-            <div class="metric-label">累計検知（重複込み）</div>
-            <div class="metric-val"><span id="resRawTotal">0</span> 本</div>
-        </div>
-        <div class="metric">
-            <div class="metric-label">自動除外した重複</div>
-            <div class="metric-val" style="color:#c62828;"><span id="resDupTotal">0</span> 本</div>
-        </div>
+<!-- 2. 統合ビュー・仕上げ編集・ポール2点合わせ・検尺条件カード -->
+<div class="card" id="editCard" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 style="margin:0;">📐 仕上げ ＆ ポール合わせ</h3>
+        <span style="font-size:0.82em; font-weight:bold; color:#2e7d32;">
+            <span id="resFrameCount">0</span>枚連結 / <span id="resTotalLogs">0</span>本
+        </span>
     </div>
 
     <div class="mode-tabs">
-        <button type="button" class="tab-btn active" id="tabOverlay" onclick="setMergedViewMode('overlay')">🖼️ 座標ベース合成写真</button>
-        <button type="button" class="tab-btn" id="tabConstellation" onclick="setMergedViewMode('constellation')">🌌 全天の星座マップ</button>
+        <button type="button" class="tab-btn active" id="tabOverlay" onclick="setMergedViewMode('overlay')">🖼️ 合成写真</button>
+        <button type="button" class="tab-btn" id="tabConstellation" onclick="setMergedViewMode('constellation')">🌌 全天星座マップ</button>
     </div>
 
     <div class="slider-box" id="overlayCtrlBox">
-        <span>重ね透過:</span>
-        <input type="range" id="overlayAlphaSlider" min="30" max="100" value="85" oninput="updateOverlayAlpha(this.value)">
-        <span id="overlayAlphaVal">85%</span>
+        <span>透過:</span>
+        <input type="range" id="overlayAlphaSlider" min="35" max="100" value="88" oninput="updateOverlayAlpha(this.value)">
+        <span id="overlayAlphaVal">88%</span>
         <label class="chk-inline">
-            <input type="checkbox" id="chkShowBoxes" onchange="renderMergedCanvas()">枠表示
+            <input type="checkbox" id="chkShowBoxes" checked onchange="renderMergedCanvas()">楕円枠
         </label>
     </div>
 
@@ -251,24 +242,151 @@
         <canvas id="mergedCanvas"></canvas>
     </div>
 
-    <h3 style="margin-top:12px;">🎞️ 連結フレーム一覧</h3>
-    <table class="frame-table">
+    <!-- 拡大パネル（＋ － ← → ↑ ↓） -->
+    <div id="zoom-controls">
+        <button type="button" class="zoom-ctrl-btn zoom-pm" onclick="adjustZoom(0.5)" aria-label="拡大">＋</button>
+        <button type="button" class="zoom-ctrl-btn zoom-pm" onclick="adjustZoom(-0.5)" aria-label="縮小">－</button>
+        <button type="button" class="zoom-ctrl-btn" data-pan="left" aria-label="左へ移動">←</button>
+        <button type="button" class="zoom-ctrl-btn" data-pan="right" aria-label="右へ移動">→</button>
+        <button type="button" class="zoom-ctrl-btn" data-pan="up" aria-label="上へ移動">↑</button>
+        <button type="button" class="zoom-ctrl-btn" data-pan="down" aria-label="下へ移動">↓</button>
+    </div>
+
+    <!-- 編集ツールバー（ポール・消去・追加・戻す＋拡大） -->
+    <div class="edit-panel">
+        <div class="edit-guide" id="editGuideText">👆 2つの「＋」をポールの両端へ合わせてください（誤検知は「⚪ 消去」、漏れは「➕ 追加」）</div>
+        <div class="mode-switch-btns">
+            <button type="button" class="mode-btn active-pole" id="btnModePole" onclick="setInteractionMode('pole')">👆 ポール</button>
+            <button type="button" class="mode-btn" id="btnModeEraser" onclick="setInteractionMode('eraser')">⚪ 消去</button>
+            <button type="button" class="mode-btn" id="btnModeAdd" onclick="setInteractionMode('add')">➕ 追加</button>
+            <button type="button" class="mode-btn undo-btn" id="btnUndoEdit" onclick="undoLastEdit()" disabled>↩️ 戻す</button>
+        </div>
+
+        <!-- 個別追加モード時のサイズ微調整バー（案A） -->
+        <div id="add-size-bar">
+            <span class="add-size-label" id="addSizeLabel">周囲サイズ自動</span>
+            <div class="add-size-btns">
+                <button type="button" class="add-size-btn pm" id="btnAddSmaller" onclick="adjustLastAddedSize(0.9)" disabled>－ 小</button>
+                <button type="button" class="add-size-btn pm" id="btnAddLarger" onclick="adjustLastAddedSize(1.1)" disabled>＋ 大</button>
+                <button type="button" class="add-size-btn" onclick="resetManualAddSize()">自動サイズ</button>
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-zoom" id="btnToggleZoom" style="padding:8px; font-size:0.88rem; margin-bottom:0;" onclick="toggleZoomMode()">🔍 拡大して合わせる</button>
+    </div>
+
+    <!-- 検尺条件（樹種・材質・材長・ポール実寸・2cm括約） -->
+    <div class="spec-box">
+        <div class="spec-row">
+            <label>🌲 樹種</label>
+            <select id="treeType" class="tree-selector" onchange="onSpecChanged()"></select>
+        </div>
+
+        <div class="spec-row">
+            <label>🏷️ 材質</label>
+            <div class="qual-btns">
+                <button type="button" class="qual-btn" data-q="A" onclick="setQuality('A')">A</button>
+                <button type="button" class="qual-btn" data-q="B" onclick="setQuality('B')">B</button>
+                <button type="button" class="qual-btn" data-q="C" onclick="setQuality('C')">C</button>
+                <button type="button" class="qual-btn active-q" data-q="不明" onclick="setQuality('不明')">不明</button>
+            </div>
+        </div>
+
+        <div class="spec-row" style="margin-bottom:4px;">
+            <label>📏 材長(m)</label>
+            <input type="number" id="logLength" value="4.0" step="0.1" min="0.5" oninput="syncQuickButtons(); onSpecChanged();">
+        </div>
+        <div class="quick-btns" id="lenQuickBtns">
+            <button type="button" class="quick-btn" onclick="setQuickLength(2.0)">2m</button>
+            <button type="button" class="quick-btn" onclick="setQuickLength(3.0)">3m</button>
+            <button type="button" class="quick-btn active-val" onclick="setQuickLength(4.0)">4m</button>
+            <button type="button" class="quick-btn" onclick="setQuickLength(6.0)">6m</button>
+        </div>
+
+        <div class="spec-row" style="margin-bottom:4px;">
+            <label>📍 ポール実寸(m)</label>
+            <input type="number" id="poleLength" value="2.0" step="0.1" min="0.1" oninput="syncQuickButtons(); onSpecChanged();">
+        </div>
+        <div class="quick-btns" id="poleQuickBtns">
+            <button type="button" class="quick-btn" onclick="setQuickPole(1.0)">1.0m</button>
+            <button type="button" class="quick-btn" onclick="setQuickPole(1.5)">1.5m</button>
+            <button type="button" class="quick-btn active-val" onclick="setQuickPole(2.0)">2.0m</button>
+            <button type="button" class="quick-btn" onclick="setQuickPole(3.0)">3.0m</button>
+        </div>
+
+        <div class="round-box">
+            <label class="round-label">
+                <input type="checkbox" id="round2cmCheck" checked onchange="onSpecChanged()">
+                <span>２㎝括約（短径を2cm単位で切り捨て）</span>
+            </label>
+        </div>
+    </div>
+
+    <button type="button" class="btn btn-orange" style="padding:13px; font-size:1.02rem;" onclick="confirmPoleAndCalculate()">✅ ポール確定 ＆ 材積を一括計算</button>
+</div>
+
+<!-- 3. 計算結果・径級別集計・出力カード -->
+<div class="card" id="calcResultCard" style="display:none;">
+    <h3>📊 検尺結果 ＆ 出力</h3>
+
+    <div class="result-banner">
+        <div style="font-size:0.82em; color:#2e7d32; font-weight:bold;">合計材積（末口自乗法）</div>
+        <div class="result-main"><span id="outTotalVol">0.000</span> m³</div>
+        <div class="result-sub">本数: <span id="outTotalCount">0</span> 本 ／ 平均末口径: <span id="outAvgDia">0.0</span> cm</div>
+        <div class="result-meta" id="outMetaSummary">-</div>
+    </div>
+
+    <div class="export-grid">
+        <button type="button" class="btn btn-orange full" onclick="openSavePreview()">📸 証拠画像を保存 / 共有</button>
+        <button type="button" class="btn btn-green" onclick="exportCsv()">📄 CSV出力</button>
+        <button type="button" class="btn btn-purple" onclick="exportJson3D()">🧊 3D用JSON出力</button>
+    </div>
+
+    <h3 style="margin-top:6px;">📈 径級別 集計表</h3>
+    <table>
         <thead>
-            <tr>
-                <th>#</th>
-                <th>検知</th>
-                <th>新規</th>
-                <th>重複</th>
-                <th>一致度</th>
-                <th>傾き</th>
-                <th>縮尺</th>
-            </tr>
+            <tr><th>末口径(cm)</th><th>本数</th><th>材積(m³)</th><th>構成比</th></tr>
         </thead>
-        <tbody id="frameTableBody"></tbody>
+        <tbody id="gradeTableBody"></tbody>
     </table>
+
+    <details>
+        <summary>🎞️ 連結フレーム詳細（累計 <span id="resRawTotal">0</span> 本 / 重複除外 <span id="resDupTotal">0</span> 本）</summary>
+        <table>
+            <thead>
+                <tr><th>#</th><th>検知</th><th>新規</th><th>重複</th><th>一致度</th><th>傾き</th><th>縮尺</th></tr>
+            </thead>
+            <tbody id="frameTableBody"></tbody>
+        </table>
+    </details>
 </div>
 
 <div class="license-note">ONNX Runtime Web v1.31.1 (MIT) / YOLOX-S Custom Model v47 (Apache-2.0)</div>
+
+<!-- 樹種カスタマイズ設定モーダル -->
+<div id="settingsModal" class="modal">
+    <div class="modal-content">
+        <h3 style="margin-top:0; border-bottom:2px solid #8b4513; padding-bottom:6px;">⚙️ 設定（追加樹種）</h3>
+        <div id="customTreeInputs" style="text-align:left; margin:10px 0;"></div>
+        <div class="action-row" style="margin-bottom:0;">
+            <button type="button" class="btn btn-gray" onclick="closeSettings()">閉じる</button>
+            <button type="button" class="btn btn-green" onclick="saveSettings()">保存</button>
+        </div>
+    </div>
+</div>
+
+<!-- 証拠画像保存プレビューモーダル -->
+<div id="savePreviewModal" class="modal">
+    <div class="modal-content">
+        <h3 style="margin-top:0; color:#1565c0;">📸 証拠画像プレビュー</h3>
+        <p style="font-size:0.78em; color:#666; margin-top:0;">撮影日時・GPS・条件・径級ラベル付き（十字マーカー除外）</p>
+        <img id="previewImg" style="width:100%; border-radius:8px; border:2px solid #ccc; margin-bottom:10px;">
+        <div class="action-row" style="margin-bottom:0;">
+            <button type="button" class="btn btn-gray" onclick="closeSaveModal()">閉じる</button>
+            <button type="button" class="btn btn-orange" onclick="downloadEvidenceImage()">💾 共有 / 保存</button>
+        </div>
+    </div>
+</div>
 
 <!-- フルスクリーン連続撮影カメラモーダル -->
 <div id="cameraModal">
@@ -283,7 +401,6 @@
         <video id="camVideo" autoplay playsinline muted></video>
         <canvas id="ghostOverlay"></canvas>
 
-        <!-- 水準器オーバーレイ -->
         <div id="levelOverlay">
             <div class="level-readout" id="levelReadout">📐 水準器待機中</div>
             <div class="roll-guide">
@@ -309,7 +426,7 @@
         <div class="cam-controls">
             <button type="button" class="cam-side-btn" id="btnCamUndo" onclick="undoLastFrame()" disabled>↩️ 1枚戻す</button>
             <button type="button" class="shutter-btn" id="btnShutter" onclick="captureAndLinkFrame()" aria-label="撮影"></button>
-            <button type="button" class="cam-side-btn finish" onclick="closeContinuousCamera()">✅ 完了して確認</button>
+            <button type="button" class="cam-side-btn finish" onclick="closeContinuousCamera()">✅ 完了して検尺</button>
         </div>
     </div>
 </div>
@@ -318,10 +435,7 @@
     // ==========================================
     // YOLOX-S ONNX 推論設定（WebGPU優先 + WASM自動退避 / 15%多め固定）
     // ==========================================
-    const ONNX_MODEL_PARTS = [
-        './yolox_s_log.onnx.part1',
-        './yolox_s_log.onnx.part2'
-    ];
+    const ONNX_MODEL_PARTS = ['./yolox_s_log.onnx.part1', './yolox_s_log.onnx.part2'];
     const WASM_PARTS = [
         './ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm.part1',
         './ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm.part2'
@@ -330,13 +444,16 @@
     const MODEL_CACHE_NAME = 'log-volume-3d-yolox-v47';
     const WASM_CACHE_NAME = 'log-volume-3d-ort-webgpu-v1.31.1-asyncify';
     const BACKEND_PREF_KEY = 'ort_backend_pref_v1';
+    const SETTINGS_KEY = 'log_volume_3d_settings_v1';
+    const LAST_SPEC_KEY = 'log_volume_3d_last_spec_v1';
 
+    const DEFAULT_TREES = ['スギ', 'ヒノキ', '他針', '他広'];
     const MODEL_INPUT_SIZE = 640;
     const CONF_THRESHOLD = 0.15;
     const IOU_THRESHOLD = 0.50;
     const MAX_OBJECTS = 2000;
     const MATCH_TOLERANCE = 0.65;
-    const GHOST_RATIO = 0.35; // 前回画像の端35%をゴースト表示
+    const GHOST_RATIO = 0.35;
 
     const FRAME_COLORS = [
         '#39ff14', '#ffea00', '#00e5ff', '#ff6e40', '#ea80fc',
@@ -345,6 +462,8 @@
 
     const statusText = document.getElementById('statusText');
     const backendBadge = document.getElementById('backendBadge');
+    const mergedCanvas = document.getElementById('mergedCanvas');
+    const mctx = mergedCanvas.getContext('2d', { willReadFrequently: true });
 
     // ONNXバックエンド状態
     let ortSession = null;
@@ -355,15 +474,44 @@
     let wasmBlobUrl = null;
     let prepCanvas = null;
 
-    // 連続連結データ（Step 2の検尺・Step 3の3D出力へそのまま引き継ぐ構造）
-    // frames[k] = { index, canvas, thumb, w, h, boxes, globalTf, localTf, newCount, dupCount, ncc, avgErr, sec }
-    // globalLogs[n] = { id, frameIdx, gx, gy, grx, gry, gr, gRot, score }
+    // 連結フレーム＆統合丸太（グローバル座標）
     let frames = [];
-    let globalLogs = [];
-    let moveDirection = 'LR'; // 'LR' (左→右) | 'RL' (右→左)
+    let globalLogs = []; // { id, frameIdx, gx, gy, grx, gry, gr, gRot, score, isManual, diaCm, rawShortCm, rawLongCm, volM3 }
+    let moveDirection = 'LR';
     let mergedViewMode = 'overlay';
-    let overlayAlpha = 0.85;
+    let overlayAlpha = 0.88;
     let isProcessingFrame = false;
+
+    // ワールド座標 ⇄ 統合キャンバス座標の変換情報
+    let worldMeta = { minX: 0, minY: 0, maxX: 1, maxY: 1, drawScale: 1, pad: 20 };
+
+    // 編集・ポール2点合わせ・検尺状態
+    let interactionMode = 'pole'; // 'pole' | 'eraser' | 'add'
+    let polePoints = [];          // [{ gx, gy }, { gx, gy }]（グローバル座標）
+    let isCalculated = false;
+    let pxPerMeterGlobal = 0;
+    let currentQuality = '不明';
+    let currentSettings = { customTrees: [] };
+    let editHistory = [];         // { type: 'erase', logs: [...] } | { type: 'add', log }
+    let lastAddedLog = null;
+    let manualAddSizeGlobal = null; // { rx, ry }
+
+    // ポインタ・ズーム状態
+    let activePointerId = null;
+    let pointerDownClientX = 0;
+    let pointerDownClientY = 0;
+    let draggingPoleIdx = -1;
+    let isErasing = false;
+    let currentEraseBatch = [];
+    let isZoomPanelOpen = false;
+    let zoomScale = 1.0;
+    let panX = 0;
+    let panY = 0;
+    let panRepeatTimer = null;
+
+    // GPS・方位角・プレビュー
+    let capturedGeo = { lat: null, lon: null, headingDeg: null };
+    let previewDataUrl = null;
 
     // ライブカメラ＆水準器状態
     let mediaStream = null;
@@ -380,10 +528,20 @@
                 .then(reg => reg.update())
                 .catch(err => console.log('SW fail', err));
         }
+        const treeBox = document.getElementById('customTreeInputs');
+        for (let i = 1; i <= 5; i++) {
+            treeBox.innerHTML += `<input type="text" id="customTree${i}" placeholder="追加樹種 ${i}" style="width:100%; padding:8px; margin-bottom:6px; box-sizing:border-box; border:1px solid #ccc; border-radius:6px;">`;
+        }
         updateBackendBadge();
+        loadSettings();
+        loadLastSpec();
+        initPanButtons();
         window.addEventListener('resize', syncGhostOverlayBounds);
     });
 
+    // ==========================================
+    // バックエンド管理（WebGPU / WASM 自動退避＋手動切替）
+    // ==========================================
     function updateBackendBadge() {
         if (activeBackend === 'webgpu') {
             backendBadge.innerText = '⚡ WebGPU ⇄';
@@ -402,9 +560,7 @@
 
     async function releaseCurrentSession() {
         if (ortSession) {
-            try {
-                if (typeof ortSession.release === 'function') await ortSession.release();
-            } catch (e) {}
+            try { if (typeof ortSession.release === 'function') await ortSession.release(); } catch (e) {}
             ortSession = null;
         }
         activeBackend = null;
@@ -419,16 +575,11 @@
             ? `推論モードを「🐢 WASM（安定）」へ切り替えますか？${reasonNote}`
             : `推論モードを「⚡ WebGPU（高速）」へ切り替えますか？${reasonNote}`;
         if (!confirm(msg)) return;
-
         forceWasmFallback = (nextMode === 'wasm');
         webgpuVerifiedOk = false;
         webgpuErrorReason = forceWasmFallback ? '手動でWASMへ切替済み' : '';
         localStorage.setItem(BACKEND_PREF_KEY, nextMode);
         await releaseCurrentSession();
-        statusText.innerText = (nextMode === 'wasm')
-            ? '🐢 WASMへ切り替えました'
-            : '⚡ WebGPUへ切り替えました';
-        statusText.style.color = '#1565c0';
     }
 
     function setMoveDirection(dir) {
@@ -440,34 +591,125 @@
     }
 
     // ==========================================
-    // 2D相似変換ユーティリティ（統一形式：x' = a*x - b*y + tx, y' = b*x + a*y + ty）
+    // 樹種設定・検尺条件の保存＆復元
     // ==========================================
-    function identitySim() {
-        return { a: 1, b: 0, tx: 0, ty: 0, scale: 1, rotRad: 0 };
+    function openSettings() {
+        for (let i = 1; i <= 5; i++) {
+            document.getElementById(`customTree${i}`).value = currentSettings.customTrees[i - 1] || '';
+        }
+        document.getElementById('settingsModal').style.display = 'block';
+    }
+    function closeSettings() { document.getElementById('settingsModal').style.display = 'none'; }
+    function saveSettings() {
+        const arr = [];
+        for (let i = 1; i <= 5; i++) {
+            const v = document.getElementById(`customTree${i}`).value.trim();
+            if (v) arr.push(v);
+        }
+        currentSettings.customTrees = arr;
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(currentSettings));
+        updateTreeSelectors();
+        closeSettings();
+    }
+    function loadSettings() {
+        try {
+            const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+            if (s && Array.isArray(s.customTrees)) currentSettings = s;
+        } catch (e) {}
+        updateTreeSelectors();
+    }
+    function updateTreeSelectors() {
+        const opts = [...DEFAULT_TREES, ...currentSettings.customTrees];
+        document.querySelectorAll('.tree-selector').forEach(sel => {
+            const cur = sel.value;
+            sel.innerHTML = '';
+            opts.forEach(t => sel.appendChild(new Option(t, t)));
+            if (opts.includes(cur)) sel.value = cur;
+        });
     }
 
-    function applySim(tf, x, y) {
-        return {
-            x: tf.a * x - tf.b * y + tf.tx,
-            y: tf.b * x + tf.a * y + tf.ty
-        };
+    function setQuality(q) {
+        currentQuality = q;
+        document.querySelectorAll('.qual-btn').forEach(btn => {
+            btn.classList.toggle('active-q', btn.getAttribute('data-q') === q);
+        });
+        onSpecChanged();
+    }
+    function setQuickLength(v) {
+        document.getElementById('logLength').value = v.toFixed(1);
+        syncQuickButtons();
+        onSpecChanged();
+    }
+    function setQuickPole(v) {
+        document.getElementById('poleLength').value = v.toFixed(1);
+        syncQuickButtons();
+        onSpecChanged();
+    }
+    function syncQuickButtons() {
+        const lv = parseFloat(document.getElementById('logLength').value);
+        document.querySelectorAll('#lenQuickBtns .quick-btn').forEach(b => {
+            b.classList.toggle('active-val', Math.abs(parseFloat(b.innerText) - lv) < 0.01);
+        });
+        const pv = parseFloat(document.getElementById('poleLength').value);
+        document.querySelectorAll('#poleQuickBtns .quick-btn').forEach(b => {
+            b.classList.toggle('active-val', Math.abs(parseFloat(b.innerText) - pv) < 0.01);
+        });
+    }
+    function saveLastSpec() {
+        localStorage.setItem(LAST_SPEC_KEY, JSON.stringify({
+            tree: document.getElementById('treeType').value,
+            quality: currentQuality,
+            length: document.getElementById('logLength').value,
+            pole: document.getElementById('poleLength').value,
+            round2cm: document.getElementById('round2cmCheck').checked
+        }));
+    }
+    function loadLastSpec() {
+        try {
+            const s = JSON.parse(localStorage.getItem(LAST_SPEC_KEY) || 'null');
+            if (!s) { syncQuickButtons(); return; }
+            const sel = document.getElementById('treeType');
+            if (s.tree && Array.from(sel.options).some(o => o.value === s.tree)) sel.value = s.tree;
+            if (s.quality) setQuality(s.quality);
+            if (s.length) document.getElementById('logLength').value = s.length;
+            if (s.pole) document.getElementById('poleLength').value = s.pole;
+            if (typeof s.round2cm === 'boolean') document.getElementById('round2cmCheck').checked = s.round2cm;
+        } catch (e) {}
+        syncQuickButtons();
+    }
+    function onSpecChanged() {
+        saveLastSpec();
+        if (isCalculated && polePoints.length === 2) {
+            recomputeVolumesFromPole(false);
+        }
     }
 
+    // ==========================================
+    // 2D相似変換＆座標変換ユーティリティ
+    // ==========================================
+    function identitySim() { return { a: 1, b: 0, tx: 0, ty: 0, scale: 1, rotRad: 0 }; }
+    function applySim(tf, x, y) { return { x: tf.a * x - tf.b * y + tf.tx, y: tf.b * x + tf.a * y + tf.ty }; }
     function invertSim(tf) {
         const s2 = tf.a * tf.a + tf.b * tf.b;
-        const ia = tf.a / s2;
-        const ib = -tf.b / s2;
-        const itx = -(ia * tf.tx - ib * tf.ty);
-        const ity = -(ib * tf.tx + ia * tf.ty);
-        return { a: ia, b: ib, tx: itx, ty: ity, scale: Math.hypot(ia, ib), rotRad: Math.atan2(ib, ia) };
+        const ia = tf.a / s2, ib = -tf.b / s2;
+        return { a: ia, b: ib, tx: -(ia * tf.tx - ib * tf.ty), ty: -(ib * tf.tx + ia * tf.ty), scale: Math.hypot(ia, ib), rotRad: Math.atan2(ib, ia) };
     }
-
     function composeSim(tf2, tf1) {
         const a = tf2.a * tf1.a - tf2.b * tf1.b;
         const b = tf2.b * tf1.a + tf2.a * tf1.b;
-        const tx = tf2.a * tf1.tx - tf2.b * tf1.ty + tf2.tx;
-        const ty = tf2.b * tf1.tx + tf2.a * tf1.ty + tf2.ty;
-        return { a, b, tx, ty, scale: Math.hypot(a, b), rotRad: Math.atan2(b, a) };
+        return { a, b, tx: tf2.a * tf1.tx - tf2.b * tf1.ty + tf2.tx, ty: tf2.b * tf1.tx + tf2.a * tf1.ty + tf2.ty, scale: Math.hypot(a, b), rotRad: Math.atan2(b, a) };
+    }
+    function globalToCanvas(gx, gy) {
+        return {
+            x: worldMeta.pad + (gx - worldMeta.minX) * worldMeta.drawScale,
+            y: worldMeta.pad + (gy - worldMeta.minY) * worldMeta.drawScale
+        };
+    }
+    function canvasToGlobal(cx, cy) {
+        return {
+            gx: (cx - worldMeta.pad) / worldMeta.drawScale + worldMeta.minX,
+            gy: (cy - worldMeta.pad) / worldMeta.drawScale + worldMeta.minY
+        };
     }
 
     // ==========================================
@@ -480,13 +722,13 @@
                 const cached = await cache.match(url);
                 if (cached) return await cached.arrayBuffer();
                 const res = await fetch(url);
-                if (!res.ok) throw new Error(`${url} の取得に失敗 (HTTP ${res.status})`);
+                if (!res.ok) throw new Error(`${url} 取得失敗 (${res.status})`);
                 await cache.put(url, res.clone());
                 return await res.arrayBuffer();
             } catch (e) {}
         }
         const res = await fetch(url);
-        if (!res.ok) throw new Error(`${url} の取得に失敗 (HTTP ${res.status})`);
+        if (!res.ok) throw new Error(`${url} 取得失敗 (${res.status})`);
         return await res.arrayBuffer();
     }
 
@@ -495,77 +737,50 @@
         const total = buffers.reduce((s, b) => s + b.byteLength, 0);
         const merged = new Uint8Array(total);
         let offset = 0;
-        for (const buf of buffers) {
-            merged.set(new Uint8Array(buf), offset);
-            offset += buf.byteLength;
-        }
+        for (const buf of buffers) { merged.set(new Uint8Array(buf), offset); offset += buf.byteLength; }
         return merged;
     }
 
     async function ensureOnnxSession() {
         if (ortSession) return ortSession;
-        if (typeof ort === 'undefined') {
-            throw new Error("推論エンジンが読み込まれていません。初回はオンライン環境で開いてください。");
-        }
+        if (typeof ort === 'undefined') throw new Error("推論エンジン未読込です。オンラインで再読み込みしてください。");
 
         if (!wasmBlobUrl) {
             const wasmMerged = await fetchAndMergeParts(WASM_PARTS, WASM_CACHE_NAME);
             wasmBlobUrl = URL.createObjectURL(new Blob([wasmMerged], { type: 'application/wasm' }));
         }
-
-        ort.env.wasm.wasmPaths = {
-            mjs: new URL(ORT_MJS_PATH, window.location.href).href,
-            wasm: wasmBlobUrl
-        };
+        ort.env.wasm.wasmPaths = { mjs: new URL(ORT_MJS_PATH, window.location.href).href, wasm: wasmBlobUrl };
         ort.env.wasm.numThreads = 1;
         ort.env.wasm.simd = true;
 
         const modelBytes = await fetchAndMergeParts(ONNX_MODEL_PARTS, MODEL_CACHE_NAME);
 
-        if (!forceWasmFallback) {
-            if (!('gpu' in navigator) || !navigator.gpu) {
-                webgpuErrorReason = 'ブラウザがWebGPUに非対応です';
-            } else {
-                try {
-                    const adapter = await navigator.gpu.requestAdapter();
-                    if (!adapter) {
-                        webgpuErrorReason = 'GPUアダプタを取得できませんでした';
-                    } else {
-                        ortSession = await ort.InferenceSession.create(modelBytes, {
-                            executionProviders: ['webgpu'],
-                            graphOptimizationLevel: 'all'
-                        });
-                        activeBackend = 'webgpu';
-                        webgpuErrorReason = '';
-                        updateBackendBadge();
-                        return ortSession;
-                    }
-                } catch (gpuErr) {
-                    webgpuErrorReason = `WebGPU初期化失敗: ${gpuErr && gpuErr.message ? gpuErr.message : String(gpuErr)}`;
+        if (!forceWasmFallback && ('gpu' in navigator) && navigator.gpu) {
+            try {
+                const adapter = await navigator.gpu.requestAdapter();
+                if (adapter) {
+                    ortSession = await ort.InferenceSession.create(modelBytes, { executionProviders: ['webgpu'], graphOptimizationLevel: 'all' });
+                    activeBackend = 'webgpu';
+                    webgpuErrorReason = '';
+                    updateBackendBadge();
+                    return ortSession;
                 }
+            } catch (gpuErr) {
+                webgpuErrorReason = `WebGPU初期化失敗: ${gpuErr && gpuErr.message ? gpuErr.message : String(gpuErr)}`;
             }
         }
 
-        ortSession = await ort.InferenceSession.create(modelBytes, {
-            executionProviders: ['wasm'],
-            graphOptimizationLevel: 'all'
-        });
+        ortSession = await ort.InferenceSession.create(modelBytes, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
         activeBackend = 'wasm';
         updateBackendBadge();
         return ortSession;
     }
 
     function preprocessImageToTensor(srcCanvas) {
-        if (!prepCanvas) {
-            prepCanvas = document.createElement('canvas');
-            prepCanvas.width = MODEL_INPUT_SIZE;
-            prepCanvas.height = MODEL_INPUT_SIZE;
-        }
+        if (!prepCanvas) { prepCanvas = document.createElement('canvas'); prepCanvas.width = MODEL_INPUT_SIZE; prepCanvas.height = MODEL_INPUT_SIZE; }
         const pctx = prepCanvas.getContext('2d', { willReadFrequently: true });
-        pctx.imageSmoothingEnabled = true;
-        pctx.imageSmoothingQuality = 'high';
+        pctx.imageSmoothingEnabled = true; pctx.imageSmoothingQuality = 'high';
         pctx.drawImage(srcCanvas, 0, 0, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE);
-
         const imgData = pctx.getImageData(0, 0, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE).data;
         const area = MODEL_INPUT_SIZE * MODEL_INPUT_SIZE;
         const floatData = new Float32Array(3 * area);
@@ -584,58 +799,34 @@
         const iw = Math.max(0, ix2 - ix1), ih = Math.max(0, iy2 - iy1);
         const inter = iw * ih;
         if (inter <= 0) return 0;
-        const aA = (a.x2 - a.x1) * (a.y2 - a.y1);
-        const aB = (b.x2 - b.x1) * (b.y2 - b.y1);
-        return inter / (aA + aB - inter + 1e-6);
+        return inter / ((a.x2 - a.x1) * (a.y2 - a.y1) + (b.x2 - b.x1) * (b.y2 - b.y1) - inter + 1e-6);
     }
 
     function postprocessYoloxOutput(data, dims, imgW, imgH, confThreshold) {
         const numAnchors = dims[1], numProps = dims[2], numClasses = numProps - 5;
-        const scaleX = imgW / MODEL_INPUT_SIZE;
-        const scaleY = imgH / MODEL_INPUT_SIZE;
-
+        const scaleX = imgW / MODEL_INPUT_SIZE, scaleY = imgH / MODEL_INPUT_SIZE;
         const boxes = [];
         for (let i = 0; i < numAnchors; i++) {
             const offset = i * numProps;
             const objConf = data[offset + 4];
             if (objConf < confThreshold) continue;
             let bestCls = 0;
-            for (let c = 0; c < numClasses; c++) {
-                const s = data[offset + 5 + c];
-                if (s > bestCls) bestCls = s;
-            }
+            for (let c = 0; c < numClasses; c++) { const s = data[offset + 5 + c]; if (s > bestCls) bestCls = s; }
             const score = objConf * bestCls;
             if (score < confThreshold) continue;
-
-            const cx = data[offset], cy = data[offset + 1];
-            const bw = data[offset + 2], bh = data[offset + 3];
-            const x1 = Math.max(0, (cx - bw / 2) * scaleX);
-            const y1 = Math.max(0, (cy - bh / 2) * scaleY);
-            const x2 = Math.min(imgW, (cx + bw / 2) * scaleX);
-            const y2 = Math.min(imgH, (cy + bh / 2) * scaleY);
+            const cx = data[offset], cy = data[offset + 1], bw = data[offset + 2], bh = data[offset + 3];
+            const x1 = Math.max(0, (cx - bw / 2) * scaleX), y1 = Math.max(0, (cy - bh / 2) * scaleY);
+            const x2 = Math.min(imgW, (cx + bw / 2) * scaleX), y2 = Math.min(imgH, (cy + bh / 2) * scaleY);
             if ((x2 - x1) > 2 && (y2 - y1) > 2) {
-                boxes.push({
-                    x1, y1, x2, y2, score,
-                    cx: (x1 + x2) / 2,
-                    cy: (y1 + y2) / 2,
-                    rx: (x2 - x1) / 2,
-                    ry: (y2 - y1) / 2,
-                    r: ((x2 - x1) + (y2 - y1)) / 4
-                });
+                boxes.push({ x1, y1, x2, y2, score, cx: (x1 + x2) / 2, cy: (y1 + y2) / 2, rx: (x2 - x1) / 2, ry: (y2 - y1) / 2, r: ((x2 - x1) + (y2 - y1)) / 4 });
             }
         }
-
         boxes.sort((a, b) => b.score - a.score);
         const kept = [];
         for (let i = 0; i < boxes.length; i++) {
             let sup = false;
-            for (let j = 0; j < kept.length; j++) {
-                if (calcIoU(boxes[i], kept[j]) > IOU_THRESHOLD) { sup = true; break; }
-            }
-            if (!sup) {
-                kept.push(boxes[i]);
-                if (kept.length >= MAX_OBJECTS) break;
-            }
+            for (let j = 0; j < kept.length; j++) { if (calcIoU(boxes[i], kept[j]) > IOU_THRESHOLD) { sup = true; break; } }
+            if (!sup) { kept.push(boxes[i]); if (kept.length >= MAX_OBJECTS) break; }
         }
         return kept;
     }
@@ -652,16 +843,8 @@
     }
 
     function disposeOrtResources(inputTensor, results) {
-        if (inputTensor && typeof inputTensor.dispose === 'function') {
-            try { inputTensor.dispose(); } catch (e) {}
-        }
-        if (results) {
-            Object.values(results).forEach(t => {
-                if (t && typeof t.dispose === 'function') {
-                    try { t.dispose(); } catch (e) {}
-                }
-            });
-        }
+        if (inputTensor && typeof inputTensor.dispose === 'function') { try { inputTensor.dispose(); } catch (e) {} }
+        if (results) Object.values(results).forEach(t => { if (t && typeof t.dispose === 'function') { try { t.dispose(); } catch (e) {} } });
     }
 
     async function runInferenceOnCanvas(srcCanvas) {
@@ -669,39 +852,25 @@
         let inputTensor = null, results = null;
         try {
             inputTensor = preprocessImageToTensor(srcCanvas);
-            const inputName = ortSession.inputNames[0] || 'images';
-            const outputName = ortSession.outputNames[0] || 'output';
-            results = await ortSession.run({ [inputName]: inputTensor });
-            const outputTensor = results[outputName];
-            const outputData = (typeof outputTensor.getData === 'function')
-                ? await outputTensor.getData()
-                : outputTensor.data;
-            const dets = postprocessYoloxOutput(outputData, outputTensor.dims, srcCanvas.width, srcCanvas.height, CONF_THRESHOLD);
+            results = await ortSession.run({ [ortSession.inputNames[0] || 'images']: inputTensor });
+            const outT = results[ortSession.outputNames[0] || 'output'];
+            const outData = (typeof outT.getData === 'function') ? await outT.getData() : outT.data;
+            const dets = postprocessYoloxOutput(outData, outT.dims, srcCanvas.width, srcCanvas.height, CONF_THRESHOLD);
 
             if (activeBackend === 'webgpu') {
-                const health = inspectYoloxOutputHealth(outputData, outputTensor.dims);
+                const health = inspectYoloxOutputHealth(outData, outT.dims);
                 if (health.hasInvalid || health.maxObjConf < 0.001) {
-                    disposeOrtResources(inputTensor, results);
-                    inputTensor = null; results = null;
+                    disposeOrtResources(inputTensor, results); inputTensor = null; results = null;
                     webgpuErrorReason = health.hasInvalid ? 'WebGPU出力異常(NaN)' : 'WebGPU出力異常(全0)';
-                    forceWasmFallback = true;
-                    localStorage.setItem(BACKEND_PREF_KEY, 'wasm');
-                    await releaseCurrentSession();
-                    await ensureOnnxSession();
+                    forceWasmFallback = true; localStorage.setItem(BACKEND_PREF_KEY, 'wasm');
+                    await releaseCurrentSession(); await ensureOnnxSession();
                     return await runInferenceOnCanvas(srcCanvas);
                 }
                 if (dets.length === 0 && !webgpuVerifiedOk) {
-                    disposeOrtResources(inputTensor, results);
-                    inputTensor = null; results = null;
-                    forceWasmFallback = true;
-                    await releaseCurrentSession();
-                    await ensureOnnxSession();
+                    disposeOrtResources(inputTensor, results); inputTensor = null; results = null;
+                    forceWasmFallback = true; await releaseCurrentSession(); await ensureOnnxSession();
                     const wasmDets = await runInferenceOnCanvas(srcCanvas);
-                    if (wasmDets.length > 0) {
-                        webgpuErrorReason = 'WebGPUで0本誤出力のためWASMへ切替';
-                        localStorage.setItem(BACKEND_PREF_KEY, 'wasm');
-                        updateBackendBadge();
-                    }
+                    if (wasmDets.length > 0) { webgpuErrorReason = 'WebGPUで0本誤出力のためWASMへ切替'; localStorage.setItem(BACKEND_PREF_KEY, 'wasm'); updateBackendBadge(); }
                     return wasmDets;
                 }
                 if (dets.length > 0) webgpuVerifiedOk = true;
@@ -709,13 +878,10 @@
             return dets;
         } catch (err) {
             if (activeBackend === 'webgpu') {
-                disposeOrtResources(inputTensor, results);
-                inputTensor = null; results = null;
+                disposeOrtResources(inputTensor, results); inputTensor = null; results = null;
                 webgpuErrorReason = `WebGPU推論失敗: ${err && err.message ? err.message : String(err)}`;
-                forceWasmFallback = true;
-                localStorage.setItem(BACKEND_PREF_KEY, 'wasm');
-                await releaseCurrentSession();
-                await ensureOnnxSession();
+                forceWasmFallback = true; localStorage.setItem(BACKEND_PREF_KEY, 'wasm');
+                await releaseCurrentSession(); await ensureOnnxSession();
                 return await runInferenceOnCanvas(srcCanvas);
             }
             throw err;
@@ -725,240 +891,167 @@
     }
 
     // ==========================================
-    // 超軽量グレースケール縮小サムネイル＆高精度マッチング（v0.2エンジン継承）
+    // 高精度マッチング（幾何ハッシュ投票 ＋ 画像NCC照合）
     // ==========================================
     function buildGrayThumb(srcCanvas, maxSide = 180) {
         const scale = Math.min(1, maxSide / Math.max(srcCanvas.width, srcCanvas.height));
-        const tw = Math.max(16, Math.round(srcCanvas.width * scale));
-        const th = Math.max(16, Math.round(srcCanvas.height * scale));
-        const tc = document.createElement('canvas');
-        tc.width = tw; tc.height = th;
+        const tw = Math.max(16, Math.round(srcCanvas.width * scale)), th = Math.max(16, Math.round(srcCanvas.height * scale));
+        const tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
         const tctx = tc.getContext('2d', { willReadFrequently: true });
-        tctx.imageSmoothingEnabled = true;
-        tctx.drawImage(srcCanvas, 0, 0, tw, th);
+        tctx.imageSmoothingEnabled = true; tctx.drawImage(srcCanvas, 0, 0, tw, th);
         const rgba = tctx.getImageData(0, 0, tw, th).data;
         const gray = new Float32Array(tw * th);
-        for (let i = 0; i < tw * th; i++) {
-            const p = i << 2;
-            gray[i] = 0.299 * rgba[p] + 0.587 * rgba[p + 1] + 0.114 * rgba[p + 2];
-        }
+        for (let i = 0; i < tw * th; i++) { const p = i << 2; gray[i] = 0.299 * rgba[p] + 0.587 * rgba[p + 1] + 0.114 * rgba[p + 2]; }
         return { w: tw, h: th, scaleX: tw / srcCanvas.width, scaleY: th / srcCanvas.height, gray };
     }
 
     function selectCandidateIndices(boxes, preferRight, maxCount) {
         if (boxes.length <= maxCount) return boxes.map((_, i) => i);
-        const sorted = boxes.map((_, i) => i).sort((a, b) =>
-            preferRight ? (boxes[b].cx - boxes[a].cx) : (boxes[a].cx - boxes[b].cx)
-        );
+        const sorted = boxes.map((_, i) => i).sort((a, b) => preferRight ? (boxes[b].cx - boxes[a].cx) : (boxes[a].cx - boxes[b].cx));
         const edgeCount = Math.round(maxCount * 0.72);
         const picked = new Set(sorted.slice(0, edgeCount));
         const rest = sorted.slice(edgeCount);
         const step = Math.max(1, rest.length / (maxCount - edgeCount));
-        for (let i = 0; i < rest.length && picked.size < maxCount; i += step) {
-            picked.add(rest[Math.floor(i)]);
-        }
+        for (let i = 0; i < rest.length && picked.size < maxCount; i += step) picked.add(rest[Math.floor(i)]);
         return Array.from(picked);
     }
 
     function buildNeighborPairs(boxes, indices, kNeighbors) {
         const pairs = [];
         for (let a = 0; a < indices.length; a++) {
-            const pA = boxes[indices[a]];
-            const dists = [];
+            const pA = boxes[indices[a]], dists = [];
             for (let b = 0; b < indices.length; b++) {
                 if (a === b) continue;
-                const pB = boxes[indices[b]];
-                const dx = pB.cx - pA.cx, dy = pB.cy - pA.cy;
-                const d = Math.hypot(dx, dy);
+                const pB = boxes[indices[b]], dx = pB.cx - pA.cx, dy = pB.cy - pA.cy, d = Math.hypot(dx, dy);
                 if (d > (pA.r + pB.r) * 0.65) dists.push({ idxB: indices[b], d, dx, dy });
             }
             dists.sort((u, v) => u.d - v.d);
-            const limit = Math.min(kNeighbors, dists.length);
-            for (let k = 0; k < limit; k++) {
+            for (let k = 0; k < Math.min(kNeighbors, dists.length); k++) {
                 const nb = dists[k], pB = boxes[nb.idxB];
-                pairs.push({
-                    x1: pA.cx, y1: pA.cy, r1: pA.r,
-                    x2: pB.cx, y2: pB.cy, r2: pB.r,
-                    d: nb.d, ang: Math.atan2(nb.dy, nb.dx)
-                });
+                pairs.push({ x1: pA.cx, y1: pA.cy, r1: pA.r, x2: pB.cx, y2: pB.cy, r2: pB.r, d: nb.d, ang: Math.atan2(nb.dy, nb.dx) });
             }
         }
         return pairs;
     }
 
     function fitSimilarityLSQ(matchedPairs, boxes1, boxes2) {
-        const n = matchedPairs.length;
-        if (n < 2) return null;
+        const n = matchedPairs.length; if (n < 2) return null;
         let mx1 = 0, my1 = 0, mx2 = 0, my2 = 0;
         for (let k = 0; k < n; k++) {
             const p1 = boxes1[matchedPairs[k].i1], p2 = boxes2[matchedPairs[k].i2];
             mx1 += p1.cx; my1 += p1.cy; mx2 += p2.cx; my2 += p2.cy;
         }
         mx1 /= n; my1 /= n; mx2 /= n; my2 /= n;
-
         let denom = 0, numA = 0, numB = 0;
         for (let k = 0; k < n; k++) {
             const p1 = boxes1[matchedPairs[k].i1], p2 = boxes2[matchedPairs[k].i2];
-            const x = p1.cx - mx1, y = p1.cy - my1;
-            const u = p2.cx - mx2, v = p2.cy - my2;
-            denom += x * x + y * y;
-            numA += x * u + y * v;
-            numB += x * v - y * u;
+            const x = p1.cx - mx1, y = p1.cy - my1, u = p2.cx - mx2, v = p2.cy - my2;
+            denom += x * x + y * y; numA += x * u + y * v; numB += x * v - y * u;
         }
         if (denom < 1e-6) return null;
         const a = numA / denom, b = numB / denom;
-        const tx = mx2 - (a * mx1 - b * my1);
-        const ty = my2 - (b * mx1 + a * my1);
-        return { a, b, tx, ty, scale: Math.hypot(a, b), rotRad: Math.atan2(b, a) };
+        return { a, b, tx: mx2 - (a * mx1 - b * my1), ty: my2 - (b * mx1 + a * my1), scale: Math.hypot(a, b), rotRad: Math.atan2(b, a) };
     }
 
     function findOneToOneMatches(boxes1, boxes2, tf, tolFactor, w2, h2) {
-        const candidates = [];
-        const s = tf.scale;
+        const candidates = [], s = tf.scale;
         for (let i1 = 0; i1 < boxes1.length; i1++) {
-            const p1 = boxes1[i1];
-            const ux = tf.a * p1.cx - tf.b * p1.cy + tf.tx;
-            const uy = tf.b * p1.cx + tf.a * p1.cy + tf.ty;
+            const p1 = boxes1[i1], ux = tf.a * p1.cx - tf.b * p1.cy + tf.tx, uy = tf.b * p1.cx + tf.a * p1.cy + tf.ty;
             if (ux < -60 || ux > w2 + 60 || uy < -60 || uy > h2 + 60) continue;
-
-            const expectedR = p1.r * s;
-            let bestI2 = -1, bestDist = Infinity;
+            const expR = p1.r * s; let bestI2 = -1, bestDist = Infinity;
             for (let i2 = 0; i2 < boxes2.length; i2++) {
-                const p2 = boxes2[i2];
-                const d = Math.hypot(ux - p2.cx, uy - p2.cy);
-                const avgR = (expectedR + p2.r) * 0.5;
-                const maxD = Math.max(8, avgR * tolFactor);
-                if (d <= maxD && d < bestDist) {
-                    const rRatio = p2.r / Math.max(1, expectedR);
-                    if (rRatio >= 0.60 && rRatio <= 1.67) {
-                        bestDist = d; bestI2 = i2;
-                    }
+                const p2 = boxes2[i2], d = Math.hypot(ux - p2.cx, uy - p2.cy), avgR = (expR + p2.r) * 0.5;
+                if (d <= Math.max(8, avgR * tolFactor) && d < bestDist) {
+                    const rr = p2.r / Math.max(1, expR);
+                    if (rr >= 0.60 && rr <= 1.67) { bestDist = d; bestI2 = i2; }
                 }
             }
             if (bestI2 !== -1) {
-                const p2 = boxes2[bestI2];
-                const avgR = (expectedR + p2.r) * 0.5;
-                candidates.push({
-                    i1, i2: bestI2, dist: bestDist,
-                    normErr: bestDist / Math.max(1, avgR),
-                    radErr: Math.abs(Math.log(p2.r / Math.max(1, expectedR)))
-                });
+                const p2 = boxes2[bestI2], avgR = (expR + p2.r) * 0.5;
+                candidates.push({ i1, i2: bestI2, dist: bestDist, normErr: bestDist / Math.max(1, avgR), radErr: Math.abs(Math.log(p2.r / Math.max(1, expR))) });
             }
         }
         candidates.sort((a, b) => a.dist - b.dist);
-        const used1 = new Set(), used2 = new Set(), matched = [];
+        const u1 = new Set(), u2 = new Set(), matched = [];
         for (let k = 0; k < candidates.length; k++) {
             const c = candidates[k];
-            if (!used1.has(c.i1) && !used2.has(c.i2)) {
-                used1.add(c.i1); used2.add(c.i2); matched.push(c);
-            }
+            if (!u1.has(c.i1) && !u2.has(c.i2)) { u1.add(c.i1); u2.add(c.i2); matched.push(c); }
         }
         return matched;
     }
 
     function sampleBilinearGray(thumb, x, y) {
-        const x0 = Math.floor(x), y0 = Math.floor(y);
-        const fx = x - x0, fy = y - y0;
-        const w = thumb.w, g = thumb.gray, idx = y0 * w + x0;
+        const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, w = thumb.w, g = thumb.gray, idx = y0 * w + x0;
         return (g[idx] * (1 - fx) + g[idx + 1] * fx) * (1 - fy) + (g[idx + w] * (1 - fx) + g[idx + w + 1] * fx) * fy;
     }
 
     function computeOverlapNCC(thumb1, thumb2, tf, bounds1, w1, h1) {
         const runWindow = (bMinX, bMaxX, bMinY, bMaxY) => {
-            const xStart = Math.max(1, Math.floor(bMinX * thumb1.scaleX));
-            const xEnd = Math.min(thumb1.w - 2, Math.ceil(bMaxX * thumb1.scaleX));
-            const yStart = Math.max(1, Math.floor(bMinY * thumb1.scaleY));
-            const yEnd = Math.min(thumb1.h - 2, Math.ceil(bMaxY * thumb1.scaleY));
-            const step = 2;
+            const xs = Math.max(1, Math.floor(bMinX * thumb1.scaleX)), xe = Math.min(thumb1.w - 2, Math.ceil(bMaxX * thumb1.scaleX));
+            const ys = Math.max(1, Math.floor(bMinY * thumb1.scaleY)), ye = Math.min(thumb1.h - 2, Math.ceil(bMaxY * thumb1.scaleY));
             const invSx1 = 1 / thumb1.scaleX, invSy1 = 1 / thumb1.scaleY;
-
             let n = 0, s1 = 0, s2 = 0, s11 = 0, s22 = 0, s12 = 0;
-            for (let ty1 = yStart; ty1 <= yEnd; ty1 += step) {
+            for (let ty1 = ys; ty1 <= ye; ty1 += 2) {
                 const y1 = ty1 * invSy1, rowOff = ty1 * thumb1.w;
-                for (let tx1 = xStart; tx1 <= xEnd; tx1 += step) {
+                for (let tx1 = xs; tx1 <= xe; tx1 += 2) {
                     const x1 = tx1 * invSx1;
-                    const x2 = tf.a * x1 - tf.b * y1 + tf.tx;
-                    const y2 = tf.b * x1 + tf.a * y1 + tf.ty;
-                    const tx2 = x2 * thumb2.scaleX, ty2 = y2 * thumb2.scaleY;
+                    const tx2 = (tf.a * x1 - tf.b * y1 + tf.tx) * thumb2.scaleX;
+                    const ty2 = (tf.b * x1 + tf.a * y1 + tf.ty) * thumb2.scaleY;
                     if (tx2 >= 1 && tx2 < thumb2.w - 2 && ty2 >= 1 && ty2 < thumb2.h - 2) {
-                        const v1 = thumb1.gray[rowOff + tx1];
-                        const v2 = sampleBilinearGray(thumb2, tx2, ty2);
+                        const v1 = thumb1.gray[rowOff + tx1], v2 = sampleBilinearGray(thumb2, tx2, ty2);
                         n++; s1 += v1; s2 += v2; s11 += v1 * v1; s22 += v2 * v2; s12 += v1 * v2;
                     }
                 }
             }
             if (n < 30) return { ncc: 0, samples: n };
-            const num = n * s12 - s1 * s2;
-            const den = Math.sqrt(Math.max(0, (n * s11 - s1 * s1) * (n * s22 - s2 * s2)));
+            const num = n * s12 - s1 * s2, den = Math.sqrt(Math.max(0, (n * s11 - s1 * s1) * (n * s22 - s2 * s2)));
             return { ncc: den > 1e-4 ? (num / den) : 0, samples: n };
         };
-        const localRes = runWindow(bounds1.minX, bounds1.maxX, bounds1.minY, bounds1.maxY);
-        return (localRes.samples >= 60) ? localRes : runWindow(0, w1, 0, h1);
+        const loc = runWindow(bounds1.minX, bounds1.maxX, bounds1.minY, bounds1.maxY);
+        return (loc.samples >= 60) ? loc : runWindow(0, w1, 0, h1);
     }
 
     function matchFrames(prevFrame, currBoxes, currW, currH, currThumb) {
-        const boxes1 = prevFrame.boxes, boxes2 = currBoxes;
-        const w1 = prevFrame.w, h1 = prevFrame.h, w2 = currW, h2 = currH;
-        if (boxes1.length < 3 || boxes2.length < 3) {
-            return { ok: false, reason: '丸太が3本未満のため連結できません' };
-        }
+        const boxes1 = prevFrame.boxes, boxes2 = currBoxes, w1 = prevFrame.w, h1 = prevFrame.h, w2 = currW, h2 = currH;
+        if (boxes1.length < 3 || boxes2.length < 3) return { ok: false, reason: '丸太が3本未満のため連結できません' };
 
         const preferRightPrev = (moveDirection === 'LR');
-        const idx1 = selectCandidateIndices(boxes1, preferRightPrev, 110);
-        const idx2 = selectCandidateIndices(boxes2, !preferRightPrev, 110);
-        const pairs1 = buildNeighborPairs(boxes1, idx1, 4);
-        const pairs2 = buildNeighborPairs(boxes2, idx2, 4);
+        const pairs1 = buildNeighborPairs(boxes1, selectCandidateIndices(boxes1, preferRightPrev, 110), 4);
+        const pairs2 = buildNeighborPairs(boxes2, selectCandidateIndices(boxes2, !preferRightPrev, 110), 4);
 
-        const posBin = Math.max(24, Math.min(w1, h1) * 0.045);
-        const angBin = 5 * Math.PI / 180;
-        const scaleBin = 0.08;
-        const maxRotRad = 22 * Math.PI / 180;
-        const maxTy = Math.max(h1, h2) * 0.70;
-        const maxTx = Math.max(w1, w2) * 1.15;
-
+        const posBin = Math.max(24, Math.min(w1, h1) * 0.045), angBin = 5 * Math.PI / 180, scaleBin = 0.08;
+        const maxRotRad = 22 * Math.PI / 180, maxTy = Math.max(h1, h2) * 0.70, maxTx = Math.max(w1, w2) * 1.15;
         const bins = new Map();
+
         for (let a = 0; a < pairs1.length; a++) {
             const p1 = pairs1[a];
             for (let b = 0; b < pairs2.length; b++) {
-                const p2 = pairs2[b];
-                const scale = p2.d / p1.d;
+                const p2 = pairs2[b], scale = p2.d / p1.d;
                 if (scale < 0.68 || scale > 1.45) continue;
-
                 let dAng = p2.ang - p1.ang;
                 while (dAng > Math.PI) dAng -= 2 * Math.PI;
                 while (dAng < -Math.PI) dAng += 2 * Math.PI;
                 if (Math.abs(dAng) > maxRotRad) continue;
-
-                const r1c = p2.r1 / Math.max(1, p1.r1 * scale);
-                const r2c = p2.r2 / Math.max(1, p1.r2 * scale);
+                const r1c = p2.r1 / Math.max(1, p1.r1 * scale), r2c = p2.r2 / Math.max(1, p1.r2 * scale);
                 if (r1c < 0.62 || r1c > 1.60 || r2c < 0.62 || r2c > 1.60) continue;
-
-                const cos = Math.cos(dAng), sin = Math.sin(dAng);
-                const sa = scale * cos, sb = scale * sin;
-                const tx = p2.x1 - (sa * p1.x1 - sb * p1.y1);
-                const ty = p2.y1 - (sb * p1.x1 + sa * p1.y1);
+                const sa = scale * Math.cos(dAng), sb = scale * Math.sin(dAng);
+                const tx = p2.x1 - (sa * p1.x1 - sb * p1.y1), ty = p2.y1 - (sb * p1.x1 + sa * p1.y1);
                 if (Math.abs(ty) > maxTy || Math.abs(tx) > maxTx) continue;
-
                 const key = `${Math.round(tx / posBin)}|${Math.round(ty / posBin)}|${Math.round(dAng / angBin)}|${Math.round(scale / scaleBin)}`;
                 let entry = bins.get(key);
-                if (!entry) {
-                    entry = { count: 0, sumA: 0, sumB: 0, sumTx: 0, sumTy: 0 };
-                    bins.set(key, entry);
-                }
+                if (!entry) { entry = { count: 0, sumA: 0, sumB: 0, sumTx: 0, sumTy: 0 }; bins.set(key, entry); }
                 entry.count++; entry.sumA += sa; entry.sumB += sb; entry.sumTx += tx; entry.sumTy += ty;
             }
         }
-        if (bins.size === 0) return { ok: false, reason: '重なりが不足しているため一致候補が見つかりません' };
+        if (bins.size === 0) return { ok: false, reason: '重なり不足のため一致候補がありません' };
 
         const topBins = Array.from(bins.values()).sort((u, v) => v.count - u.count).slice(0, 45);
         const refinedList = [];
         for (let k = 0; k < topBins.length; k++) {
-            const bn = topBins[k];
-            const a0 = bn.sumA / bn.count, b0 = bn.sumB / bn.count;
+            const bn = topBins[k], a0 = bn.sumA / bn.count, b0 = bn.sumB / bn.count;
             let tf = { a: a0, b: b0, tx: bn.sumTx / bn.count, ty: bn.sumTy / bn.count, scale: Math.hypot(a0, b0), rotRad: Math.atan2(b0, a0) };
             let matched = findOneToOneMatches(boxes1, boxes2, tf, MATCH_TOLERANCE * 1.15, w2, h2);
             if (matched.length < 3) continue;
-
             for (let iter = 0; iter < 2; iter++) {
                 const fitted = fitSimilarityLSQ(matched, boxes1, boxes2);
                 if (!fitted || fitted.scale < 0.65 || fitted.scale > 1.50 || Math.abs(fitted.rotRad) > maxRotRad) { matched = []; break; }
@@ -967,180 +1060,126 @@
                 if (matched.length < 3) break;
             }
             if (matched.length < 3) continue;
-
-            const isDupTf = refinedList.some(item =>
-                Math.abs(item.tf.tx - tf.tx) < 16 && Math.abs(item.tf.ty - tf.ty) < 16 &&
-                Math.abs(item.tf.rotRad - tf.rotRad) < 0.04 && Math.abs(item.tf.scale - tf.scale) < 0.04
-            );
-            if (!isDupTf) refinedList.push({ tf, matched });
+            const dup = refinedList.some(it => Math.abs(it.tf.tx - tf.tx) < 16 && Math.abs(it.tf.ty - tf.ty) < 16 && Math.abs(it.tf.rotRad - tf.rotRad) < 0.04 && Math.abs(it.tf.scale - tf.scale) < 0.04);
+            if (!dup) refinedList.push({ tf, matched });
         }
-        if (refinedList.length === 0) return { ok: false, reason: '一致ペアが3組未満でした（重なり3割以上にしてください）' };
+        if (refinedList.length === 0) return { ok: false, reason: '一致ペアが3組未満でした（重なり3割以上推奨）' };
 
         const padX = w1 * 0.12, padY = h1 * 0.15;
         const logBounds1 = {
-            minX: Math.max(0, Math.min(...boxes1.map(b => b.x1)) - padX),
-            maxX: Math.min(w1, Math.max(...boxes1.map(b => b.x2)) + padX),
-            minY: Math.max(0, Math.min(...boxes1.map(b => b.y1)) - padY),
-            maxY: Math.min(h1, Math.max(...boxes1.map(b => b.y2)) + padY)
+            minX: Math.max(0, Math.min(...boxes1.map(b => b.x1)) - padX), maxX: Math.min(w1, Math.max(...boxes1.map(b => b.x2)) + padX),
+            minY: Math.max(0, Math.min(...boxes1.map(b => b.y1)) - padY), maxY: Math.min(h1, Math.max(...boxes1.map(b => b.y2)) + padY)
         };
         const margin1 = (boxes1.reduce((s, b) => s + b.r, 0) / boxes1.length) * 0.6;
         const margin2 = (boxes2.reduce((s, b) => s + b.r, 0) / boxes2.length) * 0.6;
 
         let best = null;
         for (let k = 0; k < refinedList.length; k++) {
-            const { tf, matched } = refinedList[k];
-            const invTf = invertSim(tf);
-
+            const { tf, matched } = refinedList[k], invTf = invertSim(tf);
             let inOv1 = 0, inOv2 = 0;
-            for (let i = 0; i < boxes1.length; i++) {
-                const p = applySim(tf, boxes1[i].cx, boxes1[i].cy);
-                if (p.x >= margin2 && p.x <= w2 - margin2 && p.y >= margin2 && p.y <= h2 - margin2) inOv1++;
-            }
-            for (let i = 0; i < boxes2.length; i++) {
-                const p = applySim(invTf, boxes2[i].cx, boxes2[i].cy);
-                if (p.x >= margin1 && p.x <= w1 - margin1 && p.y >= margin1 && p.y <= h1 - margin1) inOv2++;
-            }
-            const prec1 = Math.min(1, matched.length / Math.max(1, inOv1));
-            const prec2 = Math.min(1, matched.length / Math.max(1, inOv2));
-            const f1 = (2 * prec1 * prec2) / Math.max(1e-6, prec1 + prec2);
+            for (let i = 0; i < boxes1.length; i++) { const p = applySim(tf, boxes1[i].cx, boxes1[i].cy); if (p.x >= margin2 && p.x <= w2 - margin2 && p.y >= margin2 && p.y <= h2 - margin2) inOv1++; }
+            for (let i = 0; i < boxes2.length; i++) { const p = applySim(invTf, boxes2[i].cx, boxes2[i].cy); if (p.x >= margin1 && p.x <= w1 - margin1 && p.y >= margin1 && p.y <= h1 - margin1) inOv2++; }
+            const p1 = Math.min(1, matched.length / Math.max(1, inOv1)), p2 = Math.min(1, matched.length / Math.max(1, inOv2));
+            const f1 = (2 * p1 * p2) / Math.max(1e-6, p1 + p2);
             const meanNormErr = matched.reduce((s, m) => s + m.normErr, 0) / matched.length;
             const meanRadErr = matched.reduce((s, m) => s + m.radErr, 0) / matched.length;
             const avgErr = matched.reduce((s, m) => s + m.dist, 0) / matched.length;
-
             const geoScore = Math.sqrt(matched.length) * (0.20 + 0.80 * f1) * Math.exp(-meanNormErr * 2.2) * Math.exp(-meanRadErr * 1.3);
             const vis = computeOverlapNCC(prevFrame.thumb, currThumb, tf, logBounds1, w1, h1);
             let visFactor = 1.0;
-            if (vis.samples >= 40) {
-                visFactor = 0.12 + Math.max(0, vis.ncc) * 1.9;
-                if (vis.ncc < 0.20) visFactor *= 0.30;
-            }
+            if (vis.samples >= 40) { visFactor = 0.12 + Math.max(0, vis.ncc) * 1.9; if (vis.ncc < 0.20) visFactor *= 0.30; }
             const score = geoScore * visFactor;
-            if (!best || score > best.score) {
-                best = { tf, matched, avgErr, ncc: vis.ncc, score };
-            }
+            if (!best || score > best.score) best = { tf, matched, avgErr, ncc: vis.ncc, score };
         }
-
-        // 品質ガード（誤連結でチェーン全体が崩れるのを防止）
         if (!best || (best.ncc < 0.18 && best.matched.length < 6)) {
-            const pct = best ? Math.round(Math.max(0, best.ncc) * 100) : 0;
-            return { ok: false, reason: `連結の確信度が不足（一致度 ${pct}%）。重なりを増やして撮り直してください` };
+            return { ok: false, reason: `連結の確信度が不足（一致度 ${best ? Math.round(Math.max(0, best.ncc) * 100) : 0}%）。重なりを増やして撮り直してください` };
         }
         return { ok: true, ...best };
     }
 
     // ==========================================
-    // フレーム追加・チェーン連結・重複除外コア処理
+    // フレーム追加・チェーン連結・ポール初期配置
     // ==========================================
+    function requestGeoOnce() {
+        if (capturedGeo.lat !== null || !navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                capturedGeo.lat = Number(pos.coords.latitude.toFixed(6));
+                capturedGeo.lon = Number(pos.coords.longitude.toFixed(6));
+            },
+            () => {},
+            { enableHighAccuracy: true, timeout: 6000 }
+        );
+    }
+
     async function addFrameCanvas(frameCanvas) {
         const t0 = performance.now();
         const boxes = await runInferenceOnCanvas(frameCanvas);
         const sec = ((performance.now() - t0) / 1000).toFixed(2);
         const thumb = buildGrayThumb(frameCanvas, 180);
 
-        if (boxes.length === 0) {
-            return { ok: false, reason: '丸太が検知できませんでした（0本）' };
-        }
+        if (boxes.length === 0) return { ok: false, reason: '丸太が検知できませんでした（0本）' };
+        requestGeoOnce();
 
-        // 1枚目：基準座標系（恒等変換）として登録
         if (frames.length === 0) {
             const f0 = {
-                index: 0,
-                canvas: frameCanvas,
-                thumb,
-                w: frameCanvas.width,
-                h: frameCanvas.height,
-                boxes,
-                globalTf: identitySim(),
-                localTf: identitySim(),
-                newCount: boxes.length,
-                dupCount: 0,
-                ncc: 1.0,
-                avgErr: 0,
-                sec
+                index: 0, canvas: frameCanvas, thumb, w: frameCanvas.width, h: frameCanvas.height,
+                boxes, globalTf: identitySim(), localTf: identitySim(),
+                newCount: boxes.length, dupCount: 0, ncc: 1.0, avgErr: 0, sec
             };
             frames.push(f0);
-            boxes.forEach(b => {
+            boxes.forEach((b, i) => {
                 globalLogs.push({
-                    id: `${0}_${globalLogs.length}`,
-                    frameIdx: 0,
-                    gx: b.cx, gy: b.cy,
-                    grx: b.rx, gry: b.ry, gr: b.r,
-                    gRot: 0, score: b.score
+                    id: `0_${i}`, frameIdx: 0, gx: b.cx, gy: b.cy, grx: b.rx, gry: b.ry, gr: b.r,
+                    gRot: 0, score: b.score, isManual: false
                 });
             });
+            // ポールの初期位置を1枚目の中央下に横配置
+            polePoints = [
+                { gx: f0.w * 0.30, gy: f0.h * 0.78 },
+                { gx: f0.w * 0.70, gy: f0.h * 0.78 }
+            ];
+            isCalculated = false;
             refreshAllViews();
             return { ok: true, frame: f0 };
         }
 
-        // 2枚目以降：直前フレームとマッチングしてグローバル変換を連鎖合成
         const prevFrame = frames[frames.length - 1];
         const mRes = matchFrames(prevFrame, boxes, frameCanvas.width, frameCanvas.height, thumb);
-        if (!mRes.ok) {
-            return { ok: false, reason: mRes.reason };
-        }
+        if (!mRes.ok) return { ok: false, reason: mRes.reason };
 
         const tfCurrToPrev = invertSim(mRes.tf);
         const globalTf = composeSim(prevFrame.globalTf, tfCurrToPrev);
-        const gScale = globalTf.scale;
-        const gRot = globalTf.rotRad;
+        const gScale = globalTf.scale, gRot = globalTf.rotRad;
         const matchedCurrSet = new Set(mRes.matched.map(m => m.i2));
 
-        let newCount = 0;
-        let dupCount = 0;
-        const frameIdx = frames.length;
-        const newLogsToAdd = [];
+        let newCount = 0, dupCount = 0;
+        const frameIdx = frames.length, newLogsToAdd = [];
 
         for (let i = 0; i < boxes.length; i++) {
             const b = boxes[i];
-            if (matchedCurrSet.has(i)) {
-                dupCount++;
-                continue;
-            }
-            const gp = applySim(globalTf, b.cx, b.cy);
-            const gr = b.r * gScale;
-
-            // 3枚以上にまたがる既存丸太とのグローバル重複も防止
+            if (matchedCurrSet.has(i)) { dupCount++; continue; }
+            const gp = applySim(globalTf, b.cx, b.cy), gr = b.r * gScale;
             let isGlobalDup = false;
             for (let j = 0; j < globalLogs.length; j++) {
                 const ex = globalLogs[j];
-                const d = Math.hypot(gp.x - ex.gx, gp.y - ex.gy);
-                if (d < ((gr + ex.gr) * 0.5) * 0.65) {
-                    isGlobalDup = true;
-                    break;
-                }
+                if (Math.hypot(gp.x - ex.gx, gp.y - ex.gy) < ((gr + ex.gr) * 0.5) * 0.65) { isGlobalDup = true; break; }
             }
-            if (isGlobalDup) {
-                dupCount++;
-                continue;
-            }
-
+            if (isGlobalDup) { dupCount++; continue; }
             newCount++;
             newLogsToAdd.push({
-                id: `${frameIdx}_${i}`,
-                frameIdx,
-                gx: gp.x, gy: gp.y,
-                grx: b.rx * gScale, gry: b.ry * gScale, gr,
-                gRot, score: b.score
+                id: `${frameIdx}_${i}`, frameIdx, gx: gp.x, gy: gp.y,
+                grx: b.rx * gScale, gry: b.ry * gScale, gr, gRot, score: b.score, isManual: false
             });
         }
 
         const fNew = {
-            index: frameIdx,
-            canvas: frameCanvas,
-            thumb,
-            w: frameCanvas.width,
-            h: frameCanvas.height,
-            boxes,
-            globalTf,
-            localTf: mRes.tf,
-            newCount,
-            dupCount,
-            ncc: mRes.ncc,
-            avgErr: mRes.avgErr,
-            sec
+            index: frameIdx, canvas: frameCanvas, thumb, w: frameCanvas.width, h: frameCanvas.height,
+            boxes, globalTf, localTf: mRes.tf, newCount, dupCount, ncc: mRes.ncc, avgErr: mRes.avgErr, sec
         };
         frames.push(fNew);
         globalLogs.push(...newLogsToAdd);
+        if (isCalculated) recomputeVolumesFromPole(false);
         refreshAllViews();
         return { ok: true, frame: fNew };
     }
@@ -1149,12 +1188,22 @@
         if (frames.length === 0 || isProcessingFrame) return;
         const removed = frames.pop();
         globalLogs = globalLogs.filter(l => l.frameIdx < frames.length);
+        if (frames.length === 0) {
+            polePoints = [];
+            editHistory = [];
+            lastAddedLog = null;
+            manualAddSizeGlobal = null;
+            isCalculated = false;
+            resetZoom();
+        } else if (isCalculated) {
+            recomputeVolumesFromPole(false);
+        }
         refreshAllViews();
         drawGhostOverlay();
         showCamToast(`↩️ ${removed.index + 1}枚目を取り消しました（現在 ${frames.length}枚 / ${globalLogs.length}本）`, '');
         statusText.innerText = frames.length > 0
-            ? `↩️ 最後の1枚を取り消しました（現在 ${frames.length}枚・合計 ${globalLogs.length}本）`
-            : '「📷 連続撮影カメラ」または「🖼️ 写真を追加」から開始してください';
+            ? `↩️ 最後の1枚を取り消しました（現在 ${frames.length}枚・${globalLogs.length}本）`
+            : '1. ポールを置いた椪積を「📷 連続撮影」または「🖼️ 写真を追加」してください';
         statusText.style.color = '#e65100';
     }
 
@@ -1163,6 +1212,13 @@
         if (!confirm(`連結中の ${frames.length}枚（${globalLogs.length}本）をすべてリセットしますか？`)) return;
         frames = [];
         globalLogs = [];
+        polePoints = [];
+        editHistory = [];
+        lastAddedLog = null;
+        manualAddSizeGlobal = null;
+        isCalculated = false;
+        pxPerMeterGlobal = 0;
+        resetZoom();
         refreshAllViews();
         drawGhostOverlay();
         statusText.innerText = '🗑️ リセットしました。1枚目から撮影または選択してください';
@@ -1170,7 +1226,7 @@
     }
 
     // ==========================================
-    // アルバムからの複数枚（または1枚ずつ）追加処理
+    // アルバム複数枚一括追加
     // ==========================================
     function loadFileToCanvas(file) {
         return new Promise((resolve, reject) => {
@@ -1179,23 +1235,19 @@
                 const img = new Image();
                 img.onload = () => {
                     const maxSide = 1280;
-                    let w = img.naturalWidth || img.width;
-                    let h = img.naturalHeight || img.height;
+                    let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
                     const scale = Math.min(1, maxSide / Math.max(w, h));
-                    w = Math.max(1, Math.round(w * scale));
-                    h = Math.max(1, Math.round(h * scale));
-                    const c = document.createElement('canvas');
-                    c.width = w; c.height = h;
+                    w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+                    const c = document.createElement('canvas'); c.width = w; c.height = h;
                     const cctx = c.getContext('2d', { willReadFrequently: true });
-                    cctx.imageSmoothingEnabled = true;
-                    cctx.imageSmoothingQuality = 'high';
+                    cctx.imageSmoothingEnabled = true; cctx.imageSmoothingQuality = 'high';
                     cctx.drawImage(img, 0, 0, w, h);
                     resolve(c);
                 };
-                img.onerror = () => reject(new Error('画像の読込に失敗しました'));
+                img.onerror = () => reject(new Error('画像読込失敗'));
                 img.src = ev.target.result;
             };
-            reader.onerror = () => reject(new Error('ファイルの読込に失敗しました'));
+            reader.onerror = () => reject(new Error('ファイル読込失敗'));
             reader.readAsDataURL(file);
         });
     }
@@ -1204,86 +1256,621 @@
         const fileList = Array.from(e.target.files || []);
         e.target.value = '';
         if (fileList.length === 0 || isProcessingFrame) return;
-
-        // 複数選択時はファイル名順で並べて順番に連結
         fileList.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
         isProcessingFrame = true;
         let okCnt = 0, failMsgs = [];
-
         try {
             for (let i = 0; i < fileList.length; i++) {
                 statusText.innerText = `⏳ ${i + 1} / ${fileList.length} 枚目を解析・連結中...`;
                 statusText.style.color = '#1565c0';
                 const c = await loadFileToCanvas(fileList[i]);
                 const res = await addFrameCanvas(c);
-                if (res.ok) {
-                    okCnt++;
-                } else {
-                    failMsgs.push(`${fileList[i].name}: ${res.reason}`);
-                }
+                if (res.ok) okCnt++; else failMsgs.push(`${fileList[i].name}: ${res.reason}`);
             }
-
-            if (failMsgs.length > 0) {
-                alert(`一部の写真で連結に失敗しました:\n` + failMsgs.join('\n'));
-            }
+            if (failMsgs.length > 0) alert(`一部連結失敗:\n` + failMsgs.join('\n'));
             const modeLabel = (activeBackend === 'webgpu') ? 'WebGPU' : 'WASM';
-            statusText.innerText = `✅ ${okCnt}枚連結完了（${modeLabel}・全 ${frames.length}枚 / 合計 ${globalLogs.length}本）`;
+            statusText.innerText = `✅ ${okCnt}枚連結完了（${modeLabel}・全 ${frames.length}枚 / ${globalLogs.length}本）。ポール両端に「＋」を合わせてください`;
             statusText.style.color = '#2e7d32';
         } catch (err) {
             alert('エラー: ' + err.message);
-            statusText.innerText = 'エラー: ' + err.message;
-            statusText.style.color = '#d32f2f';
         } finally {
             isProcessingFrame = false;
         }
     });
 
     // ==========================================
+    // 編集モード（ポール / 消去 / 個別追加・案A）＆ 統一Undo
+    // ==========================================
+    function setInteractionMode(mode) {
+        interactionMode = mode;
+        draggingPoleIdx = -1;
+        isErasing = false;
+        activePointerId = null;
+        currentEraseBatch = [];
+
+        document.getElementById('btnModePole').classList.toggle('active-pole', mode === 'pole');
+        document.getElementById('btnModeEraser').classList.toggle('active-eraser', mode === 'eraser');
+        document.getElementById('btnModeAdd').classList.toggle('active-add', mode === 'add');
+
+        const guide = document.getElementById('editGuideText');
+        if (mode === 'eraser') {
+            guide.innerText = '⚪ 誤検知の丸太をタップ、または指でなぞって一括消去できます';
+            guide.style.color = '#c62828';
+        } else if (mode === 'add') {
+            guide.innerText = '➕ 漏れた木口の中心をタップして追加（直後に「－ 小 / ＋ 大」で微調整）';
+            guide.style.color = '#006064';
+        } else {
+            guide.innerText = '👆 2つの「＋」を指でポールの両端へ合わせ、「✅ ポール確定」を押してください';
+            guide.style.color = '#e65100';
+        }
+        updateAddSizeBarUi();
+        renderMergedCanvas();
+    }
+
+    function updateAddSizeBarUi() {
+        const bar = document.getElementById('add-size-bar');
+        const btnSm = document.getElementById('btnAddSmaller');
+        const btnLg = document.getElementById('btnAddLarger');
+        const label = document.getElementById('addSizeLabel');
+
+        bar.style.display = (interactionMode === 'add' && frames.length > 0) ? 'flex' : 'none';
+        const hasTarget = !!(lastAddedLog && globalLogs.includes(lastAddedLog));
+        btnSm.disabled = !hasTarget;
+        btnLg.disabled = !hasTarget;
+
+        if (hasTarget) {
+            const dStr = (pxPerMeterGlobal > 0)
+                ? `約${Math.round((Math.min(lastAddedLog.grx, lastAddedLog.gry) * 2 / pxPerMeterGlobal) * 100)}cm`
+                : `約${Math.round(Math.min(lastAddedLog.grx, lastAddedLog.gry) * 2)}px`;
+            label.innerText = `選択丸太: ${dStr}`;
+        } else if (manualAddSizeGlobal) {
+            label.innerText = `固定サイズ中`;
+        } else {
+            label.innerText = `周囲サイズ自動`;
+        }
+    }
+
+    function updateEditUndoBtn() {
+        document.getElementById('btnUndoEdit').disabled = (editHistory.length === 0);
+    }
+
+    function estimateGlobalRadiusAt(gx, gy) {
+        if (manualAddSizeGlobal) return { rx: manualAddSizeGlobal.rx, ry: manualAddSizeGlobal.ry };
+        if (globalLogs.length > 0) {
+            const sorted = globalLogs.map(l => ({ rx: l.grx, ry: l.gry, d: Math.hypot(l.gx - gx, l.gy - gy) }))
+                .sort((a, b) => a.d - b.d)
+                .slice(0, Math.min(5, globalLogs.length));
+            const rxs = sorted.map(s => s.rx).sort((a, b) => a - b);
+            const rys = sorted.map(s => s.ry).sort((a, b) => a - b);
+            const mid = Math.floor(sorted.length / 2);
+            return { rx: rxs[mid], ry: rys[mid] };
+        }
+        const fb = Math.max(15, (worldMeta.maxX - worldMeta.minX) * 0.03);
+        return { rx: fb, ry: fb };
+    }
+
+    function addManualLogAt(gx, gy) {
+        const r = estimateGlobalRadiusAt(gx, gy);
+        const newLog = {
+            id: `m_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            frameIdx: -1, gx, gy, grx: r.rx, gry: r.ry, gr: (r.rx + r.ry) / 2,
+            gRot: 0, score: 1.0, isManual: true
+        };
+        globalLogs.push(newLog);
+        lastAddedLog = newLog;
+        editHistory.push({ type: 'add', log: newLog });
+        updateEditUndoBtn();
+        updateAddSizeBarUi();
+        if (isCalculated) recomputeVolumesFromPole(false);
+        refreshAllViews();
+    }
+
+    function adjustLastAddedSize(factor) {
+        if (!lastAddedLog || !globalLogs.includes(lastAddedLog)) return;
+        lastAddedLog.grx = Math.max(6, lastAddedLog.grx * factor);
+        lastAddedLog.gry = Math.max(6, lastAddedLog.gry * factor);
+        lastAddedLog.gr = (lastAddedLog.grx + lastAddedLog.gry) / 2;
+        manualAddSizeGlobal = { rx: lastAddedLog.grx, ry: lastAddedLog.gry };
+        if (isCalculated) recomputeVolumesFromPole(false);
+        updateAddSizeBarUi();
+        renderMergedCanvas();
+    }
+
+    function resetManualAddSize() {
+        manualAddSizeGlobal = null;
+        lastAddedLog = null;
+        updateAddSizeBarUi();
+        renderMergedCanvas();
+    }
+
+    function eraseLogsAtGlobal(gx, gy, isInitialTap) {
+        if (globalLogs.length === 0) return false;
+        const pad = Math.max(4, (8 / zoomScale) / worldMeta.drawScale);
+        const hitIndices = [];
+        for (let i = 0; i < globalLogs.length; i++) {
+            const l = globalLogs[i];
+            const rx = l.grx + pad, ry = l.gry + pad;
+            const norm = ((gx - l.gx) ** 2) / (rx * rx) + ((gy - l.gy) ** 2) / (ry * ry);
+            if (norm <= 1.0) hitIndices.push(i);
+        }
+        if (hitIndices.length === 0 && isInitialTap) {
+            const fbDist = Math.max(12, (20 / zoomScale) / worldMeta.drawScale);
+            let bestIdx = -1, bestD = Infinity;
+            for (let i = 0; i < globalLogs.length; i++) {
+                const l = globalLogs[i], d = Math.hypot(gx - l.gx, gy - l.gy) - l.gr;
+                if (d < fbDist && d < bestD) { bestD = d; bestIdx = i; }
+            }
+            if (bestIdx !== -1) hitIndices.push(bestIdx);
+        }
+        if (hitIndices.length === 0) return false;
+        for (let i = hitIndices.length - 1; i >= 0; i--) {
+            const [rem] = globalLogs.splice(hitIndices[i], 1);
+            if (rem === lastAddedLog) lastAddedLog = null;
+            currentEraseBatch.push(rem);
+        }
+        document.getElementById('resTotalLogs').innerText = globalLogs.length;
+        renderMergedCanvas();
+        return true;
+    }
+
+    function undoLastEdit() {
+        if (editHistory.length === 0) return;
+        const last = editHistory.pop();
+        if (last.type === 'erase') {
+            globalLogs.push(...last.logs);
+        } else if (last.type === 'add') {
+            const idx = globalLogs.indexOf(last.log);
+            if (idx !== -1) globalLogs.splice(idx, 1);
+            if (lastAddedLog === last.log) lastAddedLog = null;
+        }
+        updateEditUndoBtn();
+        updateAddSizeBarUi();
+        if (isCalculated) recomputeVolumesFromPole(false);
+        refreshAllViews();
+    }
+
+    // ==========================================
+    // 拡大・縮小・矢印移動ロジック
+    // ==========================================
+    function toggleZoomMode() {
+        if (frames.length === 0) return;
+        if (!isZoomPanelOpen) {
+            isZoomPanelOpen = true;
+            zoomScale = frames.length >= 3 ? 2.5 : 1.8;
+            panX = 0; panY = 0;
+            applyZoomTransform();
+            renderMergedCanvas();
+            document.getElementById('zoom-controls').style.display = 'flex';
+            const btn = document.getElementById('btnToggleZoom');
+            btn.innerText = '🔍 拡大を戻す';
+            btn.classList.add('zoom-active');
+        } else {
+            resetZoom();
+        }
+    }
+
+    function resetZoom() {
+        stopPanRepeat();
+        isZoomPanelOpen = false;
+        zoomScale = 1.0; panX = 0; panY = 0;
+        applyZoomTransform();
+        if (frames.length > 0) renderMergedCanvas();
+        document.getElementById('zoom-controls').style.display = 'none';
+        const btn = document.getElementById('btnToggleZoom');
+        if (btn) { btn.innerText = '🔍 拡大して合わせる'; btn.classList.remove('zoom-active'); }
+    }
+
+    function adjustZoom(delta) {
+        zoomScale = Math.max(1.0, Math.min(6.0, Math.round((zoomScale + delta) * 10) / 10));
+        clampPan(); applyZoomTransform(); renderMergedCanvas();
+    }
+
+    function panView(dir) {
+        if (zoomScale <= 1.0) return;
+        const bw = mergedCanvas.offsetWidth || 300, bh = mergedCanvas.offsetHeight || 220;
+        const sx = Math.max(36, bw * 0.16), sy = Math.max(36, bh * 0.16);
+        if (dir === 'left') panX += sx;
+        if (dir === 'right') panX -= sx;
+        if (dir === 'up') panY += sy;
+        if (dir === 'down') panY -= sy;
+        clampPan(); applyZoomTransform();
+    }
+
+    function clampPan() {
+        const bw = mergedCanvas.offsetWidth || 0, bh = mergedCanvas.offsetHeight || 0;
+        const mx = Math.max(0, (bw * zoomScale - bw) / 2), my = Math.max(0, (bh * zoomScale - bh) / 2);
+        panX = Math.max(-mx, Math.min(mx, panX));
+        panY = Math.max(-my, Math.min(my, panY));
+    }
+
+    function applyZoomTransform() {
+        mergedCanvas.style.transform = (zoomScale <= 1.0) ? '' : `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+    }
+
+    function stopPanRepeat() { if (panRepeatTimer) { clearInterval(panRepeatTimer); panRepeatTimer = null; } }
+
+    function initPanButtons() {
+        document.querySelectorAll('[data-pan]').forEach(btn => {
+            const dir = btn.getAttribute('data-pan');
+            btn.addEventListener('pointerdown', (e) => { e.preventDefault(); panView(dir); stopPanRepeat(); panRepeatTimer = setInterval(() => panView(dir), 110); });
+            btn.addEventListener('pointerup', stopPanRepeat);
+            btn.addEventListener('pointerleave', stopPanRepeat);
+            btn.addEventListener('pointercancel', stopPanRepeat);
+            btn.addEventListener('contextmenu', (e) => e.preventDefault());
+        });
+    }
+
+    // ==========================================
+    // 統合キャンバスの Pointer 操作（ポール2点・消しゴム・個別追加）
+    // ==========================================
+    function getMergedCanvasCoords(clientX, clientY) {
+        const rect = mergedCanvas.getBoundingClientRect();
+        const cx = Math.max(0, Math.min(mergedCanvas.width, (clientX - rect.left) * (mergedCanvas.width / rect.width)));
+        const cy = Math.max(0, Math.min(mergedCanvas.height, (clientY - rect.top) * (mergedCanvas.height / rect.height)));
+        return { cx, cy, ...canvasToGlobal(cx, cy) };
+    }
+
+    mergedCanvas.addEventListener('pointerdown', (e) => {
+        if (frames.length === 0) return;
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+
+        const pt = getMergedCanvasCoords(e.clientX, e.clientY);
+        activePointerId = e.pointerId;
+        pointerDownClientX = e.clientX;
+        pointerDownClientY = e.clientY;
+
+        if (interactionMode === 'eraser') {
+            e.preventDefault();
+            try { mergedCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+            isErasing = true;
+            currentEraseBatch = [];
+            eraseLogsAtGlobal(pt.gx, pt.gy, true);
+            return;
+        }
+        if (interactionMode === 'add') {
+            e.preventDefault();
+            try { mergedCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+            return;
+        }
+
+        // ポール2点ドラッグ判定（キャンバスピクセル距離で判定）
+        if (polePoints.length !== 2) return;
+        const p0c = globalToCanvas(polePoints[0].gx, polePoints[0].gy);
+        const p1c = globalToCanvas(polePoints[1].gx, polePoints[1].gy);
+        const d0 = Math.hypot(pt.cx - p0c.x, pt.cy - p0c.y);
+        const d1 = Math.hypot(pt.cx - p1c.x, pt.cy - p1c.y);
+        const hitR = Math.max(32, Math.max(70, Math.min(mergedCanvas.width, mergedCanvas.height) * 0.14) / zoomScale);
+
+        if (d0 <= d1 && d0 < hitR) draggingPoleIdx = 0;
+        else if (d1 < d0 && d1 < hitR) draggingPoleIdx = 1;
+        else { activePointerId = null; return; }
+
+        e.preventDefault();
+        try { mergedCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+        polePoints[draggingPoleIdx] = { gx: pt.gx, gy: pt.gy };
+        renderMergedCanvas();
+    });
+
+    mergedCanvas.addEventListener('pointermove', (e) => {
+        if (activePointerId === null || e.pointerId !== activePointerId) return;
+        if (isErasing && interactionMode === 'eraser') {
+            e.preventDefault();
+            const pt = getMergedCanvasCoords(e.clientX, e.clientY);
+            eraseLogsAtGlobal(pt.gx, pt.gy, false);
+            return;
+        }
+        if (draggingPoleIdx !== -1 && interactionMode === 'pole') {
+            e.preventDefault();
+            const pt = getMergedCanvasCoords(e.clientX, e.clientY);
+            polePoints[draggingPoleIdx] = { gx: pt.gx, gy: pt.gy };
+            renderMergedCanvas();
+        }
+    });
+
+    function finishMergedPointer(e) {
+        if (activePointerId === null || e.pointerId !== activePointerId) return;
+        activePointerId = null;
+
+        if (isErasing) {
+            isErasing = false;
+            if (currentEraseBatch.length > 0) {
+                editHistory.push({ type: 'erase', logs: currentEraseBatch });
+                currentEraseBatch = [];
+                updateEditUndoBtn();
+                updateAddSizeBarUi();
+                if (isCalculated) recomputeVolumesFromPole(false);
+                refreshAllViews();
+            }
+            return;
+        }
+        if (interactionMode === 'add' && e.type === 'pointerup') {
+            if (Math.hypot(e.clientX - pointerDownClientX, e.clientY - pointerDownClientY) < 14) {
+                const pt = getMergedCanvasCoords(e.clientX, e.clientY);
+                addManualLogAt(pt.gx, pt.gy);
+            }
+            return;
+        }
+        if (draggingPoleIdx !== -1) {
+            draggingPoleIdx = -1;
+            if (isCalculated) recomputeVolumesFromPole(false);
+            renderMergedCanvas();
+        }
+    }
+
+    mergedCanvas.addEventListener('pointerup', finishMergedPointer);
+    mergedCanvas.addEventListener('pointercancel', finishMergedPointer);
+
+    // ==========================================
+    // ポール確定 ＆ 材積一括計算（JAS末口自乗法）
+    // ==========================================
+    function calcLogVolume(diaCm, lenM) {
+        const vol = (lenM < 6)
+            ? (diaCm * diaCm * lenM) / 10000
+            : (Math.pow(diaCm + (Math.floor(lenM) - 4) / 2, 2) * lenM) / 10000;
+        return Math.round(vol * 1000) / 1000;
+    }
+
+    function confirmPoleAndCalculate() {
+        if (frames.length === 0 || globalLogs.length === 0) return alert('先に写真を連結してください');
+        if (polePoints.length !== 2) return;
+
+        const polePx = Math.hypot(polePoints[1].gx - polePoints[0].gx, polePoints[1].gy - polePoints[0].gy);
+        if (polePx < 8) return alert('2つの十字マーカーが近すぎます。ポールの両端へ離して配置してください');
+
+        const poleM = parseFloat(document.getElementById('poleLength').value);
+        const lenM = parseFloat(document.getElementById('logLength').value);
+        if (!poleM || poleM <= 0) return alert('正しいポール実寸(m)を入力してください');
+        if (!lenM || lenM <= 0) return alert('正しい材長(m)を入力してください');
+
+        saveLastSpec();
+        resetZoom();
+        setInteractionMode('pole');
+        recomputeVolumesFromPole(true);
+    }
+
+    function recomputeVolumesFromPole(scrollToResult) {
+        const poleM = parseFloat(document.getElementById('poleLength').value) || 2.0;
+        const lenM = parseFloat(document.getElementById('logLength').value) || 4.0;
+        const tree = document.getElementById('treeType').value || 'スギ';
+        const useRound2cm = document.getElementById('round2cmCheck').checked;
+
+        const poleGlobalPx = Math.hypot(polePoints[1].gx - polePoints[0].gx, polePoints[1].gy - polePoints[0].gy);
+        if (poleGlobalPx < 8) return;
+
+        pxPerMeterGlobal = poleGlobalPx / poleM;
+        const pxPerCm = pxPerMeterGlobal / 100;
+
+        let totalVol = 0, diaSum = 0;
+        const gradeMap = new Map();
+
+        globalLogs.forEach(l => {
+            const shortPx = Math.min(l.grx, l.gry) * 2;
+            const longPx = Math.max(l.grx, l.gry) * 2;
+            const rawShortCm = shortPx / pxPerCm;
+            const rawLongCm = longPx / pxPerCm;
+
+            const diaCm = useRound2cm
+                ? (rawShortCm < 2 ? 1 : Math.floor((rawShortCm + 1e-6) / 2) * 2)
+                : Math.max(1, Math.round(rawShortCm));
+            const volM3 = calcLogVolume(diaCm, lenM);
+
+            l.diaCm = diaCm;
+            l.rawShortCm = Number(rawShortCm.toFixed(1));
+            l.rawLongCm = Number(rawLongCm.toFixed(1));
+            l.volM3 = volM3;
+
+            totalVol += volM3;
+            diaSum += diaCm;
+
+            const g = gradeMap.get(diaCm) || { count: 0, vol: 0 };
+            g.count++; g.vol += volM3;
+            gradeMap.set(diaCm, g);
+        });
+
+        isCalculated = true;
+        const n = globalLogs.length;
+        const avgDia = n > 0 ? (diaSum / n) : 0;
+
+        document.getElementById('calcResultCard').style.display = 'block';
+        document.getElementById('outTotalVol').innerText = totalVol.toFixed(3);
+        document.getElementById('outTotalCount').innerText = n;
+        document.getElementById('outAvgDia').innerText = avgDia.toFixed(1);
+        document.getElementById('outMetaSummary').innerText =
+            `${tree} ／ 材質:${currentQuality} ／ 材長:${lenM}m ／ ポール:${poleM}m ／ ${useRound2cm ? '2cm括約' : '1cm丸め'}`;
+
+        // 径級別集計表
+        const sortedGrades = Array.from(gradeMap.entries()).sort((a, b) => a[0] - b[0]);
+        document.getElementById('gradeTableBody').innerHTML = sortedGrades.map(([dia, st]) => {
+            const pct = totalVol > 0 ? ((st.vol / totalVol) * 100).toFixed(1) : '0.0';
+            return `<tr><td><b>${dia} cm</b></td><td>${st.count} 本</td><td>${st.vol.toFixed(3)}</td><td>${pct}%</td></tr>`;
+        }).join('');
+
+        renderMergedCanvas();
+        statusText.innerText = `✅ 計算完了：${n}本 ／ 合計 ${totalVol.toFixed(3)} m³（${tree}・材質${currentQuality}・${lenM}m）`;
+        statusText.style.color = '#2e7d32';
+
+        if (scrollToResult) {
+            document.getElementById('calcResultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    // ==========================================
+    // 証拠画像生成・共有 / CSV出力 / 3D用JSON出力
+    // ==========================================
+    function openSavePreview() {
+        if (!isCalculated) return alert('先に「✅ ポール確定 ＆ 材積を一括計算」を実行してください');
+        statusText.innerText = '証拠画像を生成中...';
+        if (capturedGeo.lat !== null) {
+            buildEvidencePreview(capturedGeo.lat, capturedGeo.lon);
+        } else if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    capturedGeo.lat = Number(pos.coords.latitude.toFixed(6));
+                    capturedGeo.lon = Number(pos.coords.longitude.toFixed(6));
+                    buildEvidencePreview(capturedGeo.lat, capturedGeo.lon);
+                },
+                () => buildEvidencePreview(null, null),
+                { timeout: 4000 }
+            );
+        } else {
+            buildEvidencePreview(null, null);
+        }
+    }
+
+    function buildEvidencePreview(lat, lon) {
+        const off = document.createElement('canvas');
+        off.width = mergedCanvas.width;
+        off.height = mergedCanvas.height;
+        const octx = off.getContext('2d');
+
+        // 十字マーカーを除いたクリーンな合成画像＋径級ドットを描画
+        drawWorldToContext(octx, off.width, off.height, false, true);
+
+        const timeStr = new Date().toLocaleString('ja-JP');
+        const tree = document.getElementById('treeType').value || 'スギ';
+        const lenM = document.getElementById('logLength').value;
+        const totalVol = document.getElementById('outTotalVol').innerText;
+
+        const line1 = `撮影日時: ${timeStr} (${frames.length}枚連結)`;
+        const line2 = (lat !== null && lon !== null)
+            ? `位置情報: Lat ${lat.toFixed(5)}, Lon ${lon.toFixed(5)}`
+            : `位置情報: 取得できませんでした`;
+        const line3 = `${tree} / 材質:${currentQuality} / 材長:${lenM}m / ${globalLogs.length}本 / 合計:${totalVol} m3`;
+
+        const fs = Math.max(14, Math.min(24, Math.round(Math.min(off.width * 0.02, off.height * 0.042))));
+        const lh = Math.round(fs * 1.45), pad = Math.round(fs * 0.75);
+        octx.font = `bold ${fs}px Arial`;
+        const maxW = Math.max(octx.measureText(line1).width, octx.measureText(line2).width, octx.measureText(line3).width);
+        const bw = Math.min(off.width - 20, maxW + pad * 2), bh = lh * 3 + pad * 1.4;
+        const bx = 10, by = Math.max(10, off.height - bh - 10);
+
+        octx.fillStyle = 'rgba(0, 0, 0, 0.68)';
+        octx.fillRect(bx, by, bw, bh);
+        octx.fillStyle = '#FFFFFF';
+        octx.fillText(line1, bx + pad, by + pad + fs * 0.85);
+        octx.fillText(line2, bx + pad, by + pad + fs * 0.85 + lh);
+        octx.fillText(line3, bx + pad, by + pad + fs * 0.85 + lh * 2);
+
+        previewDataUrl = off.toDataURL('image/jpeg', 0.92);
+        document.getElementById('previewImg').src = previewDataUrl;
+        document.getElementById('savePreviewModal').style.display = 'block';
+        statusText.innerText = `✅ 証拠画像を生成しました（${globalLogs.length}本 / ${totalVol} m³）`;
+    }
+
+    function closeSaveModal() { document.getElementById('savePreviewModal').style.display = 'none'; }
+
+    async function downloadEvidenceImage() {
+        if (!previewDataUrl) return;
+        const fileName = `丸太材積_${Date.now()}.jpg`;
+        const arr = previewDataUrl.split(','), mime = arr[0].match(/:(.*?);/)[1];
+        const bstr = atob(arr[1]); let n = bstr.length; const u8 = new Uint8Array(n);
+        while (n--) u8[n] = bstr.charCodeAt(n);
+        const file = new File([new Blob([u8], { type: mime })], fileName, { type: mime });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try { await navigator.share({ files: [file], title: '丸太材積 証拠画像', text: '丸太材積の検尺結果画像です' }); closeSaveModal(); return; } catch (e) {}
+        }
+        const a = document.createElement('a');
+        a.download = fileName; a.href = previewDataUrl;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        closeSaveModal();
+    }
+
+    function exportCsv() {
+        if (!isCalculated || globalLogs.length === 0) return alert('先に計算を完了してください');
+        const tree = document.getElementById('treeType').value || 'スギ';
+        const lenM = document.getElementById('logLength').value;
+        let csv = '\ufeffNo,樹種,材質,材長(m),末口直径(cm),材積(m3),実測短径(cm),実測長径(cm),備考\n';
+        globalLogs.forEach((l, idx) => {
+            csv += `${idx + 1},${tree},${currentQuality},${lenM},${l.diaCm},${l.volM3.toFixed(3)},${l.rawShortCm},${l.rawLongCm},${l.isManual ? '手動追加' : 'AI検知'}\n`;
+        });
+        const now = new Date();
+        const ts = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        a.download = `丸太材積_${tree}_${currentQuality}_${ts}.csv`;
+        a.click();
+    }
+
+    function exportJson3D() {
+        if (!isCalculated || globalLogs.length === 0 || pxPerMeterGlobal <= 0) return alert('先に計算を完了してください');
+        const tree = document.getElementById('treeType').value || 'スギ';
+        const lenM = parseFloat(document.getElementById('logLength').value) || 4.0;
+        const poleM = parseFloat(document.getElementById('poleLength').value) || 2.0;
+
+        // 3Dモデル用：椪積の左端を X=0m、最下端を Y=0m（上向きプラス）のメートル座標へ正規化
+        const minGx = Math.min(...globalLogs.map(l => l.gx - l.grx));
+        const maxGx = Math.max(...globalLogs.map(l => l.gx + l.grx));
+        const minGy = Math.min(...globalLogs.map(l => l.gy - l.gry));
+        const maxGy = Math.max(...globalLogs.map(l => l.gy + l.gry));
+
+        const totalVol = globalLogs.reduce((s, l) => s + (l.volM3 || 0), 0);
+        const payload = {
+            app: '丸太材積 (log-volume-3d)',
+            version: '0.4',
+            timestamp: new Date().toISOString(),
+            frames_linked: frames.length,
+            location: {
+                lat: capturedGeo.lat,
+                lon: capturedGeo.lon,
+                heading_deg: capturedGeo.headingDeg
+            },
+            spec: {
+                tree,
+                quality: currentQuality,
+                length_m: lenM,
+                pole_m: poleM,
+                round2cm: document.getElementById('round2cmCheck').checked
+            },
+            summary: {
+                count: globalLogs.length,
+                total_volume_m3: Number(totalVol.toFixed(3)),
+                pile_width_m: Number(((maxGx - minGx) / pxPerMeterGlobal).toFixed(3)),
+                pile_height_m: Number(((maxGy - minGy) / pxPerMeterGlobal).toFixed(3))
+            },
+            logs: globalLogs.map((l, idx) => ({
+                id: idx + 1,
+                x_m: Number(((l.gx - minGx) / pxPerMeterGlobal).toFixed(4)),
+                y_m: Number(((maxGy - l.gy) / pxPerMeterGlobal).toFixed(4)),
+                rx_m: Number((l.grx / pxPerMeterGlobal).toFixed(4)),
+                ry_m: Number((l.gry / pxPerMeterGlobal).toFixed(4)),
+                rot_rad: Number((-l.gRot).toFixed(4)),
+                diameter_cm: l.diaCm,
+                volume_m3: l.volM3,
+                manual: !!l.isManual
+            }))
+        };
+
+        const now = new Date();
+        const ts = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+        a.download = `丸太材積3D_${tree}_${currentQuality}_${ts}.json`;
+        a.click();
+    }
+
+    // ==========================================
     // フルスクリーン連続撮影カメラ ＋ 水準器 ＋ 前回端ゴースト
     // ==========================================
     async function openContinuousCamera() {
-        const modal = document.getElementById('cameraModal');
-        modal.style.display = 'flex';
+        document.getElementById('cameraModal').style.display = 'flex';
         updateCameraHeader();
-
-        // モデルを裏で先読み（初回シャッターを高速化）
         ensureOnnxSession().catch(() => {});
-
-        // iOSのセンサー許可もユーザー操作のこのタイミングで試行
+        requestGeoOnce();
         requestTiltPermission(true);
 
         try {
-            if (mediaStream) {
-                mediaStream.getTracks().forEach(t => t.stop());
-                mediaStream = null;
-            }
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
             mediaStream = await navigator.mediaDevices.getUserMedia({
-                video: {
-                    facingMode: { ideal: 'environment' },
-                    width: { ideal: 1920 },
-                    height: { ideal: 1080 }
-                },
+                video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
                 audio: false
             });
             const video = document.getElementById('camVideo');
             video.srcObject = mediaStream;
             await video.play();
-
-            setTimeout(() => {
-                syncGhostOverlayBounds();
-                drawGhostOverlay();
-            }, 150);
-            video.onloadedmetadata = () => {
-                syncGhostOverlayBounds();
-                drawGhostOverlay();
-            };
-
-            showCamToast(
-                frames.length === 0
-                    ? '1枚目を水平に構えて撮影してください'
-                    : `現在 ${frames.length}枚連結済。半透明ガイドに重ねて次を撮影してください`,
-                ''
-            );
+            setTimeout(() => { syncGhostOverlayBounds(); drawGhostOverlay(); }, 150);
+            video.onloadedmetadata = () => { syncGhostOverlayBounds(); drawGhostOverlay(); };
+            showCamToast(frames.length === 0 ? '1枚目を水平に構えて撮影してください' : `現在 ${frames.length}枚連結済。透かしに重ねて次を撮影`, '');
         } catch (err) {
             alert('カメラを起動できませんでした: ' + err.message);
             closeContinuousCamera();
@@ -1291,15 +1878,12 @@
     }
 
     function closeContinuousCamera() {
-        if (mediaStream) {
-            mediaStream.getTracks().forEach(t => t.stop());
-            mediaStream = null;
-        }
+        if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
         const video = document.getElementById('camVideo');
         if (video) video.srcObject = null;
         document.getElementById('cameraModal').style.display = 'none';
-        if (frames.length > 0) {
-            statusText.innerText = `✅ 全 ${frames.length}枚を連結済み（重複除外後 ${globalLogs.length}本）`;
+        if (frames.length > 0 && !isCalculated) {
+            statusText.innerText = `✅ 全 ${frames.length}枚連結済み（${globalLogs.length}本）。ポール両端に「＋」を合わせて計算してください`;
             statusText.style.color = '#2e7d32';
         }
     }
@@ -1311,15 +1895,10 @@
     }
 
     function syncGhostOverlayBounds() {
-        const video = document.getElementById('camVideo');
-        const ghost = document.getElementById('ghostOverlay');
-        const stage = document.getElementById('camStage');
+        const video = document.getElementById('camVideo'), ghost = document.getElementById('ghostOverlay'), stage = document.getElementById('camStage');
         if (!video || !ghost || !stage || document.getElementById('cameraModal').style.display !== 'flex') return;
-
-        const vRect = video.getBoundingClientRect();
-        const sRect = stage.getBoundingClientRect();
+        const vRect = video.getBoundingClientRect(), sRect = stage.getBoundingClientRect();
         if (vRect.width < 10 || vRect.height < 10) return;
-
         ghost.style.left = `${vRect.left - sRect.left}px`;
         ghost.style.top = `${vRect.top - sRect.top}px`;
         ghost.style.width = `${vRect.width}px`;
@@ -1340,52 +1919,30 @@
         if (!ghost || ghost.width < 10 || ghost.height < 10) return;
         const gctx = ghost.getContext('2d');
         gctx.clearRect(0, 0, ghost.width, ghost.height);
-
         if (frames.length === 0 || ghostOpacity <= 0) return;
-        const last = frames[frames.length - 1];
-        const gw = ghost.width, gh = ghost.height;
-        const stripW = Math.round(gw * GHOST_RATIO);
-        const srcStripW = Math.round(last.w * GHOST_RATIO);
-
+        const last = frames[frames.length - 1], gw = ghost.width, gh = ghost.height;
+        const stripW = Math.round(gw * GHOST_RATIO), srcStripW = Math.round(last.w * GHOST_RATIO);
         gctx.save();
         gctx.globalAlpha = ghostOpacity;
-        if (moveDirection === 'LR') {
-            // 左→右移動：前回の「右端35%」を画面の「左端35%」へ表示
-            gctx.drawImage(last.canvas, last.w - srcStripW, 0, srcStripW, last.h, 0, 0, stripW, gh);
-        } else {
-            // 右→左移動：前回の「左端35%」を画面の「右端35%」へ表示
-            gctx.drawImage(last.canvas, 0, 0, srcStripW, last.h, gw - stripW, 0, stripW, gh);
-        }
+        if (moveDirection === 'LR') gctx.drawImage(last.canvas, last.w - srcStripW, 0, srcStripW, last.h, 0, 0, stripW, gh);
+        else gctx.drawImage(last.canvas, 0, 0, srcStripW, last.h, gw - stripW, 0, stripW, gh);
         gctx.restore();
 
-        // 重ね合わせ境界線とガイド文字
         const lineX = (moveDirection === 'LR') ? stripW : (gw - stripW);
         gctx.save();
-        gctx.strokeStyle = '#00e5ff';
-        gctx.lineWidth = 2;
-        gctx.setLineDash([8, 6]);
-        gctx.beginPath();
-        gctx.moveTo(lineX, 0);
-        gctx.lineTo(lineX, gh);
-        gctx.stroke();
-
-        gctx.setLineDash([]);
-        gctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+        gctx.strokeStyle = '#00e5ff'; gctx.lineWidth = 2; gctx.setLineDash([8, 6]);
+        gctx.beginPath(); gctx.moveTo(lineX, 0); gctx.lineTo(lineX, gh); gctx.stroke();
+        gctx.setLineDash([]); gctx.fillStyle = 'rgba(0,0,0,0.65)'; gctx.font = 'bold 12px sans-serif';
         const label = (moveDirection === 'LR') ? '◀ 前回の右端（ここに重ねる）' : '前回の左端（ここに重ねる） ▶';
-        gctx.font = 'bold 12px sans-serif';
-        const tw = gctx.measureText(label).width;
-        const lx = (moveDirection === 'LR') ? 8 : Math.max(8, gw - tw - 18);
+        const tw = gctx.measureText(label).width, lx = (moveDirection === 'LR') ? 8 : Math.max(8, gw - tw - 18);
         gctx.fillRect(lx, gh - 30, tw + 12, 22);
-        gctx.fillStyle = '#00e5ff';
-        gctx.fillText(label, lx + 6, gh - 15);
+        gctx.fillStyle = '#00e5ff'; gctx.fillText(label, lx + 6, gh - 15);
         gctx.restore();
     }
 
     function showCamToast(msg, type) {
         const el = document.getElementById('camToast');
-        el.innerText = msg;
-        el.className = type || '';
-        el.style.display = 'block';
+        el.innerText = msg; el.className = type || ''; el.style.display = 'block';
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3600);
     }
@@ -1398,120 +1955,87 @@
         isProcessingFrame = true;
         const btn = document.getElementById('btnShutter');
         btn.disabled = true;
-
-        // シャッターフラッシュ演出
         const flash = document.getElementById('camFlash');
-        flash.style.opacity = '0.75';
-        setTimeout(() => { flash.style.opacity = '0'; }, 100);
+        flash.style.opacity = '0.75'; setTimeout(() => { flash.style.opacity = '0'; }, 100);
 
         try {
             const maxSide = 1280;
             let w = video.videoWidth, h = video.videoHeight;
             const scale = Math.min(1, maxSide / Math.max(w, h));
-            w = Math.max(1, Math.round(w * scale));
-            h = Math.max(1, Math.round(h * scale));
-
-            const cap = document.createElement('canvas');
-            cap.width = w; cap.height = h;
+            w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
+            const cap = document.createElement('canvas'); cap.width = w; cap.height = h;
             const cctx = cap.getContext('2d', { willReadFrequently: true });
-            cctx.imageSmoothingEnabled = true;
-            cctx.imageSmoothingQuality = 'high';
+            cctx.imageSmoothingEnabled = true; cctx.imageSmoothingQuality = 'high';
             cctx.drawImage(video, 0, 0, w, h);
 
             showCamToast('⏳ AI検知＆星座マッチング中...', '');
             const res = await addFrameCanvas(cap);
-
-            // iOS SafariでWebGPU推論直後にカメラ映像が停止した場合の自動復帰ガード
-            if (video.paused && mediaStream) {
-                video.play().catch(() => {});
-            }
+            if (video.paused && mediaStream) video.play().catch(() => {});
 
             if (res.ok) {
-                const f = res.frame;
-                const nccPct = Math.round(Math.max(0, f.ncc) * 100);
-                const msg = (f.index === 0)
-                    ? `✅ 1枚目OK！ ${f.newCount}本検知（${f.sec}秒）→ ガイドに合わせて次を撮影`
-                    : `✅ ${f.index + 1}枚目連結OK！ +${f.newCount}本（重複${f.dupCount}除外 / 一致度${nccPct}%）`;
-                showCamToast(msg, 'ok');
-                syncGhostOverlayBounds();
-                drawGhostOverlay();
+                const f = res.frame, nccPct = Math.round(Math.max(0, f.ncc) * 100);
+                showCamToast(f.index === 0
+                    ? `✅ 1枚目OK！ ${f.newCount}本検知（${f.sec}秒）→ 透かしに合わせて次へ`
+                    : `✅ ${f.index + 1}枚目連結OK！ +${f.newCount}本（重複${f.dupCount}除外 / 一致度${nccPct}%）`, 'ok');
+                syncGhostOverlayBounds(); drawGhostOverlay();
             } else {
                 showCamToast(`⚠️ 連結失敗（破棄）：${res.reason}`, 'err');
             }
         } catch (err) {
             showCamToast('エラー: ' + err.message, 'err');
         } finally {
-            isProcessingFrame = false;
-            btn.disabled = false;
-            updateCameraHeader();
+            isProcessingFrame = false; btn.disabled = false; updateCameraHeader();
         }
     }
 
-    // ==========================================
-    // 水準器（重力加速度ベクトル計算でジンバルロック完全回避）
-    // ==========================================
+    // 水準器（devicemotion）＋ 方位角取得（deviceorientation）
     async function requestTiltPermission(silent = false) {
         if (sensorActive) return;
         try {
             if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
                 const res = await DeviceMotionEvent.requestPermission();
-                if (res !== 'granted') {
-                    if (!silent) alert('水準器を使うには動作と方向のアクセスを許可してください');
-                    return;
-                }
+                if (res !== 'granted') { if (!silent) alert('水準器を使うにはセンサーアクセスを許可してください'); return; }
+            }
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                try { await DeviceOrientationEvent.requestPermission(); } catch (e) {}
             }
             window.addEventListener('devicemotion', handleDeviceMotion);
+            window.addEventListener('deviceorientation', handleDeviceOrientation);
             sensorActive = true;
             const btn = document.getElementById('btnSensorPerm');
-            btn.innerText = '📐 水準器ON';
-            btn.style.background = '#2e7d32';
-        } catch (e) {
-            if (!silent) console.warn('Sensor perm error:', e);
+            btn.innerText = '📐 水準器ON'; btn.style.background = '#2e7d32';
+        } catch (e) {}
+    }
+
+    function handleDeviceOrientation(ev) {
+        if (typeof ev.webkitCompassHeading === 'number' && !Number.isNaN(ev.webkitCompassHeading)) {
+            capturedGeo.headingDeg = Math.round(ev.webkitCompassHeading);
+        } else if (typeof ev.alpha === 'number' && ev.alpha !== null) {
+            capturedGeo.headingDeg = Math.round((360 - ev.alpha) % 360);
         }
     }
 
     function handleDeviceMotion(ev) {
         const g = ev.accelerationIncludingGravity;
         if (!g || g.x === null || g.y === null || g.z === null) return;
-
-        // 画面の向きに応じて「画面の左右軸(sx)・上下軸(sy)・前後軸(sz)」へ変換
-        const angle = (screen.orientation && typeof screen.orientation.angle === 'number')
-            ? screen.orientation.angle
-            : (typeof window.orientation === 'number' ? window.orientation : 0);
-
-        let sx = g.x, sy = g.y;
-        const sz = g.z;
+        const angle = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (typeof window.orientation === 'number' ? window.orientation : 0);
+        let sx = g.x, sy = g.y; const sz = g.z;
         if (angle === 90) { sx = -g.y; sy = g.x; }
         else if (angle === -90 || angle === 270) { sx = g.y; sy = -g.x; }
         else if (angle === 180) { sx = -g.x; sy = -g.y; }
 
-        // 左右の傾き（0°が水平）と、前後のあおり（0°が正面垂直）
         const rawRoll = Math.atan2(sx, Math.max(0.5, Math.abs(sy))) * (180 / Math.PI);
         const rawPitch = Math.atan2(sz, Math.max(0.5, Math.hypot(sx, sy))) * (180 / Math.PI);
+        if (!hasMotionSample) { smoothRoll = rawRoll; smoothPitch = rawPitch; hasMotionSample = true; }
+        else { smoothRoll = smoothRoll * 0.78 + rawRoll * 0.22; smoothPitch = smoothPitch * 0.78 + rawPitch * 0.22; }
 
-        if (!hasMotionSample) {
-            smoothRoll = rawRoll;
-            smoothPitch = rawPitch;
-            hasMotionSample = true;
-        } else {
-            smoothRoll = smoothRoll * 0.78 + rawRoll * 0.22;
-            smoothPitch = smoothPitch * 0.78 + rawPitch * 0.22;
-        }
-
-        const rollOk = Math.abs(smoothRoll) <= 3.0;
-        const pitchOk = Math.abs(smoothPitch) <= 8.0;
-        const allOk = rollOk && pitchOk;
-
+        const rollOk = Math.abs(smoothRoll) <= 3.0, pitchOk = Math.abs(smoothPitch) <= 8.0, allOk = rollOk && pitchOk;
         const bar = document.getElementById('rollBar');
         bar.style.transform = `rotate(${Math.max(-35, Math.min(35, -smoothRoll)).toFixed(1)}deg)`;
         bar.classList.toggle('is-level', rollOk);
-
         const bubble = document.getElementById('pitchBubble');
-        const clampedPitch = Math.max(-25, Math.min(25, smoothPitch));
-        const pct = 50 + (clampedPitch / 25) * 42;
-        bubble.style.top = `${pct.toFixed(1)}%`;
+        bubble.style.top = `${(50 + (Math.max(-25, Math.min(25, smoothPitch)) / 25) * 42).toFixed(1)}%`;
         bubble.classList.toggle('is-level', pitchOk);
-
         const readout = document.getElementById('levelReadout');
         readout.classList.toggle('is-level', allOk);
         readout.innerText = allOk
@@ -1520,15 +2044,15 @@
     }
 
     // ==========================================
-    // 結果UI・全天星座マップ・座標ベース合成写真描画
+    // 統合ビュー描画（合成写真 / 全天星座マップ ＋ 十字マーカー ＋ 径級ラベル）
     // ==========================================
     function refreshAllViews() {
         const hasFrames = frames.length > 0;
-        document.getElementById('resultCard').style.display = hasFrames ? 'block' : 'none';
+        document.getElementById('editCard').style.display = hasFrames ? 'block' : 'none';
+        if (!hasFrames) document.getElementById('calcResultCard').style.display = 'none';
         document.getElementById('btnUndoFrame').disabled = !hasFrames;
         document.getElementById('btnResetAll').disabled = !hasFrames;
         updateCameraHeader();
-
         if (!hasFrames) return;
 
         const rawTotal = frames.reduce((s, f) => s + f.boxes.length, 0);
@@ -1538,23 +2062,19 @@
         document.getElementById('resRawTotal').innerText = rawTotal;
         document.getElementById('resDupTotal').innerText = dupTotal;
 
-        const tbody = document.getElementById('frameTableBody');
-        tbody.innerHTML = frames.map((f, idx) => {
+        document.getElementById('frameTableBody').innerHTML = frames.map((f, idx) => {
             const color = FRAME_COLORS[idx % FRAME_COLORS.length];
             const nccStr = idx === 0 ? '基準' : `${Math.round(Math.max(0, f.ncc) * 100)}%`;
             const rotStr = idx === 0 ? '0.0°' : `${(f.globalTf.rotRad * 180 / Math.PI).toFixed(1)}°`;
             const sclStr = idx === 0 ? '100%' : `${(f.globalTf.scale * 100).toFixed(1)}%`;
             return `<tr>
                 <td><span class="color-chip" style="background:${color};"></span>${idx + 1}</td>
-                <td>${f.boxes.length}</td>
-                <td style="color:#2e7d32; font-weight:bold;">+${f.newCount}</td>
-                <td style="color:#c62828;">${f.dupCount}</td>
-                <td><b>${nccStr}</b></td>
-                <td>${rotStr}</td>
-                <td>${sclStr}</td>
+                <td>${f.boxes.length}</td><td style="color:#2e7d32; font-weight:bold;">+${f.newCount}</td>
+                <td style="color:#c62828;">${f.dupCount}</td><td><b>${nccStr}</b></td><td>${rotStr}</td><td>${sclStr}</td>
             </tr>`;
         }).join('');
 
+        updateWorldBounds();
         renderMergedCanvas();
     }
 
@@ -1572,107 +2092,153 @@
         if (mergedViewMode === 'overlay') renderMergedCanvas();
     }
 
-    function renderMergedCanvas() {
-        if (frames.length === 0) return;
-
-        // 全フレームの4隅からグローバル境界を算出
+    function updateWorldBounds() {
         const corners = [];
         frames.forEach(f => {
-            const pts = [
-                applySim(f.globalTf, 0, 0),
-                applySim(f.globalTf, f.w, 0),
-                applySim(f.globalTf, 0, f.h),
-                applySim(f.globalTf, f.w, f.h)
-            ];
-            corners.push(...pts);
+            corners.push(applySim(f.globalTf, 0, 0), applySim(f.globalTf, f.w, 0), applySim(f.globalTf, 0, f.h), applySim(f.globalTf, f.w, f.h));
         });
-
-        const minX = Math.min(...corners.map(p => p.x));
-        const maxX = Math.max(...corners.map(p => p.x));
-        const minY = Math.min(...corners.map(p => p.y));
-        const maxY = Math.max(...corners.map(p => p.y));
-
-        const worldW = Math.max(1, maxX - minX);
-        const worldH = Math.max(1, maxY - minY);
-        const pad = 20;
-        const maxOutW = 1600;
-        const maxOutH = 1200;
+        const minX = Math.min(...corners.map(p => p.x)), maxX = Math.max(...corners.map(p => p.x));
+        const minY = Math.min(...corners.map(p => p.y)), maxY = Math.max(...corners.map(p => p.y));
+        const worldW = Math.max(1, maxX - minX), worldH = Math.max(1, maxY - minY);
+        const pad = 20, maxOutW = 1600, maxOutH = 1200;
         const drawScale = Math.min(1, (maxOutW - pad * 2) / worldW, (maxOutH - pad * 2) / worldH);
 
-        const mc = document.getElementById('mergedCanvas');
-        mc.width = Math.max(200, Math.round(worldW * drawScale + pad * 2));
-        mc.height = Math.max(160, Math.round(worldH * drawScale + pad * 2));
-        const mctx = mc.getContext('2d');
+        worldMeta = { minX, minY, maxX, maxY, drawScale, pad };
+        mergedCanvas.width = Math.max(200, Math.round(worldW * drawScale + pad * 2));
+        mergedCanvas.height = Math.max(160, Math.round(worldH * drawScale + pad * 2));
+    }
 
-        mctx.fillStyle = '#0d1117';
-        mctx.fillRect(0, 0, mc.width, mc.height);
+    function renderMergedCanvas() {
+        if (frames.length === 0) return;
+        drawWorldToContext(mctx, mergedCanvas.width, mergedCanvas.height, true, false);
+    }
 
-        mctx.save();
-        mctx.translate(pad - minX * drawScale, pad - minY * drawScale);
-        mctx.scale(drawScale, drawScale);
+    function drawWorldToContext(targetCtx, cw, ch, drawCrosshairsFlag, forceEvidenceOverlay) {
+        const { minX, minY, drawScale, pad } = worldMeta;
+        targetCtx.fillStyle = '#0d1117';
+        targetCtx.fillRect(0, 0, cw, ch);
 
-        const showBoxes = document.getElementById('chkShowBoxes').checked;
+        targetCtx.save();
+        targetCtx.translate(pad - minX * drawScale, pad - minY * drawScale);
+        targetCtx.scale(drawScale, drawScale);
 
-        if (mergedViewMode === 'overlay') {
+        const showOverlayImg = forceEvidenceOverlay || (mergedViewMode === 'overlay');
+        const showEllipses = forceEvidenceOverlay ? false : document.getElementById('chkShowBoxes').checked;
+
+        if (showOverlayImg) {
             frames.forEach((f, idx) => {
                 const T = f.globalTf;
-                mctx.save();
-                mctx.globalAlpha = (idx === 0) ? 1.0 : overlayAlpha;
-                mctx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
-                mctx.drawImage(f.canvas, 0, 0);
-                mctx.restore();
-
-                // フレーム境界の点線枠
-                mctx.save();
-                mctx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
-                mctx.strokeStyle = FRAME_COLORS[idx % FRAME_COLORS.length];
-                mctx.globalAlpha = 0.7;
-                mctx.lineWidth = 2.5 / drawScale;
-                if (idx > 0) mctx.setLineDash([12 / drawScale, 8 / drawScale]);
-                mctx.strokeRect(0, 0, f.w, f.h);
-                mctx.restore();
+                targetCtx.save();
+                targetCtx.globalAlpha = (idx === 0) ? 1.0 : (forceEvidenceOverlay ? 0.92 : overlayAlpha);
+                targetCtx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
+                targetCtx.drawImage(f.canvas, 0, 0);
+                targetCtx.restore();
             });
 
-            if (showBoxes) {
+            if (showEllipses) {
                 globalLogs.forEach(l => {
-                    const color = FRAME_COLORS[l.frameIdx % FRAME_COLORS.length];
-                    mctx.beginPath();
-                    mctx.ellipse(l.gx, l.gy, l.grx, l.gry, l.gRot, 0, 2 * Math.PI);
-                    mctx.strokeStyle = color;
-                    mctx.lineWidth = 2 / drawScale;
-                    mctx.stroke();
+                    const isHi = (interactionMode === 'add' && l === lastAddedLog);
+                    targetCtx.beginPath();
+                    targetCtx.ellipse(l.gx, l.gy, l.grx, l.gry, l.gRot, 0, 2 * Math.PI);
+                    targetCtx.strokeStyle = isHi ? '#00e5ff' : (l.isManual ? '#00bcd4' : '#39ff14');
+                    targetCtx.lineWidth = (isHi ? 3.5 : 2) / drawScale;
+                    targetCtx.stroke();
                 });
             }
         } else {
-            // 🌌 全天の星座マップ（フレーム別色分け）
+            // 🌌 全天の星座マップ
             frames.forEach((f, idx) => {
                 const T = f.globalTf;
-                mctx.save();
-                mctx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
-                mctx.strokeStyle = FRAME_COLORS[idx % FRAME_COLORS.length];
-                mctx.globalAlpha = 0.35;
-                mctx.lineWidth = 2 / drawScale;
-                if (idx > 0) mctx.setLineDash([10 / drawScale, 8 / drawScale]);
-                mctx.strokeRect(0, 0, f.w, f.h);
-                mctx.restore();
+                targetCtx.save();
+                targetCtx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
+                targetCtx.strokeStyle = FRAME_COLORS[idx % FRAME_COLORS.length];
+                targetCtx.globalAlpha = 0.32;
+                targetCtx.lineWidth = 2 / drawScale;
+                if (idx > 0) targetCtx.setLineDash([10 / drawScale, 8 / drawScale]);
+                targetCtx.strokeRect(0, 0, f.w, f.h);
+                targetCtx.restore();
             });
-
             globalLogs.forEach(l => {
-                const color = FRAME_COLORS[l.frameIdx % FRAME_COLORS.length];
-                mctx.beginPath();
-                mctx.ellipse(l.gx, l.gy, l.grx, l.gry, l.gRot, 0, 2 * Math.PI);
-                mctx.fillStyle = color;
-                mctx.globalAlpha = 0.42;
-                mctx.fill();
-                mctx.globalAlpha = 0.95;
-                mctx.strokeStyle = color;
-                mctx.lineWidth = 2 / drawScale;
-                mctx.stroke();
+                const color = l.isManual ? '#00e5ff' : FRAME_COLORS[Math.max(0, l.frameIdx) % FRAME_COLORS.length];
+                targetCtx.beginPath();
+                targetCtx.ellipse(l.gx, l.gy, l.grx, l.gry, l.gRot, 0, 2 * Math.PI);
+                targetCtx.fillStyle = color; targetCtx.globalAlpha = 0.42; targetCtx.fill();
+                targetCtx.globalAlpha = 0.95; targetCtx.strokeStyle = color; targetCtx.lineWidth = 2 / drawScale; targetCtx.stroke();
             });
-            mctx.globalAlpha = 1.0;
+            targetCtx.globalAlpha = 1.0;
         }
 
-        mctx.restore();
+        // 計算確定済みなら、各丸太の中心に径級ドット＋数値を描画
+        if (isCalculated) {
+            const dense = globalLogs.length > 140;
+            const dotR = (dense ? 3.5 : 5.5) / drawScale;
+            const fs = Math.round((dense ? 12 : 16) / drawScale);
+            targetCtx.font = `bold ${fs}px Arial`;
+            targetCtx.textAlign = 'left';
+            targetCtx.textBaseline = 'middle';
+            globalLogs.forEach(l => {
+                if (l.diaCm === undefined) return;
+                targetCtx.beginPath();
+                targetCtx.arc(l.gx, l.gy, dotR, 0, 2 * Math.PI);
+                targetCtx.fillStyle = l.isManual ? '#00e5ff' : '#39ff14';
+                targetCtx.fill();
+                targetCtx.lineWidth = 1.8 / drawScale; targetCtx.strokeStyle = '#000'; targetCtx.stroke();
+
+                targetCtx.lineWidth = 3 / drawScale; targetCtx.strokeStyle = '#000';
+                targetCtx.strokeText(`${l.diaCm}`, l.gx + dotR * 1.4, l.gy);
+                targetCtx.fillStyle = '#fff';
+                targetCtx.fillText(`${l.diaCm}`, l.gx + dotR * 1.4, l.gy);
+            });
+        }
+        targetCtx.restore();
+
+        // 2つの十字マーカー（キャンバス座標系で一定サイズ描画・証拠画像時は非描画）
+        if (drawCrosshairsFlag && polePoints.length === 2) {
+            const p0 = globalToCanvas(polePoints[0].gx, polePoints[0].gy);
+            const p1 = globalToCanvas(polePoints[1].gx, polePoints[1].gy);
+            const uiScale = 1 / Math.pow(zoomScale, 0.75);
+
+            targetCtx.save();
+            if (interactionMode !== 'pole') targetCtx.globalAlpha = 0.28;
+
+            targetCtx.beginPath(); targetCtx.moveTo(p0.x, p0.y); targetCtx.lineTo(p1.x, p1.y);
+            targetCtx.strokeStyle = 'rgba(255,255,255,0.9)'; targetCtx.lineWidth = Math.max(2.5, 6 * uiScale); targetCtx.stroke();
+
+            targetCtx.beginPath(); targetCtx.moveTo(p0.x, p0.y); targetCtx.lineTo(p1.x, p1.y);
+            targetCtx.strokeStyle = isCalculated ? '#00e676' : '#ffeb3b';
+            targetCtx.lineWidth = Math.max(1.5, 3 * uiScale);
+            if (!isCalculated) targetCtx.setLineDash([8 * uiScale, 6 * uiScale]);
+            targetCtx.stroke();
+
+            drawCrosshairMark(targetCtx, p0.x, p0.y, draggingPoleIdx === 0, uiScale, cw, ch);
+            drawCrosshairMark(targetCtx, p1.x, p1.y, draggingPoleIdx === 1, uiScale, cw, ch);
+            targetCtx.restore();
+        }
+    }
+
+    function drawCrosshairMark(targetCtx, x, y, isDrag, uiScale, cw, ch) {
+        const base = Math.min(cw, ch);
+        const arm = Math.max(14, (isDrag ? Math.max(44, base * 0.06) : Math.max(32, base * 0.045)) * uiScale);
+        targetCtx.save();
+        targetCtx.setLineDash([]);
+        targetCtx.lineCap = 'round';
+
+        targetCtx.beginPath();
+        targetCtx.moveTo(x - arm, y); targetCtx.lineTo(x + arm, y);
+        targetCtx.moveTo(x, y - arm); targetCtx.lineTo(x, y + arm);
+        targetCtx.strokeStyle = '#ffffff'; targetCtx.lineWidth = Math.max(3.5, 8 * uiScale); targetCtx.stroke();
+
+        targetCtx.beginPath();
+        targetCtx.moveTo(x - arm, y); targetCtx.lineTo(x + arm, y);
+        targetCtx.moveTo(x, y - arm); targetCtx.lineTo(x, y + arm);
+        targetCtx.strokeStyle = isDrag ? '#ff6d00' : '#d50000'; targetCtx.lineWidth = Math.max(1.8, 4 * uiScale); targetCtx.stroke();
+
+        targetCtx.beginPath(); targetCtx.arc(x, y, Math.max(5, (isDrag ? 13 : 9) * uiScale), 0, 2 * Math.PI);
+        targetCtx.strokeStyle = '#ffffff'; targetCtx.lineWidth = Math.max(1.2, 2.5 * uiScale); targetCtx.stroke();
+
+        targetCtx.beginPath(); targetCtx.arc(x, y, Math.max(1.8, 3 * uiScale), 0, 2 * Math.PI);
+        targetCtx.fillStyle = '#00e676'; targetCtx.fill();
+        targetCtx.restore();
     }
 </script>
 </body>
