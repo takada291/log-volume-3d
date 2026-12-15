@@ -24,7 +24,7 @@
     </script>
 
     <style>
-        body { font-family: -apple-system, sans-serif; padding: 10px; background: #fdf5e6; color: #333; margin: 0; padding-bottom: 40px; }
+        body { font-family: -apple-system, sans-serif; padding: 10px; background: #fdf5e6; color: #333; margin: 0; padding-bottom: 44px; }
         .card { background: white; padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 14px; }
         .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #8b4513; padding-bottom: 6px; margin-bottom: 10px; gap: 6px; }
         .header-right { display: flex; align-items: center; gap: 6px; }
@@ -38,12 +38,12 @@
 
         #statusText { font-weight: bold; font-size: 0.88em; color: #1565c0; text-align: center; margin: 6px 0 2px; line-height: 1.4; }
 
-        .btn { display: block; width: 100%; padding: 11px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.95rem; color: white; cursor: pointer; text-align: center; box-sizing: border-box; touch-action: manipulation; }
+        .btn { display: block; width: 100%; padding: 11px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.94rem; color: white; cursor: pointer; text-align: center; box-sizing: border-box; touch-action: manipulation; }
         .btn-blue { background: #1565c0; }
         .btn-cyan { background: #0288d1; }
         .btn-green { background: #2e7d32; }
         .btn-orange { background: #e65100; }
-        .btn-teal { background: #00897b; }
+        .btn-teal { background: #00796b; }
         .btn-purple { background: #5e35b1; }
         .btn-gray { background: #757575; }
         .btn-zoom { background: #1976d2; }
@@ -66,17 +66,14 @@
         .slider-box input[type="range"] { flex: 1; accent-color: #e65100; }
         .chk-inline { display: flex; align-items: center; gap: 4px; font-size: 0.92em; color: #5d4037; cursor: pointer; white-space: nowrap; }
 
-        /* 統合キャンバス（iOSボケ対策：will-change不使用） */
         .canvas-wrap { width: 100%; background: #0d1117; border-radius: 8px; overflow: hidden; border: 1px solid #ccc; margin-bottom: 8px; text-align: center; }
         #mergedCanvas { display: block; max-width: 100%; height: auto; margin: 0 auto; touch-action: none; cursor: crosshair; transform-origin: center center; }
 
-        /* 拡大パネル（＋ － ← → ↑ ↓） */
         #zoom-controls { display: none; gap: 5px; margin-bottom: 8px; padding: 7px; background: #e3f2fd; border: 1px solid #90caf9; border-radius: 8px; }
         .zoom-ctrl-btn { flex: 1; height: 40px; border: 1px solid #64b5f6; border-radius: 6px; background: #fff; color: #0d47a1; font-size: 1.15rem; font-weight: bold; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; display: flex; align-items: center; justify-content: center; padding: 0; }
         .zoom-ctrl-btn:active { background: #bbdefb; transform: scale(0.96); }
         .zoom-ctrl-btn.zoom-pm { background: #1565c0; color: #fff; border-color: #0d47a1; }
 
-        /* 編集ツールバー（ポール・消去・追加・戻す） */
         .edit-panel { background: #fff8e1; border: 2px solid #ffb74d; border-radius: 10px; padding: 9px; margin-bottom: 10px; }
         .edit-guide { font-size: 0.82em; font-weight: bold; color: #e65100; text-align: center; margin-bottom: 7px; line-height: 1.35; }
         .mode-switch-btns { display: flex; gap: 5px; margin-bottom: 7px; }
@@ -94,7 +91,6 @@
         .add-size-btn.pm { background: #00838f; color: #fff; min-width: 48px; }
         .add-size-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-        /* 検尺条件エリア */
         .spec-box { background: #f9fbe7; border: 1.5px solid #aed581; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
         .spec-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
         .spec-row label { font-size: 0.85em; font-weight: bold; color: #33691e; width: 35%; }
@@ -106,17 +102,35 @@
 
         .qual-btns { display: flex; gap: 5px; width: 63%; }
         .qual-btn { flex: 1; padding: 7px 0; background: #fff; border: 1.5px solid #90a4ae; border-radius: 6px; font-weight: bold; font-size: 0.85em; color: #37474f; cursor: pointer; touch-action: manipulation; }
-        .qual-btn.active-q { background: #2e7d32; color: #fff; border-color: #1b5e20; }
+        .qual-btn.active-q[data-q="A"] { background: #2e7d32; color: #fff; border-color: #1b5e20; }
+        .qual-btn.active-q[data-q="B"] { background: #f9a825; color: #222; border-color: #f57f17; }
+        .qual-btn.active-q[data-q="C"] { background: #e64a19; color: #fff; border-color: #bf360c; }
+        .qual-btn.active-q[data-q="不明"] { background: #6d4c41; color: #fff; border-color: #4e342e; }
 
         .round-box { background: #fff; border: 1px solid #c5e1a5; border-radius: 6px; padding: 7px 10px; margin-top: 2px; }
         .round-label { display: flex; align-items: center; gap: 8px; font-size: 0.85em; font-weight: bold; color: #33691e; cursor: pointer; }
         .round-label input { width: 17px; height: 17px; accent-color: #2e7d32; margin: 0; }
 
-        /* 結果サマリー＆集計テーブル */
         .result-banner { background: #e8f5e9; border: 2px solid #4caf50; border-radius: 10px; padding: 12px; text-align: center; margin-bottom: 10px; }
         .result-main { font-size: 1.75em; font-weight: bold; color: #d32f2f; }
         .result-sub { font-size: 0.84em; color: #1b5e20; font-weight: bold; margin-top: 4px; }
         .result-meta { font-size: 0.78em; color: #555; margin-top: 3px; }
+
+        /* 3D楕円椪積ビューワー */
+        .viewer3d-box { background: #111827; border: 2px solid #374151; border-radius: 10px; padding: 8px; margin-bottom: 12px; color: #fff; }
+        .viewer3d-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.82em; }
+        #canvas3d { display: block; width: 100%; height: 270px; border-radius: 6px; background: #0f172a; touch-action: none; cursor: grab; }
+        #canvas3d:active { cursor: grabbing; }
+        .v3d-btns { display: flex; gap: 5px; margin-top: 7px; }
+        .v3d-btn { flex: 1; padding: 7px 2px; border: 1px solid #4b5563; border-radius: 6px; background: #1f2937; color: #f3f4f6; font-weight: bold; font-size: 0.78em; cursor: pointer; touch-action: manipulation; }
+        .v3d-btn:active { background: #374151; }
+
+        /* Google Earth (KML) 座標微調整パネル */
+        .kml-panel { background: #e0f2f1; border: 1.5px solid #80cbc4; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+        .kml-title { font-size: 0.86em; font-weight: bold; color: #00695c; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+        .kml-grid { display: grid; grid-template-columns: 1fr 1fr 0.8fr; gap: 6px; margin-bottom: 8px; }
+        .kml-field label { display: block; font-size: 0.72em; font-weight: bold; color: #004d40; margin-bottom: 2px; }
+        .kml-field input { width: 100%; padding: 6px 5px; border: 1px solid #80cbc4; border-radius: 5px; font-size: 0.86em; font-weight: bold; box-sizing: border-box; background: #fff; }
 
         .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
         .export-grid .full { grid-column: 1 / -1; }
@@ -130,43 +144,33 @@
         summary { cursor: pointer; font-weight: bold; font-size: 0.86em; color: #5d4037; padding: 4px 0; }
         .license-note { text-align: center; font-size: 0.72em; color: #8d6e63; margin-top: 6px; }
 
-        /* モーダル共通 */
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 900; overflow-y: auto; }
         .modal-content { background: white; margin: 7% auto; padding: 16px; width: 92%; max-width: 420px; border-radius: 12px; text-align: center; box-sizing: border-box; }
 
         /* ========== フルスクリーン連続撮影カメラUI ========== */
-        #cameraModal {
-            display: none; position: fixed; inset: 0; background: #000; z-index: 1000;
-            flex-direction: column; justify-content: space-between; overflow: hidden;
-            user-select: none; -webkit-user-select: none;
-        }
+        #cameraModal { display: none; position: fixed; inset: 0; background: #000; z-index: 1000; flex-direction: column; justify-content: space-between; overflow: hidden; user-select: none; -webkit-user-select: none; }
         .cam-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 10px; background: rgba(0,0,0,0.78); color: #fff; z-index: 10; }
         .cam-pill { font-size: 0.82em; font-weight: bold; background: rgba(255,255,255,0.14); padding: 5px 9px; border-radius: 99px; white-space: nowrap; }
         .cam-pill.ok { background: rgba(46, 125, 50, 0.85); }
         .cam-top-btn { border: none; border-radius: 8px; padding: 6px 10px; font-weight: bold; font-size: 0.82em; color: #fff; cursor: pointer; touch-action: manipulation; }
-
         .cam-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #000; }
         #camVideo { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
         #ghostOverlay { position: absolute; pointer-events: none; z-index: 4; }
         #levelOverlay { position: absolute; inset: 0; pointer-events: none; z-index: 6; display: flex; align-items: center; justify-content: center; }
         .level-readout { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.62); color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 0.78em; font-weight: bold; white-space: nowrap; border: 1px solid rgba(255,255,255,0.25); }
         .level-readout.is-level { background: rgba(46,125,50,0.85); border-color: #69f0ae; }
-
         .roll-guide { position: relative; width: 58%; max-width: 260px; height: 2px; }
         .roll-ref { position: absolute; inset: 0; border-top: 1.5px dashed rgba(255,255,255,0.5); }
         .roll-bar { position: absolute; left: 10%; right: 10%; top: -1px; height: 3px; background: #ffca28; border-radius: 2px; box-shadow: 0 0 6px rgba(0,0,0,0.8); transform-origin: center center; transition: background-color 0.12s; }
         .roll-bar.is-level { background: #00e676; box-shadow: 0 0 10px #00e676; }
-
         .pitch-track { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 14px; height: 110px; border-radius: 99px; background: rgba(0,0,0,0.55); border: 1.5px solid rgba(255,255,255,0.5); }
         .pitch-center { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,0.75); }
         .pitch-bubble { position: absolute; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #ffca28; top: 50%; transform: translateY(-50%); }
         .pitch-bubble.is-level { background: #00e676; box-shadow: 0 0 8px #00e676; }
-
         #camToast { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.82); color: #fff; padding: 7px 14px; border-radius: 10px; font-size: 0.84em; font-weight: bold; z-index: 9; max-width: 90%; text-align: center; display: none; border: 1.5px solid rgba(255,255,255,0.3); }
         #camToast.ok { background: rgba(27, 94, 32, 0.92); border-color: #69f0ae; }
         #camToast.err { background: rgba(183, 28, 28, 0.92); border-color: #ff8a80; }
         #camFlash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 12; transition: opacity 0.18s ease-out; }
-
         .cam-bottom-bar { background: rgba(0,0,0,0.86); padding: 8px 12px 14px; color: #fff; z-index: 10; }
         .cam-ghost-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.78em; }
         .cam-ghost-row input[type="range"] { flex: 1; accent-color: #00e5ff; }
@@ -184,7 +188,7 @@
 <!-- 1. 撮影・連結カード -->
 <div class="card">
     <div class="header">
-        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.4.1 ポール検尺</span></h2>
+        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.5 3D＆KML</span></h2>
         <div class="header-right">
             <span class="badge" id="backendBadge">⚡ WebGPU対応 ⇄</span>
             <button type="button" class="settings-btn" onclick="openSettings()">⚙️ 設定</button>
@@ -242,7 +246,6 @@
         <canvas id="mergedCanvas"></canvas>
     </div>
 
-    <!-- 拡大パネル（＋ － ← → ↑ ↓） -->
     <div id="zoom-controls">
         <button type="button" class="zoom-ctrl-btn zoom-pm" onclick="adjustZoom(0.5)" aria-label="拡大">＋</button>
         <button type="button" class="zoom-ctrl-btn zoom-pm" onclick="adjustZoom(-0.5)" aria-label="縮小">－</button>
@@ -252,7 +255,6 @@
         <button type="button" class="zoom-ctrl-btn" data-pan="down" aria-label="下へ移動">↓</button>
     </div>
 
-    <!-- 編集ツールバー（ポール・消去・追加・戻す＋拡大） -->
     <div class="edit-panel">
         <div class="edit-guide" id="editGuideText">👆 2つの「＋」をポールの両端へ合わせてください（誤検知は「⚪ 消去」、漏れは「➕ 追加」）</div>
         <div class="mode-switch-btns">
@@ -262,7 +264,6 @@
             <button type="button" class="mode-btn undo-btn" id="btnUndoEdit" onclick="undoLastEdit()" disabled>↩️ 戻す</button>
         </div>
 
-        <!-- 個別追加モード時のサイズ微調整バー（案A） -->
         <div id="add-size-bar">
             <span class="add-size-label" id="addSizeLabel">周囲サイズ自動</span>
             <div class="add-size-btns">
@@ -275,7 +276,6 @@
         <button type="button" class="btn btn-zoom" id="btnToggleZoom" style="padding:8px; font-size:0.88rem; margin-bottom:0;" onclick="toggleZoomMode()">🔍 拡大して合わせる</button>
     </div>
 
-    <!-- 検尺条件（樹種・材質・材長・ポール実寸・2cm括約） -->
     <div class="spec-box">
         <div class="spec-row">
             <label>🌲 樹種</label>
@@ -322,18 +322,58 @@
         </div>
     </div>
 
-    <button type="button" class="btn btn-orange" style="padding:13px; font-size:1.02rem;" onclick="confirmPoleAndCalculate()">✅ ポール確定 ＆ 材積を一括計算</button>
+    <button type="button" class="btn btn-orange" style="padding:13px; font-size:1.02rem;" onclick="confirmPoleAndCalculate()">✅ ポール確定 ＆ 3D・材積を一括計算</button>
 </div>
 
-<!-- 3. 計算結果・径級別集計・出力カード -->
+<!-- 3. 計算結果・3D楕円ビューワー・Google Earth KML出力・集計カード -->
 <div class="card" id="calcResultCard" style="display:none;">
-    <h3>📊 検尺結果 ＆ 出力</h3>
+    <h3>📊 検尺結果 ＆ 3Dモデル</h3>
 
     <div class="result-banner">
         <div style="font-size:0.82em; color:#2e7d32; font-weight:bold;">合計材積（末口自乗法）</div>
         <div class="result-main"><span id="outTotalVol">0.000</span> m³</div>
         <div class="result-sub">本数: <span id="outTotalCount">0</span> 本 ／ 平均末口径: <span id="outAvgDia">0.0</span> cm</div>
         <div class="result-meta" id="outMetaSummary">-</div>
+    </div>
+
+    <!-- 🧊 グリグリ3D楕円椪積ビューワー -->
+    <div class="viewer3d-box">
+        <div class="viewer3d-head">
+            <span><b>🧊 3D楕円椪積ビューワー</b>（ドラッグで回転）</span>
+            <span id="v3dDims" style="color:#93c5fd;">-</span>
+        </div>
+        <canvas id="canvas3d"></canvas>
+        <div class="v3d-btns">
+            <button type="button" class="v3d-btn" onclick="set3DPreset('iso')">斜め</button>
+            <button type="button" class="v3d-btn" onclick="set3DPreset('front')">正面</button>
+            <button type="button" class="v3d-btn" onclick="set3DPreset('side')">側面</button>
+            <button type="button" class="v3d-btn" onclick="set3DPreset('top')">真上</button>
+            <button type="button" class="v3d-btn" onclick="adjust3DZoom(1.2)">＋</button>
+            <button type="button" class="v3d-btn" onclick="adjust3DZoom(0.83)">－</button>
+        </div>
+    </div>
+
+    <!-- 🌍 Google Earth 3D KML出力（GPS＆方位角の微調整付き） -->
+    <div class="kml-panel">
+        <div class="kml-title">
+            <span>🌍 Google Earth 用 3D KML 出力</span>
+            <button type="button" style="border:none; background:#00796b; color:#fff; border-radius:5px; padding:3px 8px; font-size:0.82em; font-weight:bold; cursor:pointer;" onclick="refreshGpsForKml()">📍 GPS再取得</button>
+        </div>
+        <div class="kml-grid">
+            <div class="kml-field">
+                <label>緯度 (Lat)</label>
+                <input type="number" id="kmlLat" step="0.000001" placeholder="36.060000">
+            </div>
+            <div class="kml-field">
+                <label>経度 (Lon)</label>
+                <input type="number" id="kmlLon" step="0.000001" placeholder="136.250000">
+            </div>
+            <div class="kml-field">
+                <label>撮影方位(°)</label>
+                <input type="number" id="kmlHeading" step="1" min="0" max="359" value="0">
+            </div>
+        </div>
+        <button type="button" class="btn btn-teal" style="margin-bottom:0;" onclick="exportKml3D()">🌍 Google Earth 3D KML を出力</button>
     </div>
 
     <div class="export-grid">
@@ -363,7 +403,7 @@
 
 <div class="license-note">ONNX Runtime Web v1.31.1 (MIT) / YOLOX-S Custom Model v47 (Apache-2.0)</div>
 
-<!-- 樹種カスタマイズ設定モーダル -->
+<!-- 設定モーダル -->
 <div id="settingsModal" class="modal">
     <div class="modal-content">
         <h3 style="margin-top:0; border-bottom:2px solid #8b4513; padding-bottom:6px;">⚙️ 設定（追加樹種）</h3>
@@ -375,7 +415,7 @@
     </div>
 </div>
 
-<!-- 証拠画像保存プレビューモーダル -->
+<!-- 証拠画像プレビューモーダル -->
 <div id="savePreviewModal" class="modal">
     <div class="modal-content">
         <h3 style="margin-top:0; color:#1565c0;">📸 証拠画像プレビュー</h3>
@@ -400,7 +440,6 @@
     <div class="cam-stage" id="camStage">
         <video id="camVideo" autoplay playsinline muted></video>
         <canvas id="ghostOverlay"></canvas>
-
         <div id="levelOverlay">
             <div class="level-readout" id="levelReadout">📐 水準器待機中</div>
             <div class="roll-guide">
@@ -412,7 +451,6 @@
                 <div class="pitch-bubble" id="pitchBubble"></div>
             </div>
         </div>
-
         <div id="camToast"></div>
         <div id="camFlash"></div>
     </div>
@@ -456,6 +494,14 @@
     const MATCH_TOLERANCE = 0.65;
     const GHOST_RATIO = 0.35;
 
+    // 材質別パレット（3Dビューワー用RGB ＋ KML用 aabbggrr）
+    const QUALITY_COLORS = {
+        'A':    { rgb: [67, 160, 71],  kmlSide: 'ee47a043', kmlCap: 'ff9ce2b0', label: 'A材（良質）' },
+        'B':    { rgb: [249, 168, 37], kmlSide: 'ee25a8f9', kmlCap: 'ff9be5ff', label: 'B材（並）' },
+        'C':    { rgb: [230, 74, 25],  kmlSide: 'ee194ae6', kmlCap: 'ff9eb8ff', label: 'C材（低質）' },
+        '不明': { rgb: [141, 110, 99], kmlSide: 'ee636e8d', kmlCap: 'ff8cc2e6', label: '材質不明' }
+    };
+
     const FRAME_COLORS = [
         '#39ff14', '#ffea00', '#00e5ff', '#ff6e40', '#ea80fc',
         '#69f0ae', '#ffd740', '#40c4ff', '#ff80ab', '#b2ff59'
@@ -465,6 +511,8 @@
     const backendBadge = document.getElementById('backendBadge');
     const mergedCanvas = document.getElementById('mergedCanvas');
     const mctx = mergedCanvas.getContext('2d', { willReadFrequently: true });
+    const canvas3d = document.getElementById('canvas3d');
+    const ctx3d = canvas3d.getContext('2d');
 
     // ONNXバックエンド状態
     let ortSession = null;
@@ -475,7 +523,7 @@
     let wasmBlobUrl = null;
     let prepCanvas = null;
 
-    // 連結フレーム＆統合丸太（グローバル座標）
+    // 連結フレーム＆統合丸太
     let frames = [];
     let globalLogs = [];
     let moveDirection = 'LR';
@@ -483,11 +531,10 @@
     let overlayAlpha = 0.88;
     let isProcessingFrame = false;
 
-    // ワールド座標 ⇄ 統合キャンバス座標の変換情報
     let worldMeta = { minX: 0, minY: 0, maxX: 1, maxY: 1, drawScale: 1, pad: 20 };
 
-    // 編集・ポール2点合わせ・検尺状態
-    let interactionMode = 'pole'; // 'pole' | 'eraser' | 'add'
+    // 編集・ポール・検尺状態
+    let interactionMode = 'pole';
     let polePoints = [];
     let isCalculated = false;
     let pxPerMeterGlobal = 0;
@@ -511,10 +558,19 @@
     let panRepeatTimer = null;
 
     // GPS・方位角・プレビュー
-    let capturedGeo = { lat: null, lon: null, headingDeg: null };
+    let capturedGeo = { lat: null, lon: null, headingDeg: 0 };
     let previewDataUrl = null;
 
-    // ライブカメラ＆水準器状態
+    // 3Dビューワー状態
+    let v3dYaw = -0.58;
+    let v3dPitch = 0.34;
+    let v3dZoom = 1.0;
+    let v3dDragId = null;
+    let v3dLastX = 0;
+    let v3dLastY = 0;
+    let cached3DData = null;
+
+    // カメラ＆水準器状態
     let mediaStream = null;
     let ghostOpacity = 0.42;
     let sensorActive = false;
@@ -537,11 +593,15 @@
         loadSettings();
         loadLastSpec();
         initPanButtons();
-        window.addEventListener('resize', syncGhostOverlayBounds);
+        init3DViewerEvents();
+        window.addEventListener('resize', () => {
+            syncGhostOverlayBounds();
+            if (isCalculated) render3DViewer();
+        });
     });
 
     // ==========================================
-    // バックエンド管理（WebGPU / WASM 自動退避＋手動切替）
+    // バックエンド管理
     // ==========================================
     function updateBackendBadge() {
         if (activeBackend === 'webgpu') {
@@ -560,22 +620,18 @@
     }
 
     async function releaseCurrentSession() {
-        if (ortSession) {
-            try { if (typeof ortSession.release === 'function') await ortSession.release(); } catch (e) {}
-            ortSession = null;
-        }
+        if (ortSession) { try { if (typeof ortSession.release === 'function') await ortSession.release(); } catch (e) {} ortSession = null; }
         activeBackend = null;
         updateBackendBadge();
     }
 
     async function toggleBackendPreference() {
-        const isCurrentlyWasm = (activeBackend === 'wasm') || (!activeBackend && forceWasmFallback);
-        const nextMode = isCurrentlyWasm ? 'webgpu' : 'wasm';
+        const isWasm = (activeBackend === 'wasm') || (!activeBackend && forceWasmFallback);
+        const nextMode = isWasm ? 'webgpu' : 'wasm';
         const reasonNote = webgpuErrorReason ? `\n（状態: ${webgpuErrorReason}）` : '';
-        const msg = (nextMode === 'wasm')
+        if (!confirm(nextMode === 'wasm'
             ? `推論モードを「🐢 WASM（安定）」へ切り替えますか？${reasonNote}`
-            : `推論モードを「⚡ WebGPU（高速）」へ切り替えますか？${reasonNote}`;
-        if (!confirm(msg)) return;
+            : `推論モードを「⚡ WebGPU（高速）」へ切り替えますか？${reasonNote}`)) return;
         forceWasmFallback = (nextMode === 'wasm');
         webgpuVerifiedOk = false;
         webgpuErrorReason = forceWasmFallback ? '手動でWASMへ切替済み' : '';
@@ -592,38 +648,29 @@
     }
 
     // ==========================================
-    // 樹種設定・検尺条件の保存＆復元
+    // 設定・検尺条件
     // ==========================================
     function openSettings() {
-        for (let i = 1; i <= 5; i++) {
-            document.getElementById(`customTree${i}`).value = currentSettings.customTrees[i - 1] || '';
-        }
+        for (let i = 1; i <= 5; i++) document.getElementById(`customTree${i}`).value = currentSettings.customTrees[i - 1] || '';
         document.getElementById('settingsModal').style.display = 'block';
     }
     function closeSettings() { document.getElementById('settingsModal').style.display = 'none'; }
     function saveSettings() {
         const arr = [];
-        for (let i = 1; i <= 5; i++) {
-            const v = document.getElementById(`customTree${i}`).value.trim();
-            if (v) arr.push(v);
-        }
+        for (let i = 1; i <= 5; i++) { const v = document.getElementById(`customTree${i}`).value.trim(); if (v) arr.push(v); }
         currentSettings.customTrees = arr;
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(currentSettings));
         updateTreeSelectors();
         closeSettings();
     }
     function loadSettings() {
-        try {
-            const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
-            if (s && Array.isArray(s.customTrees)) currentSettings = s;
-        } catch (e) {}
+        try { const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (s && Array.isArray(s.customTrees)) currentSettings = s; } catch (e) {}
         updateTreeSelectors();
     }
     function updateTreeSelectors() {
         const opts = [...DEFAULT_TREES, ...currentSettings.customTrees];
         document.querySelectorAll('.tree-selector').forEach(sel => {
-            const cur = sel.value;
-            sel.innerHTML = '';
+            const cur = sel.value; sel.innerHTML = '';
             opts.forEach(t => sel.appendChild(new Option(t, t)));
             if (opts.includes(cur)) sel.value = cur;
         });
@@ -631,37 +678,21 @@
 
     function setQuality(q) {
         currentQuality = q;
-        document.querySelectorAll('.qual-btn').forEach(btn => {
-            btn.classList.toggle('active-q', btn.getAttribute('data-q') === q);
-        });
+        document.querySelectorAll('.qual-btn').forEach(btn => btn.classList.toggle('active-q', btn.getAttribute('data-q') === q));
         onSpecChanged();
     }
-    function setQuickLength(v) {
-        document.getElementById('logLength').value = v.toFixed(1);
-        syncQuickButtons();
-        onSpecChanged();
-    }
-    function setQuickPole(v) {
-        document.getElementById('poleLength').value = v.toFixed(1);
-        syncQuickButtons();
-        onSpecChanged();
-    }
+    function setQuickLength(v) { document.getElementById('logLength').value = v.toFixed(1); syncQuickButtons(); onSpecChanged(); }
+    function setQuickPole(v) { document.getElementById('poleLength').value = v.toFixed(1); syncQuickButtons(); onSpecChanged(); }
     function syncQuickButtons() {
         const lv = parseFloat(document.getElementById('logLength').value);
-        document.querySelectorAll('#lenQuickBtns .quick-btn').forEach(b => {
-            b.classList.toggle('active-val', Math.abs(parseFloat(b.innerText) - lv) < 0.01);
-        });
+        document.querySelectorAll('#lenQuickBtns .quick-btn').forEach(b => b.classList.toggle('active-val', Math.abs(parseFloat(b.innerText) - lv) < 0.01));
         const pv = parseFloat(document.getElementById('poleLength').value);
-        document.querySelectorAll('#poleQuickBtns .quick-btn').forEach(b => {
-            b.classList.toggle('active-val', Math.abs(parseFloat(b.innerText) - pv) < 0.01);
-        });
+        document.querySelectorAll('#poleQuickBtns .quick-btn').forEach(b => b.classList.toggle('active-val', Math.abs(parseFloat(b.innerText) - pv) < 0.01));
     }
     function saveLastSpec() {
         localStorage.setItem(LAST_SPEC_KEY, JSON.stringify({
-            tree: document.getElementById('treeType').value,
-            quality: currentQuality,
-            length: document.getElementById('logLength').value,
-            pole: document.getElementById('poleLength').value,
+            tree: document.getElementById('treeType').value, quality: currentQuality,
+            length: document.getElementById('logLength').value, pole: document.getElementById('poleLength').value,
             round2cm: document.getElementById('round2cmCheck').checked
         }));
     }
@@ -680,41 +711,27 @@
     }
     function onSpecChanged() {
         saveLastSpec();
-        if (isCalculated && polePoints.length === 2) {
-            recomputeVolumesFromPole(false);
-        }
+        if (isCalculated && polePoints.length === 2) recomputeVolumesFromPole(false);
     }
 
     // ==========================================
-    // 2D相似変換＆座標変換ユーティリティ
+    // 2D相似変換＆座標変換
     // ==========================================
     function identitySim() { return { a: 1, b: 0, tx: 0, ty: 0, scale: 1, rotRad: 0 }; }
     function applySim(tf, x, y) { return { x: tf.a * x - tf.b * y + tf.tx, y: tf.b * x + tf.a * y + tf.ty }; }
     function invertSim(tf) {
-        const s2 = tf.a * tf.a + tf.b * tf.b;
-        const ia = tf.a / s2, ib = -tf.b / s2;
+        const s2 = tf.a * tf.a + tf.b * tf.b, ia = tf.a / s2, ib = -tf.b / s2;
         return { a: ia, b: ib, tx: -(ia * tf.tx - ib * tf.ty), ty: -(ib * tf.tx + ia * tf.ty), scale: Math.hypot(ia, ib), rotRad: Math.atan2(ib, ia) };
     }
     function composeSim(tf2, tf1) {
-        const a = tf2.a * tf1.a - tf2.b * tf1.b;
-        const b = tf2.b * tf1.a + tf2.a * tf1.b;
+        const a = tf2.a * tf1.a - tf2.b * tf1.b, b = tf2.b * tf1.a + tf2.a * tf1.b;
         return { a, b, tx: tf2.a * tf1.tx - tf2.b * tf1.ty + tf2.tx, ty: tf2.b * tf1.tx + tf2.a * tf1.ty + tf2.ty, scale: Math.hypot(a, b), rotRad: Math.atan2(b, a) };
     }
-    function globalToCanvas(gx, gy) {
-        return {
-            x: worldMeta.pad + (gx - worldMeta.minX) * worldMeta.drawScale,
-            y: worldMeta.pad + (gy - worldMeta.minY) * worldMeta.drawScale
-        };
-    }
-    function canvasToGlobal(cx, cy) {
-        return {
-            gx: (cx - worldMeta.pad) / worldMeta.drawScale + worldMeta.minX,
-            gy: (cy - worldMeta.pad) / worldMeta.drawScale + worldMeta.minY
-        };
-    }
+    function globalToCanvas(gx, gy) { return { x: worldMeta.pad + (gx - worldMeta.minX) * worldMeta.drawScale, y: worldMeta.pad + (gy - worldMeta.minY) * worldMeta.drawScale }; }
+    function canvasToGlobal(cx, cy) { return { gx: (cx - worldMeta.pad) / worldMeta.drawScale + worldMeta.minX, gy: (cy - worldMeta.pad) / worldMeta.drawScale + worldMeta.minY }; }
 
     // ==========================================
-    // ONNX 推論エンジン（WebGPU優先 + WASM自動退避 + 無歪み自動分割）
+    // ONNX 推論エンジン（WebGPU優先 + WASM自動退避 + 無歪み自動分割 + 端切れ除去）
     // ==========================================
     async function fetchPartWithCache(url, cacheName) {
         if ('caches' in window) {
@@ -745,35 +762,26 @@
     async function ensureOnnxSession() {
         if (ortSession) return ortSession;
         if (typeof ort === 'undefined') throw new Error("推論エンジン未読込です。オンラインで再読み込みしてください。");
-
         if (!wasmBlobUrl) {
             const wasmMerged = await fetchAndMergeParts(WASM_PARTS, WASM_CACHE_NAME);
             wasmBlobUrl = URL.createObjectURL(new Blob([wasmMerged], { type: 'application/wasm' }));
         }
         ort.env.wasm.wasmPaths = { mjs: new URL(ORT_MJS_PATH, window.location.href).href, wasm: wasmBlobUrl };
-        ort.env.wasm.numThreads = 1;
-        ort.env.wasm.simd = true;
+        ort.env.wasm.numThreads = 1; ort.env.wasm.simd = true;
 
         const modelBytes = await fetchAndMergeParts(ONNX_MODEL_PARTS, MODEL_CACHE_NAME);
-
         if (!forceWasmFallback && ('gpu' in navigator) && navigator.gpu) {
             try {
                 const adapter = await navigator.gpu.requestAdapter();
                 if (adapter) {
                     ortSession = await ort.InferenceSession.create(modelBytes, { executionProviders: ['webgpu'], graphOptimizationLevel: 'all' });
-                    activeBackend = 'webgpu';
-                    webgpuErrorReason = '';
-                    updateBackendBadge();
+                    activeBackend = 'webgpu'; webgpuErrorReason = ''; updateBackendBadge();
                     return ortSession;
                 }
-            } catch (gpuErr) {
-                webgpuErrorReason = `WebGPU初期化失敗: ${gpuErr && gpuErr.message ? gpuErr.message : String(gpuErr)}`;
-            }
+            } catch (gpuErr) { webgpuErrorReason = `WebGPU初期化失敗: ${gpuErr && gpuErr.message ? gpuErr.message : String(gpuErr)}`; }
         }
-
         ortSession = await ort.InferenceSession.create(modelBytes, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
-        activeBackend = 'wasm';
-        updateBackendBadge();
+        activeBackend = 'wasm'; updateBackendBadge();
         return ortSession;
     }
 
@@ -787,18 +795,14 @@
         const floatData = new Float32Array(3 * area);
         for (let i = 0; i < area; i++) {
             const p = i << 2;
-            floatData[i] = imgData[p + 2];
-            floatData[area + i] = imgData[p + 1];
-            floatData[2 * area + i] = imgData[p];
+            floatData[i] = imgData[p + 2]; floatData[area + i] = imgData[p + 1]; floatData[2 * area + i] = imgData[p];
         }
         return new ort.Tensor('float32', floatData, [1, 3, MODEL_INPUT_SIZE, MODEL_INPUT_SIZE]);
     }
 
     function calcIoU(a, b) {
-        const ix1 = Math.max(a.x1, b.x1), iy1 = Math.max(a.y1, b.y1);
-        const ix2 = Math.min(a.x2, b.x2), iy2 = Math.min(a.y2, b.y2);
-        const iw = Math.max(0, ix2 - ix1), ih = Math.max(0, iy2 - iy1);
-        const inter = iw * ih;
+        const ix1 = Math.max(a.x1, b.x1), iy1 = Math.max(a.y1, b.y1), ix2 = Math.min(a.x2, b.x2), iy2 = Math.min(a.y2, b.y2);
+        const inter = Math.max(0, ix2 - ix1) * Math.max(0, iy2 - iy1);
         if (inter <= 0) return 0;
         return inter / ((a.x2 - a.x1) * (a.y2 - a.y1) + (b.x2 - b.x1) * (b.y2 - b.y1) - inter + 1e-6);
     }
@@ -808,13 +812,8 @@
         const kept = [];
         for (let i = 0; i < boxes.length; i++) {
             let sup = false;
-            for (let j = 0; j < kept.length; j++) {
-                if (calcIoU(boxes[i], kept[j]) > iouTh) { sup = true; break; }
-            }
-            if (!sup) {
-                kept.push(boxes[i]);
-                if (kept.length >= maxKeep) break;
-            }
+            for (let j = 0; j < kept.length; j++) { if (calcIoU(boxes[i], kept[j]) > iouTh) { sup = true; break; } }
+            if (!sup) { kept.push(boxes[i]); if (kept.length >= maxKeep) break; }
         }
         return kept;
     }
@@ -824,8 +823,7 @@
         const scaleX = imgW / MODEL_INPUT_SIZE, scaleY = imgH / MODEL_INPUT_SIZE;
         const boxes = [];
         for (let i = 0; i < numAnchors; i++) {
-            const offset = i * numProps;
-            const objConf = data[offset + 4];
+            const offset = i * numProps, objConf = data[offset + 4];
             if (objConf < confThreshold) continue;
             let bestCls = 0;
             for (let c = 0; c < numClasses; c++) { const s = data[offset + 5 + c]; if (s > bestCls) bestCls = s; }
@@ -844,11 +842,7 @@
     function inspectYoloxOutputHealth(data, dims) {
         const numAnchors = dims[1], numProps = dims[2];
         let maxObjConf = 0, hasInvalid = false;
-        for (let i = 0; i < numAnchors; i++) {
-            const v = data[i * numProps + 4];
-            if (!Number.isFinite(v)) { hasInvalid = true; break; }
-            if (v > maxObjConf) maxObjConf = v;
-        }
+        for (let i = 0; i < numAnchors; i++) { const v = data[i * numProps + 4]; if (!Number.isFinite(v)) { hasInvalid = true; break; } if (v > maxObjConf) maxObjConf = v; }
         return { hasInvalid, maxObjConf };
     }
 
@@ -900,7 +894,6 @@
         }
     }
 
-    // 縦長（9:16等）や極端な横長のフレームを正方形に近いタイルへ自動分割して無歪み推論
     function buildAxisTiles(longLen, shortLen) {
         const tileLen = Math.min(longLen, Math.max(320, Math.round(shortLen * 1.15)));
         if (tileLen >= longLen) return [{ start: 0, len: longLen, keepMin: 0, keepMax: longLen + 1 }];
@@ -910,64 +903,72 @@
         while (pos + tileLen < longLen) { starts.push(pos); pos += stride; }
         const lastStart = Math.max(0, longLen - tileLen);
         if (starts.length === 0 || starts[starts.length - 1] !== lastStart) starts.push(lastStart);
-
         return starts.map((st, idx) => ({
-            start: st,
-            len: tileLen,
+            start: st, len: tileLen,
             keepMin: idx === 0 ? 0 : Math.round((st + (starts[idx - 1] + tileLen)) / 2),
             keepMax: idx === starts.length - 1 ? longLen + 1 : Math.round((starts[idx + 1] + (st + tileLen)) / 2)
         }));
     }
 
+    // 端切れ（スライバー）のフィルタリング＆境界クリップ判定付与
+    function annotateAndFilterSlivers(boxes, imgW, imgH) {
+        const edgeTol = Math.max(5, Math.min(imgW, imgH) * 0.012);
+        const cleaned = [];
+        for (let i = 0; i < boxes.length; i++) {
+            const b = boxes[i];
+            const bw = b.x2 - b.x1, bh = b.y2 - b.y1;
+            const aspect = Math.max(bw / Math.max(1, bh), bh / Math.max(1, bw));
+            const touchesLR = (b.x1 <= edgeTol || b.x2 >= imgW - edgeTol);
+            const touchesTB = (b.y1 <= edgeTol || b.y2 >= imgH - edgeTol);
+            const touchesEdge = touchesLR || touchesTB;
+
+            // フレーム端で真っ二つ以上に細長く切れたノイズ枠を自動除外
+            if (touchesEdge && aspect >= 1.95) continue;
+            if (aspect >= 2.60) continue;
+
+            // フレーム端に接している枠は「見切れ候補」としてマーク（隣フレームの丸ごと枠を優先するため）
+            b.isEdgeClipped = touchesLR || (touchesTB && aspect >= 1.45);
+            b.aspect = aspect;
+            cleaned.push(b);
+        }
+        return cleaned;
+    }
+
     async function runInferenceNoDistort(srcCanvas) {
         const w = srcCanvas.width, h = srcCanvas.height;
         const ratio = Math.max(w / h, h / w);
-        // 4:3（1.33）付近ならそのまま1回推論
+        let rawBoxes;
         if (ratio <= 1.35) {
-            return await runInferenceOnCanvas(srcCanvas);
-        }
-
-        const isPortrait = h > w;
-        const tiles = buildAxisTiles(isPortrait ? h : w, isPortrait ? w : h);
-        if (tiles.length === 1) {
-            return await runInferenceOnCanvas(srcCanvas);
-        }
-
-        const tileCanvas = document.createElement('canvas');
-        const tctx = tileCanvas.getContext('2d');
-        const accepted = [];
-
-        for (let i = 0; i < tiles.length; i++) {
-            const t = tiles[i];
-            const tw = isPortrait ? w : t.len;
-            const th = isPortrait ? t.len : h;
-            const sx = isPortrait ? 0 : t.start;
-            const sy = isPortrait ? t.start : 0;
-
-            tileCanvas.width = tw;
-            tileCanvas.height = th;
-            tctx.clearRect(0, 0, tw, th);
-            tctx.drawImage(srcCanvas, sx, sy, tw, th, 0, 0, tw, th);
-
-            const dets = await runInferenceOnCanvas(tileCanvas);
-            for (let j = 0; j < dets.length; j++) {
-                const d = dets[j];
-                const gcx = d.cx + sx;
-                const gcy = d.cy + sy;
-                const axisCenter = isPortrait ? gcy : gcx;
-                // 重複領域の中央境界で切り分け、タイル端で途切れた丸太の混入を防ぐ
-                if (axisCenter >= t.keepMin && axisCenter < t.keepMax) {
-                    accepted.push({
-                        x1: d.x1 + sx, y1: d.y1 + sy,
-                        x2: d.x2 + sx, y2: d.y2 + sy,
-                        score: d.score,
-                        cx: gcx, cy: gcy,
-                        rx: d.rx, ry: d.ry, r: d.r
-                    });
+            rawBoxes = await runInferenceOnCanvas(srcCanvas);
+        } else {
+            const isPortrait = h > w;
+            const tiles = buildAxisTiles(isPortrait ? h : w, isPortrait ? w : h);
+            if (tiles.length === 1) {
+                rawBoxes = await runInferenceOnCanvas(srcCanvas);
+            } else {
+                const tileCanvas = document.createElement('canvas');
+                const tctx = tileCanvas.getContext('2d');
+                const accepted = [];
+                for (let i = 0; i < tiles.length; i++) {
+                    const t = tiles[i];
+                    const tw = isPortrait ? w : t.len, th = isPortrait ? t.len : h;
+                    const sx = isPortrait ? 0 : t.start, sy = isPortrait ? t.start : 0;
+                    tileCanvas.width = tw; tileCanvas.height = th;
+                    tctx.clearRect(0, 0, tw, th);
+                    tctx.drawImage(srcCanvas, sx, sy, tw, th, 0, 0, tw, th);
+                    const dets = await runInferenceOnCanvas(tileCanvas);
+                    for (let j = 0; j < dets.length; j++) {
+                        const d = dets[j], gcx = d.cx + sx, gcy = d.cy + sy;
+                        const axisC = isPortrait ? gcy : gcx;
+                        if (axisC >= t.keepMin && axisC < t.keepMax) {
+                            accepted.push({ x1: d.x1 + sx, y1: d.y1 + sy, x2: d.x2 + sx, y2: d.y2 + sy, score: d.score, cx: gcx, cy: gcy, rx: d.rx, ry: d.ry, r: d.r });
+                        }
+                    }
                 }
+                rawBoxes = applyNmsBoxes(accepted, TILE_MERGE_IOU, MAX_OBJECTS);
             }
         }
-        return applyNmsBoxes(accepted, TILE_MERGE_IOU, MAX_OBJECTS);
+        return annotateAndFilterSlivers(rawBoxes, w, h);
     }
 
     // ==========================================
@@ -988,9 +989,7 @@
     function selectCandidateIndices(boxes, preferRight, maxCount) {
         if (boxes.length <= maxCount) return boxes.map((_, i) => i);
         const sorted = boxes.map((_, i) => i).sort((a, b) => preferRight ? (boxes[b].cx - boxes[a].cx) : (boxes[a].cx - boxes[b].cx));
-        const edgeCount = Math.round(maxCount * 0.72);
-        const picked = new Set(sorted.slice(0, edgeCount));
-        const rest = sorted.slice(edgeCount);
+        const edgeCount = Math.round(maxCount * 0.72), picked = new Set(sorted.slice(0, edgeCount)), rest = sorted.slice(edgeCount);
         const step = Math.max(1, rest.length / (maxCount - edgeCount));
         for (let i = 0; i < rest.length && picked.size < maxCount; i += step) picked.add(rest[Math.floor(i)]);
         return Array.from(picked);
@@ -1017,10 +1016,7 @@
     function fitSimilarityLSQ(matchedPairs, boxes1, boxes2) {
         const n = matchedPairs.length; if (n < 2) return null;
         let mx1 = 0, my1 = 0, mx2 = 0, my2 = 0;
-        for (let k = 0; k < n; k++) {
-            const p1 = boxes1[matchedPairs[k].i1], p2 = boxes2[matchedPairs[k].i2];
-            mx1 += p1.cx; my1 += p1.cy; mx2 += p2.cx; my2 += p2.cy;
-        }
+        for (let k = 0; k < n; k++) { const p1 = boxes1[matchedPairs[k].i1], p2 = boxes2[matchedPairs[k].i2]; mx1 += p1.cx; my1 += p1.cy; mx2 += p2.cx; my2 += p2.cy; }
         mx1 /= n; my1 /= n; mx2 /= n; my2 /= n;
         let denom = 0, numA = 0, numB = 0;
         for (let k = 0; k < n; k++) {
@@ -1043,7 +1039,7 @@
                 const p2 = boxes2[i2], d = Math.hypot(ux - p2.cx, uy - p2.cy), avgR = (expR + p2.r) * 0.5;
                 if (d <= Math.max(8, avgR * tolFactor) && d < bestDist) {
                     const rr = p2.r / Math.max(1, expR);
-                    if (rr >= 0.60 && rr <= 1.67) { bestDist = d; bestI2 = i2; }
+                    if (rr >= 0.58 && rr <= 1.72) { bestDist = d; bestI2 = i2; }
                 }
             }
             if (bestI2 !== -1) {
@@ -1178,18 +1174,59 @@
     }
 
     // ==========================================
-    // フレーム追加・チェーン連結・ポール初期配置
+    // フレーム追加・チェーン連結・丸ごと優先＆切れ端重複除去
     // ==========================================
-    function requestGeoOnce() {
-        if (capturedGeo.lat !== null || !navigator.geolocation) return;
+    function syncKmlGeoInputs() {
+        if (capturedGeo.lat !== null && !document.getElementById('kmlLat').value) {
+            document.getElementById('kmlLat').value = capturedGeo.lat.toFixed(6);
+        }
+        if (capturedGeo.lon !== null && !document.getElementById('kmlLon').value) {
+            document.getElementById('kmlLon').value = capturedGeo.lon.toFixed(6);
+        }
+        if (typeof capturedGeo.headingDeg === 'number') {
+            document.getElementById('kmlHeading').value = Math.round(capturedGeo.headingDeg);
+        }
+    }
+
+    function requestGeoOnce(forceOverwrite = false) {
+        if ((!forceOverwrite && capturedGeo.lat !== null) || !navigator.geolocation) return;
         navigator.geolocation.getCurrentPosition(
             (pos) => {
                 capturedGeo.lat = Number(pos.coords.latitude.toFixed(6));
                 capturedGeo.lon = Number(pos.coords.longitude.toFixed(6));
+                if (forceOverwrite) {
+                    document.getElementById('kmlLat').value = capturedGeo.lat.toFixed(6);
+                    document.getElementById('kmlLon').value = capturedGeo.lon.toFixed(6);
+                } else {
+                    syncKmlGeoInputs();
+                }
             },
             () => {},
             { enableHighAccuracy: true, timeout: 6000 }
         );
+    }
+
+    function refreshGpsForKml() {
+        if (!navigator.geolocation) return alert('この端末ではGPSが利用できません');
+        statusText.innerText = '📍 現在地のGPSを取得中...';
+        requestGeoOnce(true);
+    }
+
+    // 2つのグローバル丸太が同一（または切れ端の重複）かを判定
+    function isOverlappingGlobalLog(a, b) {
+        const dx = a.gx - b.gx, dy = a.gy - b.gy;
+        const d = Math.hypot(dx, dy);
+        if (d < ((a.gr + b.gr) * 0.5) * 0.70) return true;
+
+        // 小さい枠（境界の切れ端など）の中心が、大きい枠の楕円内部（1.05倍）に入り込んでいる場合も重複判定
+        const big = (a.gr >= b.gr) ? a : b;
+        const small = (a.gr >= b.gr) ? b : a;
+        const rx = Math.max(4, big.grx * 1.05), ry = Math.max(4, big.gry * 1.05);
+        const insideNorm = ((small.gx - big.gx) ** 2) / (rx * rx) + ((small.gy - big.gy) ** 2) / (ry * ry);
+        if (insideNorm <= 1.0 && (small.isEdgeClipped || big.isEdgeClipped || small.gr < big.gr * 0.65)) {
+            return true;
+        }
+        return false;
     }
 
     async function addFrameCanvas(frameCanvas) {
@@ -1210,14 +1247,12 @@
             frames.push(f0);
             boxes.forEach((b, i) => {
                 globalLogs.push({
-                    id: `0_${i}`, frameIdx: 0, gx: b.cx, gy: b.cy, grx: b.rx, gry: b.ry, gr: b.r,
-                    gRot: 0, score: b.score, isManual: false
+                    id: `0_${i}`, frameIdx: 0, localIdx: i,
+                    gx: b.cx, gy: b.cy, grx: b.rx, gry: b.ry, gr: b.r,
+                    gRot: 0, score: b.score, isManual: false, isEdgeClipped: !!b.isEdgeClipped
                 });
             });
-            polePoints = [
-                { gx: f0.w * 0.30, gy: f0.h * 0.78 },
-                { gx: f0.w * 0.70, gy: f0.h * 0.78 }
-            ];
+            polePoints = [{ gx: f0.w * 0.30, gy: f0.h * 0.78 }, { gx: f0.w * 0.70, gy: f0.h * 0.78 }];
             isCalculated = false;
             refreshAllViews();
             return { ok: true, frame: f0 };
@@ -1230,26 +1265,55 @@
         const tfCurrToPrev = invertSim(mRes.tf);
         const globalTf = composeSim(prevFrame.globalTf, tfCurrToPrev);
         const gScale = globalTf.scale, gRot = globalTf.rotRad;
-        const matchedCurrSet = new Set(mRes.matched.map(m => m.i2));
+        const matchedCurrToPrev = new Map(mRes.matched.map(m => [m.i2, m.i1]));
 
         let newCount = 0, dupCount = 0;
         const frameIdx = frames.length, newLogsToAdd = [];
 
         for (let i = 0; i < boxes.length; i++) {
             const b = boxes[i];
-            if (matchedCurrSet.has(i)) { dupCount++; continue; }
-            const gp = applySim(globalTf, b.cx, b.cy), gr = b.r * gScale;
-            let isGlobalDup = false;
-            for (let j = 0; j < globalLogs.length; j++) {
-                const ex = globalLogs[j];
-                if (Math.hypot(gp.x - ex.gx, gp.y - ex.gy) < ((gr + ex.gr) * 0.5) * 0.65) { isGlobalDup = true; break; }
+            const gp = applySim(globalTf, b.cx, b.cy);
+            const candLog = {
+                id: `${frameIdx}_${i}`, frameIdx, localIdx: i,
+                gx: gp.x, gy: gp.y, grx: b.rx * gScale, gry: b.ry * gScale, gr: b.r * gScale,
+                gRot, score: b.score, isManual: false, isEdgeClipped: !!b.isEdgeClipped
+            };
+
+            // 1. 直接マッチしたペア：前フレーム側が「端切れ」で今フレーム側が「丸ごと」なら枠をアップグレード
+            if (matchedCurrToPrev.has(i)) {
+                dupCount++;
+                const prevIdx = matchedCurrToPrev.get(i);
+                const exLog = globalLogs.find(l => l.frameIdx === prevFrame.index && l.localIdx === prevIdx);
+                if (exLog && exLog.isEdgeClipped && !candLog.isEdgeClipped) {
+                    exLog.gx = candLog.gx; exLog.gy = candLog.gy;
+                    exLog.grx = candLog.grx; exLog.gry = candLog.gry; exLog.gr = candLog.gr;
+                    exLog.gRot = candLog.gRot; exLog.isEdgeClipped = false;
+                }
+                continue;
             }
-            if (isGlobalDup) { dupCount++; continue; }
+
+            // 2. グローバル重複＆境界切れ端チェック（丸ごと写っている側を優先採用）
+            let dupTargetIdx = -1;
+            for (let j = 0; j < globalLogs.length; j++) {
+                if (isOverlappingGlobalLog(candLog, globalLogs[j])) {
+                    dupTargetIdx = j;
+                    break;
+                }
+            }
+            if (dupTargetIdx !== -1) {
+                dupCount++;
+                const ex = globalLogs[dupTargetIdx];
+                // 既存が端切れ（または小さく不完全）で、新しい方が丸ごとなら置換して綺麗にする
+                if (ex.isEdgeClipped && !candLog.isEdgeClipped) {
+                    ex.gx = candLog.gx; ex.gy = candLog.gy;
+                    ex.grx = candLog.grx; ex.gry = candLog.gry; ex.gr = candLog.gr;
+                    ex.gRot = candLog.gRot; ex.isEdgeClipped = false;
+                }
+                continue;
+            }
+
             newCount++;
-            newLogsToAdd.push({
-                id: `${frameIdx}_${i}`, frameIdx, gx: gp.x, gy: gp.y,
-                grx: b.rx * gScale, gry: b.ry * gScale, gr, gRot, score: b.score, isManual: false
-            });
+            newLogsToAdd.push(candLog);
         }
 
         const fNew = {
@@ -1268,12 +1332,8 @@
         const removed = frames.pop();
         globalLogs = globalLogs.filter(l => l.frameIdx < frames.length);
         if (frames.length === 0) {
-            polePoints = [];
-            editHistory = [];
-            lastAddedLog = null;
-            manualAddSizeGlobal = null;
-            isCalculated = false;
-            resetZoom();
+            polePoints = []; editHistory = []; lastAddedLog = null; manualAddSizeGlobal = null;
+            isCalculated = false; cached3DData = null; resetZoom();
         } else if (isCalculated) {
             recomputeVolumesFromPole(false);
         }
@@ -1289,17 +1349,9 @@
     function resetAllFrames() {
         if (frames.length === 0 || isProcessingFrame) return;
         if (!confirm(`連結中の ${frames.length}枚（${globalLogs.length}本）をすべてリセットしますか？`)) return;
-        frames = [];
-        globalLogs = [];
-        polePoints = [];
-        editHistory = [];
-        lastAddedLog = null;
-        manualAddSizeGlobal = null;
-        isCalculated = false;
-        pxPerMeterGlobal = 0;
-        resetZoom();
-        refreshAllViews();
-        drawGhostOverlay();
+        frames = []; globalLogs = []; polePoints = []; editHistory = []; lastAddedLog = null;
+        manualAddSizeGlobal = null; isCalculated = false; pxPerMeterGlobal = 0; cached3DData = null;
+        resetZoom(); refreshAllViews(); drawGhostOverlay();
         statusText.innerText = '🗑️ リセットしました。1枚目から撮影または選択してください';
         statusText.style.color = '#1565c0';
     }
@@ -1358,70 +1410,40 @@
     });
 
     // ==========================================
-    // 編集モード（ポール / 消去 / 個別追加・案A）＆ 統一Undo
+    // 編集モード（ポール / 消去 / 個別追加・案A）＆ ズーム
     // ==========================================
     function setInteractionMode(mode) {
-        interactionMode = mode;
-        draggingPoleIdx = -1;
-        isErasing = false;
-        activePointerId = null;
-        currentEraseBatch = [];
-
+        interactionMode = mode; draggingPoleIdx = -1; isErasing = false; activePointerId = null; currentEraseBatch = [];
         document.getElementById('btnModePole').classList.toggle('active-pole', mode === 'pole');
         document.getElementById('btnModeEraser').classList.toggle('active-eraser', mode === 'eraser');
         document.getElementById('btnModeAdd').classList.toggle('active-add', mode === 'add');
-
         const guide = document.getElementById('editGuideText');
-        if (mode === 'eraser') {
-            guide.innerText = '⚪ 誤検知の丸太をタップ、または指でなぞって一括消去できます';
-            guide.style.color = '#c62828';
-        } else if (mode === 'add') {
-            guide.innerText = '➕ 漏れた木口の中心をタップして追加（直後に「－ 小 / ＋ 大」で微調整）';
-            guide.style.color = '#006064';
-        } else {
-            guide.innerText = '👆 2つの「＋」を指でポールの両端へ合わせ、「✅ ポール確定」を押してください';
-            guide.style.color = '#e65100';
-        }
-        updateAddSizeBarUi();
-        renderMergedCanvas();
+        if (mode === 'eraser') { guide.innerText = '⚪ 誤検知の丸太をタップ、または指でなぞって一括消去できます'; guide.style.color = '#c62828'; }
+        else if (mode === 'add') { guide.innerText = '➕ 漏れた木口の中心をタップして追加（直後に「－ 小 / ＋ 大」で微調整）'; guide.style.color = '#006064'; }
+        else { guide.innerText = '👆 2つの「＋」を指でポールの両端へ合わせ、「✅ ポール確定」を押してください'; guide.style.color = '#e65100'; }
+        updateAddSizeBarUi(); renderMergedCanvas();
     }
 
     function updateAddSizeBarUi() {
         const bar = document.getElementById('add-size-bar');
-        const btnSm = document.getElementById('btnAddSmaller');
-        const btnLg = document.getElementById('btnAddLarger');
-        const label = document.getElementById('addSizeLabel');
-
+        const btnSm = document.getElementById('btnAddSmaller'), btnLg = document.getElementById('btnAddLarger'), label = document.getElementById('addSizeLabel');
         bar.style.display = (interactionMode === 'add' && frames.length > 0) ? 'flex' : 'none';
         const hasTarget = !!(lastAddedLog && globalLogs.includes(lastAddedLog));
-        btnSm.disabled = !hasTarget;
-        btnLg.disabled = !hasTarget;
-
+        btnSm.disabled = !hasTarget; btnLg.disabled = !hasTarget;
         if (hasTarget) {
-            const dStr = (pxPerMeterGlobal > 0)
-                ? `約${Math.round((Math.min(lastAddedLog.grx, lastAddedLog.gry) * 2 / pxPerMeterGlobal) * 100)}cm`
-                : `約${Math.round(Math.min(lastAddedLog.grx, lastAddedLog.gry) * 2)}px`;
-            label.innerText = `選択丸太: ${dStr}`;
-        } else if (manualAddSizeGlobal) {
-            label.innerText = `固定サイズ中`;
-        } else {
-            label.innerText = `周囲サイズ自動`;
-        }
+            label.innerText = (pxPerMeterGlobal > 0)
+                ? `選択丸太: 約${Math.round((Math.min(lastAddedLog.grx, lastAddedLog.gry) * 2 / pxPerMeterGlobal) * 100)}cm`
+                : `選択丸太: 約${Math.round(Math.min(lastAddedLog.grx, lastAddedLog.gry) * 2)}px`;
+        } else { label.innerText = manualAddSizeGlobal ? `固定サイズ中` : `周囲サイズ自動`; }
     }
 
-    function updateEditUndoBtn() {
-        document.getElementById('btnUndoEdit').disabled = (editHistory.length === 0);
-    }
+    function updateEditUndoBtn() { document.getElementById('btnUndoEdit').disabled = (editHistory.length === 0); }
 
     function estimateGlobalRadiusAt(gx, gy) {
         if (manualAddSizeGlobal) return { rx: manualAddSizeGlobal.rx, ry: manualAddSizeGlobal.ry };
         if (globalLogs.length > 0) {
-            const sorted = globalLogs.map(l => ({ rx: l.grx, ry: l.gry, d: Math.hypot(l.gx - gx, l.gy - gy) }))
-                .sort((a, b) => a.d - b.d)
-                .slice(0, Math.min(5, globalLogs.length));
-            const rxs = sorted.map(s => s.rx).sort((a, b) => a - b);
-            const rys = sorted.map(s => s.ry).sort((a, b) => a - b);
-            const mid = Math.floor(sorted.length / 2);
+            const sorted = globalLogs.map(l => ({ rx: l.grx, ry: l.gry, d: Math.hypot(l.gx - gx, l.gy - gy) })).sort((a, b) => a.d - b.d).slice(0, Math.min(5, globalLogs.length));
+            const rxs = sorted.map(s => s.rx).sort((a, b) => a - b), rys = sorted.map(s => s.ry).sort((a, b) => a - b), mid = Math.floor(sorted.length / 2);
             return { rx: rxs[mid], ry: rys[mid] };
         }
         const fb = Math.max(15, (worldMeta.maxX - worldMeta.minX) * 0.03);
@@ -1430,16 +1452,9 @@
 
     function addManualLogAt(gx, gy) {
         const r = estimateGlobalRadiusAt(gx, gy);
-        const newLog = {
-            id: `m_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            frameIdx: -1, gx, gy, grx: r.rx, gry: r.ry, gr: (r.rx + r.ry) / 2,
-            gRot: 0, score: 1.0, isManual: true
-        };
-        globalLogs.push(newLog);
-        lastAddedLog = newLog;
-        editHistory.push({ type: 'add', log: newLog });
-        updateEditUndoBtn();
-        updateAddSizeBarUi();
+        const newLog = { id: `m_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, frameIdx: -1, gx, gy, grx: r.rx, gry: r.ry, gr: (r.rx + r.ry) / 2, gRot: 0, score: 1.0, isManual: true, isEdgeClipped: false };
+        globalLogs.push(newLog); lastAddedLog = newLog; editHistory.push({ type: 'add', log: newLog });
+        updateEditUndoBtn(); updateAddSizeBarUi();
         if (isCalculated) recomputeVolumesFromPole(false);
         refreshAllViews();
     }
@@ -1451,34 +1466,21 @@
         lastAddedLog.gr = (lastAddedLog.grx + lastAddedLog.gry) / 2;
         manualAddSizeGlobal = { rx: lastAddedLog.grx, ry: lastAddedLog.gry };
         if (isCalculated) recomputeVolumesFromPole(false);
-        updateAddSizeBarUi();
-        renderMergedCanvas();
+        updateAddSizeBarUi(); renderMergedCanvas();
     }
 
-    function resetManualAddSize() {
-        manualAddSizeGlobal = null;
-        lastAddedLog = null;
-        updateAddSizeBarUi();
-        renderMergedCanvas();
-    }
+    function resetManualAddSize() { manualAddSizeGlobal = null; lastAddedLog = null; updateAddSizeBarUi(); renderMergedCanvas(); }
 
     function eraseLogsAtGlobal(gx, gy, isInitialTap) {
         if (globalLogs.length === 0) return false;
-        const pad = Math.max(4, (8 / zoomScale) / worldMeta.drawScale);
-        const hitIndices = [];
+        const pad = Math.max(4, (8 / zoomScale) / worldMeta.drawScale), hitIndices = [];
         for (let i = 0; i < globalLogs.length; i++) {
-            const l = globalLogs[i];
-            const rx = l.grx + pad, ry = l.gry + pad;
-            const norm = ((gx - l.gx) ** 2) / (rx * rx) + ((gy - l.gy) ** 2) / (ry * ry);
-            if (norm <= 1.0) hitIndices.push(i);
+            const l = globalLogs[i], rx = l.grx + pad, ry = l.gry + pad;
+            if (((gx - l.gx) ** 2) / (rx * rx) + ((gy - l.gy) ** 2) / (ry * ry) <= 1.0) hitIndices.push(i);
         }
         if (hitIndices.length === 0 && isInitialTap) {
-            const fbDist = Math.max(12, (20 / zoomScale) / worldMeta.drawScale);
-            let bestIdx = -1, bestD = Infinity;
-            for (let i = 0; i < globalLogs.length; i++) {
-                const l = globalLogs[i], d = Math.hypot(gx - l.gx, gy - l.gy) - l.gr;
-                if (d < fbDist && d < bestD) { bestD = d; bestIdx = i; }
-            }
+            const fbDist = Math.max(12, (20 / zoomScale) / worldMeta.drawScale); let bestIdx = -1, bestD = Infinity;
+            for (let i = 0; i < globalLogs.length; i++) { const l = globalLogs[i], d = Math.hypot(gx - l.gx, gy - l.gy) - l.gr; if (d < fbDist && d < bestD) { bestD = d; bestIdx = i; } }
             if (bestIdx !== -1) hitIndices.push(bestIdx);
         }
         if (hitIndices.length === 0) return false;
@@ -1495,93 +1497,52 @@
     function undoLastEdit() {
         if (editHistory.length === 0) return;
         const last = editHistory.pop();
-        if (last.type === 'erase') {
-            globalLogs.push(...last.logs);
-        } else if (last.type === 'add') {
-            const idx = globalLogs.indexOf(last.log);
-            if (idx !== -1) globalLogs.splice(idx, 1);
-            if (lastAddedLog === last.log) lastAddedLog = null;
-        }
-        updateEditUndoBtn();
-        updateAddSizeBarUi();
+        if (last.type === 'erase') globalLogs.push(...last.logs);
+        else if (last.type === 'add') { const idx = globalLogs.indexOf(last.log); if (idx !== -1) globalLogs.splice(idx, 1); if (lastAddedLog === last.log) lastAddedLog = null; }
+        updateEditUndoBtn(); updateAddSizeBarUi();
         if (isCalculated) recomputeVolumesFromPole(false);
         refreshAllViews();
     }
 
-    // ==========================================
-    // 拡大・縮小・矢印移動ロジック
-    // ==========================================
     function toggleZoomMode() {
         if (frames.length === 0) return;
         if (!isZoomPanelOpen) {
-            isZoomPanelOpen = true;
-            zoomScale = frames.length >= 3 ? 2.5 : 1.8;
-            panX = 0; panY = 0;
-            applyZoomTransform();
-            renderMergedCanvas();
+            isZoomPanelOpen = true; zoomScale = frames.length >= 3 ? 2.5 : 1.8; panX = 0; panY = 0;
+            applyZoomTransform(); renderMergedCanvas();
             document.getElementById('zoom-controls').style.display = 'flex';
-            const btn = document.getElementById('btnToggleZoom');
-            btn.innerText = '🔍 拡大を戻す';
-            btn.classList.add('zoom-active');
-        } else {
-            resetZoom();
-        }
+            const btn = document.getElementById('btnToggleZoom'); btn.innerText = '🔍 拡大を戻す'; btn.classList.add('zoom-active');
+        } else resetZoom();
     }
-
     function resetZoom() {
-        stopPanRepeat();
-        isZoomPanelOpen = false;
-        zoomScale = 1.0; panX = 0; panY = 0;
-        applyZoomTransform();
-        if (frames.length > 0) renderMergedCanvas();
+        stopPanRepeat(); isZoomPanelOpen = false; zoomScale = 1.0; panX = 0; panY = 0;
+        applyZoomTransform(); if (frames.length > 0) renderMergedCanvas();
         document.getElementById('zoom-controls').style.display = 'none';
-        const btn = document.getElementById('btnToggleZoom');
-        if (btn) { btn.innerText = '🔍 拡大して合わせる'; btn.classList.remove('zoom-active'); }
+        const btn = document.getElementById('btnToggleZoom'); if (btn) { btn.innerText = '🔍 拡大して合わせる'; btn.classList.remove('zoom-active'); }
     }
-
-    function adjustZoom(delta) {
-        zoomScale = Math.max(1.0, Math.min(6.0, Math.round((zoomScale + delta) * 10) / 10));
-        clampPan(); applyZoomTransform(); renderMergedCanvas();
-    }
-
+    function adjustZoom(d) { zoomScale = Math.max(1.0, Math.min(6.0, Math.round((zoomScale + d) * 10) / 10)); clampPan(); applyZoomTransform(); renderMergedCanvas(); }
     function panView(dir) {
         if (zoomScale <= 1.0) return;
         const bw = mergedCanvas.offsetWidth || 300, bh = mergedCanvas.offsetHeight || 220;
         const sx = Math.max(36, bw * 0.16), sy = Math.max(36, bh * 0.16);
-        if (dir === 'left') panX += sx;
-        if (dir === 'right') panX -= sx;
-        if (dir === 'up') panY += sy;
-        if (dir === 'down') panY -= sy;
+        if (dir === 'left') panX += sx; if (dir === 'right') panX -= sx; if (dir === 'up') panY += sy; if (dir === 'down') panY -= sy;
         clampPan(); applyZoomTransform();
     }
-
     function clampPan() {
         const bw = mergedCanvas.offsetWidth || 0, bh = mergedCanvas.offsetHeight || 0;
         const mx = Math.max(0, (bw * zoomScale - bw) / 2), my = Math.max(0, (bh * zoomScale - bh) / 2);
-        panX = Math.max(-mx, Math.min(mx, panX));
-        panY = Math.max(-my, Math.min(my, panY));
+        panX = Math.max(-mx, Math.min(mx, panX)); panY = Math.max(-my, Math.min(my, panY));
     }
-
-    function applyZoomTransform() {
-        mergedCanvas.style.transform = (zoomScale <= 1.0) ? '' : `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
-    }
-
+    function applyZoomTransform() { mergedCanvas.style.transform = (zoomScale <= 1.0) ? '' : `translate(${panX}px, ${panY}px) scale(${zoomScale})`; }
     function stopPanRepeat() { if (panRepeatTimer) { clearInterval(panRepeatTimer); panRepeatTimer = null; } }
-
     function initPanButtons() {
         document.querySelectorAll('[data-pan]').forEach(btn => {
             const dir = btn.getAttribute('data-pan');
             btn.addEventListener('pointerdown', (e) => { e.preventDefault(); panView(dir); stopPanRepeat(); panRepeatTimer = setInterval(() => panView(dir), 110); });
-            btn.addEventListener('pointerup', stopPanRepeat);
-            btn.addEventListener('pointerleave', stopPanRepeat);
-            btn.addEventListener('pointercancel', stopPanRepeat);
-            btn.addEventListener('contextmenu', (e) => e.preventDefault());
+            btn.addEventListener('pointerup', stopPanRepeat); btn.addEventListener('pointerleave', stopPanRepeat);
+            btn.addEventListener('pointercancel', stopPanRepeat); btn.addEventListener('contextmenu', (e) => e.preventDefault());
         });
     }
 
-    // ==========================================
-    // 統合キャンバスの Pointer 操作（ポール2点・消しゴム・個別追加）
-    // ==========================================
     function getMergedCanvasCoords(clientX, clientY) {
         const rect = mergedCanvas.getBoundingClientRect();
         const cx = Math.max(0, Math.min(mergedCanvas.width, (clientX - rect.left) * (mergedCanvas.width / rect.width)));
@@ -1592,118 +1553,106 @@
     mergedCanvas.addEventListener('pointerdown', (e) => {
         if (frames.length === 0) return;
         if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
-
         const pt = getMergedCanvasCoords(e.clientX, e.clientY);
-        activePointerId = e.pointerId;
-        pointerDownClientX = e.clientX;
-        pointerDownClientY = e.clientY;
-
+        activePointerId = e.pointerId; pointerDownClientX = e.clientX; pointerDownClientY = e.clientY;
         if (interactionMode === 'eraser') {
-            e.preventDefault();
-            try { mergedCanvas.setPointerCapture(e.pointerId); } catch (err) {}
-            isErasing = true;
-            currentEraseBatch = [];
-            eraseLogsAtGlobal(pt.gx, pt.gy, true);
-            return;
+            e.preventDefault(); try { mergedCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+            isErasing = true; currentEraseBatch = []; eraseLogsAtGlobal(pt.gx, pt.gy, true); return;
         }
-        if (interactionMode === 'add') {
-            e.preventDefault();
-            try { mergedCanvas.setPointerCapture(e.pointerId); } catch (err) {}
-            return;
-        }
-
+        if (interactionMode === 'add') { e.preventDefault(); try { mergedCanvas.setPointerCapture(e.pointerId); } catch (err) {} return; }
         if (polePoints.length !== 2) return;
-        const p0c = globalToCanvas(polePoints[0].gx, polePoints[0].gy);
-        const p1c = globalToCanvas(polePoints[1].gx, polePoints[1].gy);
-        const d0 = Math.hypot(pt.cx - p0c.x, pt.cy - p0c.y);
-        const d1 = Math.hypot(pt.cx - p1c.x, pt.cy - p1c.y);
+        const p0c = globalToCanvas(polePoints[0].gx, polePoints[0].gy), p1c = globalToCanvas(polePoints[1].gx, polePoints[1].gy);
+        const d0 = Math.hypot(pt.cx - p0c.x, pt.cy - p0c.y), d1 = Math.hypot(pt.cx - p1c.x, pt.cy - p1c.y);
         const hitR = Math.max(32, Math.max(70, Math.min(mergedCanvas.width, mergedCanvas.height) * 0.14) / zoomScale);
-
         if (d0 <= d1 && d0 < hitR) draggingPoleIdx = 0;
         else if (d1 < d0 && d1 < hitR) draggingPoleIdx = 1;
         else { activePointerId = null; return; }
-
-        e.preventDefault();
-        try { mergedCanvas.setPointerCapture(e.pointerId); } catch (err) {}
-        polePoints[draggingPoleIdx] = { gx: pt.gx, gy: pt.gy };
-        renderMergedCanvas();
+        e.preventDefault(); try { mergedCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+        polePoints[draggingPoleIdx] = { gx: pt.gx, gy: pt.gy }; renderMergedCanvas();
     });
 
     mergedCanvas.addEventListener('pointermove', (e) => {
         if (activePointerId === null || e.pointerId !== activePointerId) return;
-        if (isErasing && interactionMode === 'eraser') {
-            e.preventDefault();
-            const pt = getMergedCanvasCoords(e.clientX, e.clientY);
-            eraseLogsAtGlobal(pt.gx, pt.gy, false);
-            return;
-        }
-        if (draggingPoleIdx !== -1 && interactionMode === 'pole') {
-            e.preventDefault();
-            const pt = getMergedCanvasCoords(e.clientX, e.clientY);
-            polePoints[draggingPoleIdx] = { gx: pt.gx, gy: pt.gy };
-            renderMergedCanvas();
-        }
+        if (isErasing && interactionMode === 'eraser') { e.preventDefault(); const pt = getMergedCanvasCoords(e.clientX, e.clientY); eraseLogsAtGlobal(pt.gx, pt.gy, false); return; }
+        if (draggingPoleIdx !== -1 && interactionMode === 'pole') { e.preventDefault(); const pt = getMergedCanvasCoords(e.clientX, e.clientY); polePoints[draggingPoleIdx] = { gx: pt.gx, gy: pt.gy }; renderMergedCanvas(); }
     });
 
     function finishMergedPointer(e) {
         if (activePointerId === null || e.pointerId !== activePointerId) return;
         activePointerId = null;
-
         if (isErasing) {
             isErasing = false;
-            if (currentEraseBatch.length > 0) {
-                editHistory.push({ type: 'erase', logs: currentEraseBatch });
-                currentEraseBatch = [];
-                updateEditUndoBtn();
-                updateAddSizeBarUi();
-                if (isCalculated) recomputeVolumesFromPole(false);
-                refreshAllViews();
-            }
+            if (currentEraseBatch.length > 0) { editHistory.push({ type: 'erase', logs: currentEraseBatch }); currentEraseBatch = []; updateEditUndoBtn(); updateAddSizeBarUi(); if (isCalculated) recomputeVolumesFromPole(false); refreshAllViews(); }
             return;
         }
         if (interactionMode === 'add' && e.type === 'pointerup') {
-            if (Math.hypot(e.clientX - pointerDownClientX, e.clientY - pointerDownClientY) < 14) {
-                const pt = getMergedCanvasCoords(e.clientX, e.clientY);
-                addManualLogAt(pt.gx, pt.gy);
-            }
+            if (Math.hypot(e.clientX - pointerDownClientX, e.clientY - pointerDownClientY) < 14) { const pt = getMergedCanvasCoords(e.clientX, e.clientY); addManualLogAt(pt.gx, pt.gy); }
             return;
         }
-        if (draggingPoleIdx !== -1) {
-            draggingPoleIdx = -1;
-            if (isCalculated) recomputeVolumesFromPole(false);
-            renderMergedCanvas();
-        }
+        if (draggingPoleIdx !== -1) { draggingPoleIdx = -1; if (isCalculated) recomputeVolumesFromPole(false); renderMergedCanvas(); }
     }
-
     mergedCanvas.addEventListener('pointerup', finishMergedPointer);
     mergedCanvas.addEventListener('pointercancel', finishMergedPointer);
 
     // ==========================================
-    // ポール確定 ＆ 材積一括計算（JAS末口自乗法）
+    // ポール確定 ＆ 材積・3Dデータ一括計算
     // ==========================================
     function calcLogVolume(diaCm, lenM) {
-        const vol = (lenM < 6)
-            ? (diaCm * diaCm * lenM) / 10000
-            : (Math.pow(diaCm + (Math.floor(lenM) - 4) / 2, 2) * lenM) / 10000;
+        const vol = (lenM < 6) ? (diaCm * diaCm * lenM) / 10000 : (Math.pow(diaCm + (Math.floor(lenM) - 4) / 2, 2) * lenM) / 10000;
         return Math.round(vol * 1000) / 1000;
     }
 
     function confirmPoleAndCalculate() {
         if (frames.length === 0 || globalLogs.length === 0) return alert('先に写真を連結してください');
         if (polePoints.length !== 2) return;
-
-        const polePx = Math.hypot(polePoints[1].gx - polePoints[0].gx, polePoints[1].gy - polePoints[0].gy);
-        if (polePx < 8) return alert('2つの十字マーカーが近すぎます。ポールの両端へ離して配置してください');
-
-        const poleM = parseFloat(document.getElementById('poleLength').value);
-        const lenM = parseFloat(document.getElementById('logLength').value);
+        if (Math.hypot(polePoints[1].gx - polePoints[0].gx, polePoints[1].gy - polePoints[0].gy) < 8) return alert('2つの十字マーカーをポールの両端へ離して配置してください');
+        const poleM = parseFloat(document.getElementById('poleLength').value), lenM = parseFloat(document.getElementById('logLength').value);
         if (!poleM || poleM <= 0) return alert('正しいポール実寸(m)を入力してください');
         if (!lenM || lenM <= 0) return alert('正しい材長(m)を入力してください');
-
-        saveLastSpec();
-        resetZoom();
-        setInteractionMode('pole');
+        saveLastSpec(); resetZoom(); setInteractionMode('pole');
         recomputeVolumesFromPole(true);
+    }
+
+    function buildStructured3DPayload() {
+        const tree = document.getElementById('treeType').value || 'スギ';
+        const lenM = parseFloat(document.getElementById('logLength').value) || 4.0;
+        const poleM = parseFloat(document.getElementById('poleLength').value) || 2.0;
+        const minGx = Math.min(...globalLogs.map(l => l.gx - l.grx)), maxGx = Math.max(...globalLogs.map(l => l.gx + l.grx));
+        const minGy = Math.min(...globalLogs.map(l => l.gy - l.gry)), maxGy = Math.max(...globalLogs.map(l => l.gy + l.gry));
+        const totalVol = globalLogs.reduce((s, l) => s + (l.volM3 || 0), 0);
+        const latInput = parseFloat(document.getElementById('kmlLat').value);
+        const lonInput = parseFloat(document.getElementById('kmlLon').value);
+        const headInput = parseFloat(document.getElementById('kmlHeading').value);
+
+        return {
+            app: '丸太材積 (log-volume-3d)',
+            version: '0.5',
+            timestamp: new Date().toISOString(),
+            frames_linked: frames.length,
+            location: {
+                lat: Number.isFinite(latInput) ? latInput : capturedGeo.lat,
+                lon: Number.isFinite(lonInput) ? lonInput : capturedGeo.lon,
+                heading_deg: Number.isFinite(headInput) ? headInput : (capturedGeo.headingDeg || 0)
+            },
+            spec: { tree, quality: currentQuality, length_m: lenM, pole_m: poleM, round2cm: document.getElementById('round2cmCheck').checked },
+            summary: {
+                count: globalLogs.length,
+                total_volume_m3: Number(totalVol.toFixed(3)),
+                pile_width_m: Number(((maxGx - minGx) / pxPerMeterGlobal).toFixed(3)),
+                pile_height_m: Number(((maxGy - minGy) / pxPerMeterGlobal).toFixed(3))
+            },
+            logs: globalLogs.map((l, idx) => ({
+                id: idx + 1,
+                x_m: Number(((l.gx - minGx) / pxPerMeterGlobal).toFixed(4)),
+                y_m: Number(((maxGy - l.gy) / pxPerMeterGlobal).toFixed(4)),
+                rx_m: Number((l.grx / pxPerMeterGlobal).toFixed(4)),
+                ry_m: Number((l.gry / pxPerMeterGlobal).toFixed(4)),
+                rot_rad: Number((-l.gRot).toFixed(4)),
+                diameter_cm: l.diaCm,
+                volume_m3: l.volM3,
+                manual: !!l.isManual
+            }))
+        };
     }
 
     function recomputeVolumesFromPole(scrollToResult) {
@@ -1711,50 +1660,33 @@
         const lenM = parseFloat(document.getElementById('logLength').value) || 4.0;
         const tree = document.getElementById('treeType').value || 'スギ';
         const useRound2cm = document.getElementById('round2cmCheck').checked;
-
         const poleGlobalPx = Math.hypot(polePoints[1].gx - polePoints[0].gx, polePoints[1].gy - polePoints[0].gy);
         if (poleGlobalPx < 8) return;
 
         pxPerMeterGlobal = poleGlobalPx / poleM;
         const pxPerCm = pxPerMeterGlobal / 100;
-
         let totalVol = 0, diaSum = 0;
         const gradeMap = new Map();
 
         globalLogs.forEach(l => {
-            const shortPx = Math.min(l.grx, l.gry) * 2;
-            const longPx = Math.max(l.grx, l.gry) * 2;
-            const rawShortCm = shortPx / pxPerCm;
-            const rawLongCm = longPx / pxPerCm;
-
-            const diaCm = useRound2cm
-                ? (rawShortCm < 2 ? 1 : Math.floor((rawShortCm + 1e-6) / 2) * 2)
-                : Math.max(1, Math.round(rawShortCm));
+            const rawShortCm = (Math.min(l.grx, l.gry) * 2) / pxPerCm;
+            const rawLongCm = (Math.max(l.grx, l.gry) * 2) / pxPerCm;
+            const diaCm = useRound2cm ? (rawShortCm < 2 ? 1 : Math.floor((rawShortCm + 1e-6) / 2) * 2) : Math.max(1, Math.round(rawShortCm));
             const volM3 = calcLogVolume(diaCm, lenM);
-
-            l.diaCm = diaCm;
-            l.rawShortCm = Number(rawShortCm.toFixed(1));
-            l.rawLongCm = Number(rawLongCm.toFixed(1));
-            l.volM3 = volM3;
-
-            totalVol += volM3;
-            diaSum += diaCm;
-
-            const g = gradeMap.get(diaCm) || { count: 0, vol: 0 };
-            g.count++; g.vol += volM3;
-            gradeMap.set(diaCm, g);
+            l.diaCm = diaCm; l.rawShortCm = Number(rawShortCm.toFixed(1)); l.rawLongCm = Number(rawLongCm.toFixed(1)); l.volM3 = volM3;
+            totalVol += volM3; diaSum += diaCm;
+            const g = gradeMap.get(diaCm) || { count: 0, vol: 0 }; g.count++; g.vol += volM3; gradeMap.set(diaCm, g);
         });
 
         isCalculated = true;
-        const n = globalLogs.length;
-        const avgDia = n > 0 ? (diaSum / n) : 0;
+        const n = globalLogs.length, avgDia = n > 0 ? (diaSum / n) : 0;
+        syncKmlGeoInputs();
 
         document.getElementById('calcResultCard').style.display = 'block';
         document.getElementById('outTotalVol').innerText = totalVol.toFixed(3);
         document.getElementById('outTotalCount').innerText = n;
         document.getElementById('outAvgDia').innerText = avgDia.toFixed(1);
-        document.getElementById('outMetaSummary').innerText =
-            `${tree} ／ 材質:${currentQuality} ／ 材長:${lenM}m ／ ポール:${poleM}m ／ ${useRound2cm ? '2cm括約' : '1cm丸め'}`;
+        document.getElementById('outMetaSummary').innerText = `${tree} ／ 材質:${currentQuality} ／ 材長:${lenM}m ／ ポール:${poleM}m ／ ${useRound2cm ? '2cm括約' : '1cm丸め'}`;
 
         const sortedGrades = Array.from(gradeMap.entries()).sort((a, b) => a[0] - b[0]);
         document.getElementById('gradeTableBody').innerHTML = sortedGrades.map(([dia, st]) => {
@@ -1762,44 +1694,345 @@
             return `<tr><td><b>${dia} cm</b></td><td>${st.count} 本</td><td>${st.vol.toFixed(3)}</td><td>${pct}%</td></tr>`;
         }).join('');
 
+        cached3DData = buildStructured3DPayload();
+        document.getElementById('v3dDims').innerText = `幅${cached3DData.summary.pile_width_m.toFixed(1)}m × 高${cached3DData.summary.pile_height_m.toFixed(1)}m × 長${lenM}m`;
         renderMergedCanvas();
+        render3DViewer();
+
         statusText.innerText = `✅ 計算完了：${n}本 ／ 合計 ${totalVol.toFixed(3)} m³（${tree}・材質${currentQuality}・${lenM}m）`;
         statusText.style.color = '#2e7d32';
-
-        if (scrollToResult) {
-            document.getElementById('calcResultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        if (scrollToResult) document.getElementById('calcResultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     // ==========================================
-    // 証拠画像生成・共有 / CSV出力 / 3D用JSON出力
+    // 🧊 Step 3：軽量オフライン 3D楕円椪積ビューワー（Pure Canvas 2D）
+    // ==========================================
+    function init3DViewerEvents() {
+        canvas3d.addEventListener('pointerdown', (e) => {
+            if (!cached3DData) return;
+            v3dDragId = e.pointerId; v3dLastX = e.clientX; v3dLastY = e.clientY;
+            try { canvas3d.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        canvas3d.addEventListener('pointermove', (e) => {
+            if (v3dDragId === null || e.pointerId !== v3dDragId) return;
+            const dx = e.clientX - v3dLastX, dy = e.clientY - v3dLastY;
+            v3dLastX = e.clientX; v3dLastY = e.clientY;
+            v3dYaw += dx * 0.011;
+            v3dPitch = Math.max(-0.15, Math.min(1.48, v3dPitch + dy * 0.010));
+            render3DViewer();
+        });
+        const endDrag = (e) => { if (e.pointerId === v3dDragId) v3dDragId = null; };
+        canvas3d.addEventListener('pointerup', endDrag);
+        canvas3d.addEventListener('pointercancel', endDrag);
+    }
+
+    function set3DPreset(preset) {
+        if (preset === 'iso')   { v3dYaw = -0.58; v3dPitch = 0.34; v3dZoom = 1.0; }
+        if (preset === 'front') { v3dYaw = 0.0;   v3dPitch = 0.08; v3dZoom = 1.05; }
+        if (preset === 'side')  { v3dYaw = -1.52; v3dPitch = 0.14; v3dZoom = 1.0; }
+        if (preset === 'top')   { v3dYaw = 0.0;   v3dPitch = 1.46; v3dZoom = 1.0; }
+        render3DViewer();
+    }
+
+    function adjust3DZoom(factor) {
+        v3dZoom = Math.max(0.5, Math.min(3.0, v3dZoom * factor));
+        render3DViewer();
+    }
+
+    function render3DViewer() {
+        if (!cached3DData || cached3DData.logs.length === 0) return;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const cssW = canvas3d.clientWidth || 320, cssH = canvas3d.clientHeight || 270;
+        const cw = Math.round(cssW * dpr), ch = Math.round(cssH * dpr);
+        if (canvas3d.width !== cw || canvas3d.height !== ch) { canvas3d.width = cw; canvas3d.height = ch; }
+
+        ctx3d.save();
+        ctx3d.scale(dpr, dpr);
+
+        // 背景グラデーション
+        const grad = ctx3d.createLinearGradient(0, 0, 0, cssH);
+        grad.addColorStop(0, '#0f172a'); grad.addColorStop(1, '#1e293b');
+        ctx3d.fillStyle = grad; ctx3d.fillRect(0, 0, cssW, cssH);
+
+        const W = cached3DData.summary.pile_width_m, H = cached3DData.summary.pile_height_m, L = cached3DData.spec.length_m;
+        const cx0 = W / 2, cy0 = H / 2, cz0 = L / 2;
+        const span = Math.max(W, L, H * 1.4, 2.0);
+        const camDist = span * 1.85 / v3dZoom;
+        const focal = Math.min(cssW, cssH) * 1.15;
+
+        const cosY = Math.cos(v3dYaw), sinY = Math.sin(v3dYaw);
+        const cosP = Math.cos(v3dPitch), sinP = Math.sin(v3dPitch);
+
+        const project = (wx, wy, wz) => {
+            const x = wx - cx0, y = wy - cy0, z = wz - cz0;
+            const x1 = x * cosY - z * sinY;
+            const z1 = x * sinY + z * cosY;
+            const y2 = y * cosP - z1 * sinP;
+            const z2 = y * sinP + z1 * cosP;
+            const depth = camDist + z2;
+            const s = focal / Math.max(0.4, depth);
+            return { sx: cssW * 0.5 + x1 * s, sy: cssH * 0.54 - y2 * s, depth };
+        };
+
+        // 1m 地面グリッド
+        const gPad = 1.5;
+        const gxMin = Math.floor(-gPad), gxMax = Math.ceil(W + gPad);
+        const gzMin = Math.floor(-gPad), gzMax = Math.ceil(L + gPad);
+        ctx3d.strokeStyle = 'rgba(148, 163, 184, 0.22)'; ctx3d.lineWidth = 1;
+        ctx3d.beginPath();
+        for (let gx = gxMin; gx <= gxMax; gx++) {
+            const a = project(gx, 0, gzMin), b = project(gx, 0, gzMax);
+            ctx3d.moveTo(a.sx, a.sy); ctx3d.lineTo(b.sx, b.sy);
+        }
+        for (let gz = gzMin; gz <= gzMax; gz++) {
+            const a = project(gxMin, 0, gz), b = project(gxMax, 0, gz);
+            ctx3d.moveTo(a.sx, a.sy); ctx3d.lineTo(b.sx, b.sy);
+        }
+        ctx3d.stroke();
+
+        // 楕円柱ポリゴン生成（軽量8角形・Zソート描画）
+        const segs = 8;
+        const qPal = QUALITY_COLORS[cached3DData.spec.quality] || QUALITY_COLORS['不明'];
+        const [br, bg, bb] = qPal.rgb;
+        const faces = [];
+
+        // 視線方向（奥向き単位ベクトル）
+        const viewX = sinY * cosP, viewY = sinP, viewZ = cosY * cosP;
+        const logs = cached3DData.logs;
+
+        for (let i = 0; i < logs.length; i++) {
+            const l = logs[i];
+            const cosR = Math.cos(l.rot_rad || 0), sinR = Math.sin(l.rot_rad || 0);
+            const frontPts = [], backPts = [];
+
+            for (let k = 0; k < segs; k++) {
+                const th = (k / segs) * Math.PI * 2;
+                const ex = l.rx_m * Math.cos(th), ey = l.ry_m * Math.sin(th);
+                const wx = l.x_m + ex * cosR - ey * sinR;
+                const wy = Math.max(0, l.y_m + ex * sinR + ey * cosR);
+                frontPts.push(project(wx, wy, 0));
+                backPts.push(project(wx, wy, L));
+            }
+
+            // 側面8面（簡易陰影付き）
+            for (let k = 0; k < segs; k++) {
+                const kn = (k + 1) % segs;
+                const thMid = ((k + 0.5) / segs) * Math.PI * 2;
+                const nx = Math.cos(thMid), ny = Math.sin(thMid);
+                const light = Math.max(0.42, Math.min(1.12, 0.72 + ny * 0.34 - nx * 0.14));
+                const p0 = frontPts[k], p1 = frontPts[kn], p2 = backPts[kn], p3 = backPts[k];
+                const dAvg = (p0.depth + p1.depth + p2.depth + p3.depth) * 0.25;
+                faces.push({
+                    depth: dAvg,
+                    pts: [p0, p1, p2, p3],
+                    fill: `rgb(${Math.min(255, Math.round(br * light))},${Math.min(255, Math.round(bg * light))},${Math.min(255, Math.round(bb * light))})`,
+                    stroke: 'rgba(0,0,0,0.22)'
+                });
+            }
+
+            // 前面木口キャップ（Z=0）
+            const fDepth = frontPts.reduce((s, p) => s + p.depth, 0) / segs;
+            faces.push({ depth: fDepth - 0.01, pts: frontPts, fill: '#e6c28c', stroke: '#5d4037', isCap: true });
+
+            // 背面木口キャップ（Z=L）
+            const bDepth = backPts.reduce((s, p) => s + p.depth, 0) / segs;
+            faces.push({ depth: bDepth - 0.01, pts: backPts, fill: '#d7ae73', stroke: '#5d4037', isCap: true });
+        }
+
+        // 奥から手前へペインターズ法ソート
+        faces.sort((a, b) => b.depth - a.depth);
+        ctx3d.lineWidth = 0.75;
+        for (let i = 0; i < faces.length; i++) {
+            const f = faces[i], pts = f.pts;
+            ctx3d.beginPath();
+            ctx3d.moveTo(pts[0].sx, pts[0].sy);
+            for (let k = 1; k < pts.length; k++) ctx3d.lineTo(pts[k].sx, pts[k].sy);
+            ctx3d.closePath();
+            ctx3d.fillStyle = f.fill;
+            ctx3d.fill();
+            ctx3d.strokeStyle = f.stroke;
+            ctx3d.stroke();
+        }
+
+        // 左上に材質凡例チップ
+        ctx3d.fillStyle = 'rgba(15, 23, 42, 0.75)';
+        ctx3d.fillRect(8, 8, 150, 24);
+        ctx3d.fillStyle = `rgb(${br},${bg},${bb})`;
+        ctx3d.fillRect(14, 14, 12, 12);
+        ctx3d.fillStyle = '#f8fafc';
+        ctx3d.font = 'bold 11px sans-serif';
+        ctx3d.fillText(`${cached3DData.spec.tree} / ${qPal.label}`, 32, 24);
+
+        ctx3d.restore();
+    }
+
+    // ==========================================
+    // 🌍 Step 3：Google Earth 用 3D 楕円柱 KML 生成＆出力
+    // ==========================================
+    function escapeXml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function exportKml3D() {
+        if (!isCalculated || !cached3DData || cached3DData.logs.length === 0) return alert('先に材積計算を完了してください');
+
+        let lat0 = parseFloat(document.getElementById('kmlLat').value);
+        let lon0 = parseFloat(document.getElementById('kmlLon').value);
+        let headingDeg = parseFloat(document.getElementById('kmlHeading').value);
+
+        if (!Number.isFinite(lat0) || !Number.isFinite(lon0)) {
+            if (!confirm('GPS座標が未入力です。福井市付近の仮座標（36.064, 136.219）で3D形状確認用のKMLを出力しますか？\n※正しい位置へ置く場合は上の緯度・経度欄に入力してください。')) return;
+            lat0 = 36.064000;
+            lon0 = 136.219000;
+            document.getElementById('kmlLat').value = lat0.toFixed(6);
+            document.getElementById('kmlLon').value = lon0.toFixed(6);
+        }
+        if (!Number.isFinite(headingDeg)) headingDeg = 0;
+
+        // 最新の手入力緯度・経度・方位を3Dデータへ反映
+        cached3DData = buildStructured3DPayload();
+        const spec = cached3DData.spec, sum = cached3DData.summary, logs = cached3DData.logs;
+        const L = spec.length_m;
+        const qPal = QUALITY_COLORS[spec.quality] || QUALITY_COLORS['不明'];
+
+        // 座標変換：カメラの奥行き方向(z_m)＝撮影方位角(headingDeg)、椪積の右方向(x_m)＝headingDeg + 90°
+        const hRad = (headingDeg * Math.PI) / 180;
+        const rRad = ((headingDeg + 90) * Math.PI) / 180;
+        const sinH = Math.sin(hRad), cosH = Math.cos(hRad);
+        const sinR = Math.sin(rRad), cosR = Math.cos(rRad);
+        const mPerDegLat = 111320.0;
+        const mPerDegLon = 111320.0 * Math.cos((lat0 * Math.PI) / 180);
+
+        const toCoordStr = (xm, ym, zm) => {
+            const east = xm * sinR + zm * sinH;
+            const north = xm * cosR + zm * cosH;
+            const lon = lon0 + east / mPerDegLon;
+            const lat = lat0 + north / mPerDegLat;
+            const alt = Math.max(0.01, ym);
+            return `${lon.toFixed(7)},${lat.toFixed(7)},${alt.toFixed(3)}`;
+        };
+
+        const segs = 12;
+        const sidePolys = [];
+        const capPolys = [];
+
+        for (let i = 0; i < logs.length; i++) {
+            const l = logs[i];
+            const cosRot = Math.cos(l.rot_rad || 0), sinRot = Math.sin(l.rot_rad || 0);
+            const fCoords = [], bCoords = [];
+
+            for (let k = 0; k < segs; k++) {
+                const th = (k / segs) * Math.PI * 2;
+                const ex = l.rx_m * Math.cos(th), ey = l.ry_m * Math.sin(th);
+                const wx = l.x_m + ex * cosRot - ey * sinRot;
+                const wy = Math.max(0.01, l.y_m + ex * sinRot + ey * cosRot);
+                fCoords.push(toCoordStr(wx, wy, 0));
+                bCoords.push(toCoordStr(wx, wy, L));
+            }
+
+            // 前後木口キャップ
+            capPolys.push(`<Polygon><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${fCoords.join(' ')} ${fCoords[0]}</coordinates></LinearRing></outerBoundaryIs></Polygon>`);
+            capPolys.push(`<Polygon><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${[...bCoords].reverse().join(' ')} ${bCoords[segs - 1]}</coordinates></LinearRing></outerBoundaryIs></Polygon>`);
+
+            // 側面12枚
+            for (let k = 0; k < segs; k++) {
+                const kn = (k + 1) % segs;
+                sidePolys.push(`<Polygon><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${fCoords[k]} ${fCoords[kn]} ${bCoords[kn]} ${bCoords[k]} ${fCoords[k]}</coordinates></LinearRing></outerBoundaryIs></Polygon>`);
+            }
+        }
+
+        const timeStr = new Date().toLocaleString('ja-JP');
+        const avgDia = document.getElementById('outAvgDia').innerText;
+        const descHtml = `
+            <b>丸太材積 3D椪積モデル</b><br>
+            樹種: ${escapeXml(spec.tree)} ／ 材質: ${escapeXml(spec.quality)}<br>
+            材長: ${spec.length_m} m ／ 本数: ${sum.count} 本<br>
+            合計材積: <b>${sum.total_volume_m3.toFixed(3)} m³</b>（平均径 ${avgDia} cm）<br>
+            椪積サイズ: 幅 ${sum.pile_width_m.toFixed(2)}m × 高 ${sum.pile_height_m.toFixed(2)}m × 長 ${spec.length_m}m<br>
+            撮影日時: ${escapeXml(timeStr)}（${cached3DData.frames_linked}枚連結・方位 ${Math.round(headingDeg)}°）
+        `.trim();
+
+        const title = `${spec.tree}_${spec.quality}_${sum.count}本_${sum.total_volume_m3.toFixed(2)}m3`;
+        const centerCoord = toCoordStr(sum.pile_width_m * 0.5, sum.pile_height_m + 0.5, L * 0.5);
+        const kml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>${escapeXml(title)}</name>
+  <Style id="sideStyle">
+    <LineStyle><color>66000000</color><width>0.8</width></LineStyle>
+    <PolyStyle><color>${qPal.kmlSide}</color><fill>1</fill><outline>1</outline></PolyStyle>
+  </Style>
+  <Style id="capStyle">
+    <LineStyle><color>ff37405d</color><width>1.0</width></LineStyle>
+    <PolyStyle><color>${qPal.kmlCap}</color><fill>1</fill><outline>1</outline></PolyStyle>
+  </Style>
+  <LookAt>
+    <longitude>${lon0.toFixed(7)}</longitude>
+    <latitude>${lat0.toFixed(7)}</latitude>
+    <altitude>0</altitude>
+    <heading>${((headingDeg + 25) % 360).toFixed(1)}</heading>
+    <tilt>62</tilt>
+    <range>${Math.max(12, sum.pile_width_m * 2.2).toFixed(1)}</range>
+    <altitudeMode>relativeToGround</altitudeMode>
+  </LookAt>
+  <Placemark>
+    <name>${escapeXml(title)}</name>
+    <description><![CDATA[${descHtml}]]></description>
+    <Point><altitudeMode>relativeToGround</altitudeMode><coordinates>${centerCoord}</coordinates></Point>
+  </Placemark>
+  <Placemark>
+    <name>丸太側面 (${escapeXml(qPal.label)})</name>
+    <description><![CDATA[${descHtml}]]></description>
+    <styleUrl>#sideStyle</styleUrl>
+    <MultiGeometry>${sidePolys.join('')}</MultiGeometry>
+  </Placemark>
+  <Placemark>
+    <name>丸太木口断面</name>
+    <description><![CDATA[${descHtml}]]></description>
+    <styleUrl>#capStyle</styleUrl>
+    <MultiGeometry>${capPolys.join('')}</MultiGeometry>
+  </Placemark>
+</Document>
+</kml>`;
+
+        const now = new Date();
+        const ts = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([kml], { type: 'application/vnd.google-earth.kml+xml' }));
+        a.download = `丸太材積3D_${spec.tree}_${spec.quality}_${ts}.kml`;
+        a.click();
+    }
+
+    // ==========================================
+    // 証拠画像 / CSV / JSON 出力
     // ==========================================
     function openSavePreview() {
-        if (!isCalculated) return alert('先に「✅ ポール確定 ＆ 材積を一括計算」を実行してください');
+        if (!isCalculated) return alert('先に計算を完了してください');
         statusText.innerText = '証拠画像を生成中...';
-        if (capturedGeo.lat !== null) {
+        const latVal = parseFloat(document.getElementById('kmlLat').value);
+        const lonVal = parseFloat(document.getElementById('kmlLon').value);
+        if (Number.isFinite(latVal) && Number.isFinite(lonVal)) {
+            buildEvidencePreview(latVal, lonVal);
+        } else if (capturedGeo.lat !== null) {
             buildEvidencePreview(capturedGeo.lat, capturedGeo.lon);
         } else if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
                     capturedGeo.lat = Number(pos.coords.latitude.toFixed(6));
                     capturedGeo.lon = Number(pos.coords.longitude.toFixed(6));
+                    syncKmlGeoInputs();
                     buildEvidencePreview(capturedGeo.lat, capturedGeo.lon);
                 },
                 () => buildEvidencePreview(null, null),
                 { timeout: 4000 }
             );
-        } else {
-            buildEvidencePreview(null, null);
-        }
+        } else buildEvidencePreview(null, null);
     }
 
     function buildEvidencePreview(lat, lon) {
         const off = document.createElement('canvas');
-        off.width = mergedCanvas.width;
-        off.height = mergedCanvas.height;
+        off.width = mergedCanvas.width; off.height = mergedCanvas.height;
         const octx = off.getContext('2d');
-
         drawWorldToContext(octx, off.width, off.height, false, true);
 
         const timeStr = new Date().toLocaleString('ja-JP');
@@ -1808,9 +2041,7 @@
         const totalVol = document.getElementById('outTotalVol').innerText;
 
         const line1 = `撮影日時: ${timeStr} (${frames.length}枚連結)`;
-        const line2 = (lat !== null && lon !== null)
-            ? `位置情報: Lat ${lat.toFixed(5)}, Lon ${lon.toFixed(5)}`
-            : `位置情報: 取得できませんでした`;
+        const line2 = (lat !== null && lon !== null) ? `位置情報: Lat ${lat.toFixed(5)}, Lon ${lon.toFixed(5)}` : `位置情報: 取得できませんでした`;
         const line3 = `${tree} / 材質:${currentQuality} / 材長:${lenM}m / ${globalLogs.length}本 / 合計:${totalVol} m3`;
 
         const fs = Math.max(14, Math.min(24, Math.round(Math.min(off.width * 0.02, off.height * 0.042))));
@@ -1820,8 +2051,7 @@
         const bw = Math.min(off.width - 20, maxW + pad * 2), bh = lh * 3 + pad * 1.4;
         const bx = 10, by = Math.max(10, off.height - bh - 10);
 
-        octx.fillStyle = 'rgba(0, 0, 0, 0.68)';
-        octx.fillRect(bx, by, bw, bh);
+        octx.fillStyle = 'rgba(0, 0, 0, 0.68)'; octx.fillRect(bx, by, bw, bh);
         octx.fillStyle = '#FFFFFF';
         octx.fillText(line1, bx + pad, by + pad + fs * 0.85);
         octx.fillText(line2, bx + pad, by + pad + fs * 0.85 + lh);
@@ -1842,80 +2072,35 @@
         const bstr = atob(arr[1]); let n = bstr.length; const u8 = new Uint8Array(n);
         while (n--) u8[n] = bstr.charCodeAt(n);
         const file = new File([new Blob([u8], { type: mime })], fileName, { type: mime });
-
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
             try { await navigator.share({ files: [file], title: '丸太材積 証拠画像', text: '丸太材積の検尺結果画像です' }); closeSaveModal(); return; } catch (e) {}
         }
-        const a = document.createElement('a');
-        a.download = fileName; a.href = previewDataUrl;
+        const a = document.createElement('a'); a.download = fileName; a.href = previewDataUrl;
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         closeSaveModal();
     }
 
     function exportCsv() {
         if (!isCalculated || globalLogs.length === 0) return alert('先に計算を完了してください');
-        const tree = document.getElementById('treeType').value || 'スギ';
-        const lenM = document.getElementById('logLength').value;
+        const tree = document.getElementById('treeType').value || 'スギ', lenM = document.getElementById('logLength').value;
         let csv = '\ufeffNo,樹種,材質,材長(m),末口直径(cm),材積(m3),実測短径(cm),実測長径(cm),備考\n';
-        globalLogs.forEach((l, idx) => {
-            csv += `${idx + 1},${tree},${currentQuality},${lenM},${l.diaCm},${l.volM3.toFixed(3)},${l.rawShortCm},${l.rawLongCm},${l.isManual ? '手動追加' : 'AI検知'}\n`;
-        });
-        const now = new Date();
-        const ts = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-        a.download = `丸太材積_${tree}_${currentQuality}_${ts}.csv`;
-        a.click();
+        globalLogs.forEach((l, idx) => { csv += `${idx + 1},${tree},${currentQuality},${lenM},${l.diaCm},${l.volM3.toFixed(3)},${l.rawShortCm},${l.rawLongCm},${l.isManual ? '手動追加' : 'AI検知'}\n`; });
+        const now = new Date(), ts = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `丸太材積_${tree}_${currentQuality}_${ts}.csv`; a.click();
     }
 
     function exportJson3D() {
         if (!isCalculated || globalLogs.length === 0 || pxPerMeterGlobal <= 0) return alert('先に計算を完了してください');
-        const tree = document.getElementById('treeType').value || 'スギ';
-        const lenM = parseFloat(document.getElementById('logLength').value) || 4.0;
-        const poleM = parseFloat(document.getElementById('poleLength').value) || 2.0;
-
-        const minGx = Math.min(...globalLogs.map(l => l.gx - l.grx));
-        const maxGx = Math.max(...globalLogs.map(l => l.gx + l.grx));
-        const minGy = Math.min(...globalLogs.map(l => l.gy - l.gry));
-        const maxGy = Math.max(...globalLogs.map(l => l.gy + l.gry));
-
-        const totalVol = globalLogs.reduce((s, l) => s + (l.volM3 || 0), 0);
-        const payload = {
-            app: '丸太材積 (log-volume-3d)',
-            version: '0.4.1',
-            timestamp: new Date().toISOString(),
-            frames_linked: frames.length,
-            location: { lat: capturedGeo.lat, lon: capturedGeo.lon, heading_deg: capturedGeo.headingDeg },
-            spec: { tree, quality: currentQuality, length_m: lenM, pole_m: poleM, round2cm: document.getElementById('round2cmCheck').checked },
-            summary: {
-                count: globalLogs.length,
-                total_volume_m3: Number(totalVol.toFixed(3)),
-                pile_width_m: Number(((maxGx - minGx) / pxPerMeterGlobal).toFixed(3)),
-                pile_height_m: Number(((maxGy - minGy) / pxPerMeterGlobal).toFixed(3))
-            },
-            logs: globalLogs.map((l, idx) => ({
-                id: idx + 1,
-                x_m: Number(((l.gx - minGx) / pxPerMeterGlobal).toFixed(4)),
-                y_m: Number(((maxGy - l.gy) / pxPerMeterGlobal).toFixed(4)),
-                rx_m: Number((l.grx / pxPerMeterGlobal).toFixed(4)),
-                ry_m: Number((l.gry / pxPerMeterGlobal).toFixed(4)),
-                rot_rad: Number((-l.gRot).toFixed(4)),
-                diameter_cm: l.diaCm,
-                volume_m3: l.volM3,
-                manual: !!l.isManual
-            }))
-        };
-
-        const now = new Date();
-        const ts = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+        cached3DData = buildStructured3DPayload();
+        const now = new Date(), ts = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
-        a.download = `丸太材積3D_${tree}_${currentQuality}_${ts}.json`;
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(cached3DData, null, 2)], { type: 'application/json' }));
+        a.download = `丸太材積3D_${cached3DData.spec.tree}_${currentQuality}_${ts}.json`;
         a.click();
     }
 
     // ==========================================
-    // フルスクリーン連続撮影カメラ（4:3優先）＋ 水準器 ＋ 前回端ゴースト
+    // フルスクリーン連続撮影カメラ（4:3優先）＋ 水準器 ＋ ゴースト
     // ==========================================
     async function openContinuousCamera() {
         document.getElementById('cameraModal').style.display = 'flex';
@@ -1927,17 +2112,10 @@
         try {
             if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
             mediaStream = await navigator.mediaDevices.getUserMedia({
-                video: {
-                    facingMode: { ideal: 'environment' },
-                    aspectRatio: { ideal: 4 / 3 },
-                    width: { ideal: 1600 },
-                    height: { ideal: 1200 }
-                },
+                video: { facingMode: { ideal: 'environment' }, aspectRatio: { ideal: 4 / 3 }, width: { ideal: 1600 }, height: { ideal: 1200 } },
                 audio: false
             });
-            const video = document.getElementById('camVideo');
-            video.srcObject = mediaStream;
-            await video.play();
+            const video = document.getElementById('camVideo'); video.srcObject = mediaStream; await video.play();
             setTimeout(() => { syncGhostOverlayBounds(); drawGhostOverlay(); }, 150);
             video.onloadedmetadata = () => { syncGhostOverlayBounds(); drawGhostOverlay(); };
             showCamToast(frames.length === 0 ? '1枚目を水平に構えて撮影してください' : `現在 ${frames.length}枚連結済。透かしに重ねて次を撮影`, '');
@@ -1949,8 +2127,7 @@
 
     function closeContinuousCamera() {
         if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-        const video = document.getElementById('camVideo');
-        if (video) video.srcObject = null;
+        const video = document.getElementById('camVideo'); if (video) video.srcObject = null;
         document.getElementById('cameraModal').style.display = 'none';
         if (frames.length > 0 && !isCalculated) {
             statusText.innerText = `✅ 全 ${frames.length}枚連結済み（${globalLogs.length}本）。ポール両端に「＋」を合わせて計算してください`;
@@ -1969,68 +2146,50 @@
         if (!video || !ghost || !stage || document.getElementById('cameraModal').style.display !== 'flex') return;
         const vRect = video.getBoundingClientRect(), sRect = stage.getBoundingClientRect();
         if (vRect.width < 10 || vRect.height < 10) return;
-        ghost.style.left = `${vRect.left - sRect.left}px`;
-        ghost.style.top = `${vRect.top - sRect.top}px`;
-        ghost.style.width = `${vRect.width}px`;
-        ghost.style.height = `${vRect.height}px`;
-        ghost.width = Math.round(vRect.width);
-        ghost.height = Math.round(vRect.height);
+        ghost.style.left = `${vRect.left - sRect.left}px`; ghost.style.top = `${vRect.top - sRect.top}px`;
+        ghost.style.width = `${vRect.width}px`; ghost.style.height = `${vRect.height}px`;
+        ghost.width = Math.round(vRect.width); ghost.height = Math.round(vRect.height);
         drawGhostOverlay();
     }
 
-    function updateGhostOpacity(val) {
-        ghostOpacity = parseInt(val, 10) / 100;
-        document.getElementById('ghostAlphaVal').innerText = `${val}%`;
-        drawGhostOverlay();
-    }
+    function updateGhostOpacity(val) { ghostOpacity = parseInt(val, 10) / 100; document.getElementById('ghostAlphaVal').innerText = `${val}%`; drawGhostOverlay(); }
 
     function drawGhostOverlay() {
         const ghost = document.getElementById('ghostOverlay');
         if (!ghost || ghost.width < 10 || ghost.height < 10) return;
-        const gctx = ghost.getContext('2d');
-        gctx.clearRect(0, 0, ghost.width, ghost.height);
+        const gctx = ghost.getContext('2d'); gctx.clearRect(0, 0, ghost.width, ghost.height);
         if (frames.length === 0 || ghostOpacity <= 0) return;
         const last = frames[frames.length - 1], gw = ghost.width, gh = ghost.height;
         const stripW = Math.round(gw * GHOST_RATIO), srcStripW = Math.round(last.w * GHOST_RATIO);
-        gctx.save();
-        gctx.globalAlpha = ghostOpacity;
+        gctx.save(); gctx.globalAlpha = ghostOpacity;
         if (moveDirection === 'LR') gctx.drawImage(last.canvas, last.w - srcStripW, 0, srcStripW, last.h, 0, 0, stripW, gh);
         else gctx.drawImage(last.canvas, 0, 0, srcStripW, last.h, gw - stripW, 0, stripW, gh);
         gctx.restore();
 
         const lineX = (moveDirection === 'LR') ? stripW : (gw - stripW);
-        gctx.save();
-        gctx.strokeStyle = '#00e5ff'; gctx.lineWidth = 2; gctx.setLineDash([8, 6]);
+        gctx.save(); gctx.strokeStyle = '#00e5ff'; gctx.lineWidth = 2; gctx.setLineDash([8, 6]);
         gctx.beginPath(); gctx.moveTo(lineX, 0); gctx.lineTo(lineX, gh); gctx.stroke();
         gctx.setLineDash([]); gctx.fillStyle = 'rgba(0,0,0,0.65)'; gctx.font = 'bold 12px sans-serif';
         const label = (moveDirection === 'LR') ? '◀ 前回の右端（ここに重ねる）' : '前回の左端（ここに重ねる） ▶';
         const tw = gctx.measureText(label).width, lx = (moveDirection === 'LR') ? 8 : Math.max(8, gw - tw - 18);
-        gctx.fillRect(lx, gh - 30, tw + 12, 22);
-        gctx.fillStyle = '#00e5ff'; gctx.fillText(label, lx + 6, gh - 15);
+        gctx.fillRect(lx, gh - 30, tw + 12, 22); gctx.fillStyle = '#00e5ff'; gctx.fillText(label, lx + 6, gh - 15);
         gctx.restore();
     }
 
     function showCamToast(msg, type) {
-        const el = document.getElementById('camToast');
-        el.innerText = msg; el.className = type || ''; el.style.display = 'block';
+        const el = document.getElementById('camToast'); el.innerText = msg; el.className = type || ''; el.style.display = 'block';
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3600);
     }
 
     async function captureAndLinkFrame() {
         if (isProcessingFrame) return;
-        const video = document.getElementById('camVideo');
-        if (!video || video.videoWidth < 10) return;
-
-        isProcessingFrame = true;
-        const btn = document.getElementById('btnShutter');
-        btn.disabled = true;
-        const flash = document.getElementById('camFlash');
-        flash.style.opacity = '0.75'; setTimeout(() => { flash.style.opacity = '0'; }, 100);
+        const video = document.getElementById('camVideo'); if (!video || video.videoWidth < 10) return;
+        isProcessingFrame = true; const btn = document.getElementById('btnShutter'); btn.disabled = true;
+        const flash = document.getElementById('camFlash'); flash.style.opacity = '0.75'; setTimeout(() => { flash.style.opacity = '0'; }, 100);
 
         try {
-            const maxSide = 1280;
-            let w = video.videoWidth, h = video.videoHeight;
+            const maxSide = 1280; let w = video.videoWidth, h = video.videoHeight;
             const scale = Math.min(1, maxSide / Math.max(w, h));
             w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
             const cap = document.createElement('canvas'); cap.width = w; cap.height = h;
@@ -2048,9 +2207,7 @@
                     ? `✅ 1枚目OK！ ${f.newCount}本検知（${f.sec}秒）→ 透かしに合わせて次へ`
                     : `✅ ${f.index + 1}枚目連結OK！ +${f.newCount}本（重複${f.dupCount}除外 / 一致度${nccPct}%）`, 'ok');
                 syncGhostOverlayBounds(); drawGhostOverlay();
-            } else {
-                showCamToast(`⚠️ 連結失敗（破棄）：${res.reason}`, 'err');
-            }
+            } else showCamToast(`⚠️ 連結失敗（破棄）：${res.reason}`, 'err');
         } catch (err) {
             showCamToast('エラー: ' + err.message, 'err');
         } finally {
@@ -2058,7 +2215,6 @@
         }
     }
 
-    // 水準器（devicemotion）＋ 方位角取得（deviceorientation）
     async function requestTiltPermission(silent = false) {
         if (sensorActive) return;
         try {
@@ -2072,8 +2228,7 @@
             window.addEventListener('devicemotion', handleDeviceMotion);
             window.addEventListener('deviceorientation', handleDeviceOrientation);
             sensorActive = true;
-            const btn = document.getElementById('btnSensorPerm');
-            btn.innerText = '📐 水準器ON'; btn.style.background = '#2e7d32';
+            const btn = document.getElementById('btnSensorPerm'); btn.innerText = '📐 水準器ON'; btn.style.background = '#2e7d32';
         } catch (e) {}
     }
 
@@ -2090,31 +2245,22 @@
         if (!g || g.x === null || g.y === null || g.z === null) return;
         const angle = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (typeof window.orientation === 'number' ? window.orientation : 0);
         let sx = g.x, sy = g.y; const sz = g.z;
-        if (angle === 90) { sx = -g.y; sy = g.x; }
-        else if (angle === -90 || angle === 270) { sx = g.y; sy = -g.x; }
-        else if (angle === 180) { sx = -g.x; sy = -g.y; }
-
+        if (angle === 90) { sx = -g.y; sy = g.x; } else if (angle === -90 || angle === 270) { sx = g.y; sy = -g.x; } else if (angle === 180) { sx = -g.x; sy = -g.y; }
         const rawRoll = Math.atan2(sx, Math.max(0.5, Math.abs(sy))) * (180 / Math.PI);
         const rawPitch = Math.atan2(sz, Math.max(0.5, Math.hypot(sx, sy))) * (180 / Math.PI);
         if (!hasMotionSample) { smoothRoll = rawRoll; smoothPitch = rawPitch; hasMotionSample = true; }
         else { smoothRoll = smoothRoll * 0.78 + rawRoll * 0.22; smoothPitch = smoothPitch * 0.78 + rawPitch * 0.22; }
-
         const rollOk = Math.abs(smoothRoll) <= 3.0, pitchOk = Math.abs(smoothPitch) <= 8.0, allOk = rollOk && pitchOk;
-        const bar = document.getElementById('rollBar');
-        bar.style.transform = `rotate(${Math.max(-35, Math.min(35, -smoothRoll)).toFixed(1)}deg)`;
-        bar.classList.toggle('is-level', rollOk);
-        const bubble = document.getElementById('pitchBubble');
-        bubble.style.top = `${(50 + (Math.max(-25, Math.min(25, smoothPitch)) / 25) * 42).toFixed(1)}%`;
-        bubble.classList.toggle('is-level', pitchOk);
-        const readout = document.getElementById('levelReadout');
-        readout.classList.toggle('is-level', allOk);
+        const bar = document.getElementById('rollBar'); bar.style.transform = `rotate(${Math.max(-35, Math.min(35, -smoothRoll)).toFixed(1)}deg)`; bar.classList.toggle('is-level', rollOk);
+        const bubble = document.getElementById('pitchBubble'); bubble.style.top = `${(50 + (Math.max(-25, Math.min(25, smoothPitch)) / 25) * 42).toFixed(1)}%`; bubble.classList.toggle('is-level', pitchOk);
+        const readout = document.getElementById('levelReadout'); readout.classList.toggle('is-level', allOk);
         readout.innerText = allOk
             ? `✅ 水平・垂直OK（傾き ${smoothRoll.toFixed(1)}° / あおり ${smoothPitch.toFixed(1)}°）`
             : `📐 傾き ${smoothRoll.toFixed(1)}° / あおり ${smoothPitch.toFixed(1)}°`;
     }
 
     // ==========================================
-    // 統合ビュー描画（合成写真 / 全天星座マップ ＋ 十字マーカー ＋ 径級ラベル）
+    // 統合2Dキャンバス描画
     // ==========================================
     function refreshAllViews() {
         const hasFrames = frames.length > 0;
@@ -2137,11 +2283,7 @@
             const nccStr = idx === 0 ? '基準' : `${Math.round(Math.max(0, f.ncc) * 100)}%`;
             const rotStr = idx === 0 ? '0.0°' : `${(f.globalTf.rotRad * 180 / Math.PI).toFixed(1)}°`;
             const sclStr = idx === 0 ? '100%' : `${(f.globalTf.scale * 100).toFixed(1)}%`;
-            return `<tr>
-                <td><span class="color-chip" style="background:${color};"></span>${idx + 1}</td>
-                <td>${f.boxes.length}</td><td style="color:#2e7d32; font-weight:bold;">+${f.newCount}</td>
-                <td style="color:#c62828;">${f.dupCount}</td><td><b>${nccStr}</b></td><td>${rotStr}</td><td>${sclStr}</td>
-            </tr>`;
+            return `<tr><td><span class="color-chip" style="background:${color};"></span>${idx + 1}</td><td>${f.boxes.length}</td><td style="color:#2e7d32; font-weight:bold;">+${f.newCount}</td><td style="color:#c62828;">${f.dupCount}</td><td><b>${nccStr}</b></td><td>${rotStr}</td><td>${sclStr}</td></tr>`;
         }).join('');
 
         updateWorldBounds();
@@ -2164,30 +2306,22 @@
 
     function updateWorldBounds() {
         const corners = [];
-        frames.forEach(f => {
-            corners.push(applySim(f.globalTf, 0, 0), applySim(f.globalTf, f.w, 0), applySim(f.globalTf, 0, f.h), applySim(f.globalTf, f.w, f.h));
-        });
+        frames.forEach(f => corners.push(applySim(f.globalTf, 0, 0), applySim(f.globalTf, f.w, 0), applySim(f.globalTf, 0, f.h), applySim(f.globalTf, f.w, f.h)));
         const minX = Math.min(...corners.map(p => p.x)), maxX = Math.max(...corners.map(p => p.x));
         const minY = Math.min(...corners.map(p => p.y)), maxY = Math.max(...corners.map(p => p.y));
         const worldW = Math.max(1, maxX - minX), worldH = Math.max(1, maxY - minY);
         const pad = 20, maxOutW = 1600, maxOutH = 1200;
         const drawScale = Math.min(1, (maxOutW - pad * 2) / worldW, (maxOutH - pad * 2) / worldH);
-
         worldMeta = { minX, minY, maxX, maxY, drawScale, pad };
         mergedCanvas.width = Math.max(200, Math.round(worldW * drawScale + pad * 2));
         mergedCanvas.height = Math.max(160, Math.round(worldH * drawScale + pad * 2));
     }
 
-    function renderMergedCanvas() {
-        if (frames.length === 0) return;
-        drawWorldToContext(mctx, mergedCanvas.width, mergedCanvas.height, true, false);
-    }
+    function renderMergedCanvas() { if (frames.length > 0) drawWorldToContext(mctx, mergedCanvas.width, mergedCanvas.height, true, false); }
 
     function drawWorldToContext(targetCtx, cw, ch, drawCrosshairsFlag, forceEvidenceOverlay) {
         const { minX, minY, drawScale, pad } = worldMeta;
-        targetCtx.fillStyle = '#0d1117';
-        targetCtx.fillRect(0, 0, cw, ch);
-
+        targetCtx.fillStyle = '#0d1117'; targetCtx.fillRect(0, 0, cw, ch);
         targetCtx.save();
         targetCtx.translate(pad - minX * drawScale, pad - minY * drawScale);
         targetCtx.scale(drawScale, drawScale);
@@ -2198,39 +2332,28 @@
         if (showOverlayImg) {
             frames.forEach((f, idx) => {
                 const T = f.globalTf;
-                targetCtx.save();
-                targetCtx.globalAlpha = (idx === 0) ? 1.0 : (forceEvidenceOverlay ? 0.92 : overlayAlpha);
-                targetCtx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
-                targetCtx.drawImage(f.canvas, 0, 0);
-                targetCtx.restore();
+                targetCtx.save(); targetCtx.globalAlpha = (idx === 0) ? 1.0 : (forceEvidenceOverlay ? 0.92 : overlayAlpha);
+                targetCtx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty); targetCtx.drawImage(f.canvas, 0, 0); targetCtx.restore();
             });
-
             if (showEllipses) {
                 globalLogs.forEach(l => {
                     const isHi = (interactionMode === 'add' && l === lastAddedLog);
-                    targetCtx.beginPath();
-                    targetCtx.ellipse(l.gx, l.gy, l.grx, l.gry, l.gRot, 0, 2 * Math.PI);
+                    targetCtx.beginPath(); targetCtx.ellipse(l.gx, l.gy, l.grx, l.gry, l.gRot, 0, 2 * Math.PI);
                     targetCtx.strokeStyle = isHi ? '#00e5ff' : (l.isManual ? '#00bcd4' : '#39ff14');
-                    targetCtx.lineWidth = (isHi ? 3.5 : 2) / drawScale;
-                    targetCtx.stroke();
+                    targetCtx.lineWidth = (isHi ? 3.5 : 2) / drawScale; targetCtx.stroke();
                 });
             }
         } else {
             frames.forEach((f, idx) => {
                 const T = f.globalTf;
-                targetCtx.save();
-                targetCtx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
-                targetCtx.strokeStyle = FRAME_COLORS[idx % FRAME_COLORS.length];
-                targetCtx.globalAlpha = 0.32;
-                targetCtx.lineWidth = 2 / drawScale;
+                targetCtx.save(); targetCtx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
+                targetCtx.strokeStyle = FRAME_COLORS[idx % FRAME_COLORS.length]; targetCtx.globalAlpha = 0.32; targetCtx.lineWidth = 2 / drawScale;
                 if (idx > 0) targetCtx.setLineDash([10 / drawScale, 8 / drawScale]);
-                targetCtx.strokeRect(0, 0, f.w, f.h);
-                targetCtx.restore();
+                targetCtx.strokeRect(0, 0, f.w, f.h); targetCtx.restore();
             });
             globalLogs.forEach(l => {
                 const color = l.isManual ? '#00e5ff' : FRAME_COLORS[Math.max(0, l.frameIdx) % FRAME_COLORS.length];
-                targetCtx.beginPath();
-                targetCtx.ellipse(l.gx, l.gy, l.grx, l.gry, l.gRot, 0, 2 * Math.PI);
+                targetCtx.beginPath(); targetCtx.ellipse(l.gx, l.gy, l.grx, l.gry, l.gRot, 0, 2 * Math.PI);
                 targetCtx.fillStyle = color; targetCtx.globalAlpha = 0.42; targetCtx.fill();
                 targetCtx.globalAlpha = 0.95; targetCtx.strokeStyle = color; targetCtx.lineWidth = 2 / drawScale; targetCtx.stroke();
             });
@@ -2238,45 +2361,30 @@
         }
 
         if (isCalculated) {
-            const dense = globalLogs.length > 140;
-            const dotR = (dense ? 3.5 : 5.5) / drawScale;
-            const fs = Math.round((dense ? 12 : 16) / drawScale);
-            targetCtx.font = `bold ${fs}px Arial`;
-            targetCtx.textAlign = 'left';
-            targetCtx.textBaseline = 'middle';
+            const dense = globalLogs.length > 140, dotR = (dense ? 3.5 : 5.5) / drawScale, fs = Math.round((dense ? 12 : 16) / drawScale);
+            targetCtx.font = `bold ${fs}px Arial`; targetCtx.textAlign = 'left'; targetCtx.textBaseline = 'middle';
             globalLogs.forEach(l => {
                 if (l.diaCm === undefined) return;
-                targetCtx.beginPath();
-                targetCtx.arc(l.gx, l.gy, dotR, 0, 2 * Math.PI);
-                targetCtx.fillStyle = l.isManual ? '#00e5ff' : '#39ff14';
-                targetCtx.fill();
+                targetCtx.beginPath(); targetCtx.arc(l.gx, l.gy, dotR, 0, 2 * Math.PI);
+                targetCtx.fillStyle = l.isManual ? '#00e5ff' : '#39ff14'; targetCtx.fill();
                 targetCtx.lineWidth = 1.8 / drawScale; targetCtx.strokeStyle = '#000'; targetCtx.stroke();
-
-                targetCtx.lineWidth = 3 / drawScale; targetCtx.strokeStyle = '#000';
-                targetCtx.strokeText(`${l.diaCm}`, l.gx + dotR * 1.4, l.gy);
-                targetCtx.fillStyle = '#fff';
-                targetCtx.fillText(`${l.diaCm}`, l.gx + dotR * 1.4, l.gy);
+                targetCtx.lineWidth = 3 / drawScale; targetCtx.strokeStyle = '#000'; targetCtx.strokeText(`${l.diaCm}`, l.gx + dotR * 1.4, l.gy);
+                targetCtx.fillStyle = '#fff'; targetCtx.fillText(`${l.diaCm}`, l.gx + dotR * 1.4, l.gy);
             });
         }
         targetCtx.restore();
 
         if (drawCrosshairsFlag && polePoints.length === 2) {
-            const p0 = globalToCanvas(polePoints[0].gx, polePoints[0].gy);
-            const p1 = globalToCanvas(polePoints[1].gx, polePoints[1].gy);
+            const p0 = globalToCanvas(polePoints[0].gx, polePoints[0].gy), p1 = globalToCanvas(polePoints[1].gx, polePoints[1].gy);
             const uiScale = 1 / Math.pow(zoomScale, 0.75);
-
             targetCtx.save();
             if (interactionMode !== 'pole') targetCtx.globalAlpha = 0.28;
-
             targetCtx.beginPath(); targetCtx.moveTo(p0.x, p0.y); targetCtx.lineTo(p1.x, p1.y);
             targetCtx.strokeStyle = 'rgba(255,255,255,0.9)'; targetCtx.lineWidth = Math.max(2.5, 6 * uiScale); targetCtx.stroke();
-
             targetCtx.beginPath(); targetCtx.moveTo(p0.x, p0.y); targetCtx.lineTo(p1.x, p1.y);
-            targetCtx.strokeStyle = isCalculated ? '#00e676' : '#ffeb3b';
-            targetCtx.lineWidth = Math.max(1.5, 3 * uiScale);
+            targetCtx.strokeStyle = isCalculated ? '#00e676' : '#ffeb3b'; targetCtx.lineWidth = Math.max(1.5, 3 * uiScale);
             if (!isCalculated) targetCtx.setLineDash([8 * uiScale, 6 * uiScale]);
             targetCtx.stroke();
-
             drawCrosshairMark(targetCtx, p0.x, p0.y, draggingPoleIdx === 0, uiScale, cw, ch);
             drawCrosshairMark(targetCtx, p1.x, p1.y, draggingPoleIdx === 1, uiScale, cw, ch);
             targetCtx.restore();
@@ -2284,25 +2392,14 @@
     }
 
     function drawCrosshairMark(targetCtx, x, y, isDrag, uiScale, cw, ch) {
-        const base = Math.min(cw, ch);
-        const arm = Math.max(14, (isDrag ? Math.max(44, base * 0.06) : Math.max(32, base * 0.045)) * uiScale);
-        targetCtx.save();
-        targetCtx.setLineDash([]);
-        targetCtx.lineCap = 'round';
-
-        targetCtx.beginPath();
-        targetCtx.moveTo(x - arm, y); targetCtx.lineTo(x + arm, y);
-        targetCtx.moveTo(x, y - arm); targetCtx.lineTo(x, y + arm);
+        const base = Math.min(cw, ch), arm = Math.max(14, (isDrag ? Math.max(44, base * 0.06) : Math.max(32, base * 0.045)) * uiScale);
+        targetCtx.save(); targetCtx.setLineDash([]); targetCtx.lineCap = 'round';
+        targetCtx.beginPath(); targetCtx.moveTo(x - arm, y); targetCtx.lineTo(x + arm, y); targetCtx.moveTo(x, y - arm); targetCtx.lineTo(x, y + arm);
         targetCtx.strokeStyle = '#ffffff'; targetCtx.lineWidth = Math.max(3.5, 8 * uiScale); targetCtx.stroke();
-
-        targetCtx.beginPath();
-        targetCtx.moveTo(x - arm, y); targetCtx.lineTo(x + arm, y);
-        targetCtx.moveTo(x, y - arm); targetCtx.lineTo(x, y + arm);
+        targetCtx.beginPath(); targetCtx.moveTo(x - arm, y); targetCtx.lineTo(x + arm, y); targetCtx.moveTo(x, y - arm); targetCtx.lineTo(x, y + arm);
         targetCtx.strokeStyle = isDrag ? '#ff6d00' : '#d50000'; targetCtx.lineWidth = Math.max(1.8, 4 * uiScale); targetCtx.stroke();
-
         targetCtx.beginPath(); targetCtx.arc(x, y, Math.max(5, (isDrag ? 13 : 9) * uiScale), 0, 2 * Math.PI);
         targetCtx.strokeStyle = '#ffffff'; targetCtx.lineWidth = Math.max(1.2, 2.5 * uiScale); targetCtx.stroke();
-
         targetCtx.beginPath(); targetCtx.arc(x, y, Math.max(1.8, 3 * uiScale), 0, 2 * Math.PI);
         targetCtx.fillStyle = '#00e676'; targetCtx.fill();
         targetCtx.restore();
