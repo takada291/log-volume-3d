@@ -1,5 +1,5 @@
 // 丸太材積（log-volume-3d）専用 Service Worker（実質PWA・完全オフライン対応）
-const CACHE_NAME = 'log-volume-3d-v0.5-step3';
+const CACHE_NAME = 'log-volume-3d-v0.6-map-list';
 const MODEL_CACHE_NAME = 'log-volume-3d-yolox-v47';
 const WASM_CACHE_NAME = 'log-volume-3d-ort-webgpu-v1.31.1-asyncify';
 
@@ -45,6 +45,7 @@ self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return;
 
     const url = new URL(event.request.url);
+    // 地理院タイルやGA4など外部ドメインはスルー（オフライン時でも本体に影響させない）
     if (url.origin !== self.location.origin) return;
 
     if (
