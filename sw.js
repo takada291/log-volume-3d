@@ -1,5 +1,5 @@
 // 丸太材積（log-volume-3d）専用 Service Worker（実質PWA・完全オフライン対応）
-const CACHE_NAME = 'log-volume-3d-v0.2-proto';
+const CACHE_NAME = 'log-volume-3d-v0.3-step1';
 const MODEL_CACHE_NAME = 'log-volume-3d-yolox-v47';
 const WASM_CACHE_NAME = 'log-volume-3d-ort-webgpu-v1.31.1-asyncify';
 
@@ -29,7 +29,6 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((keys) => {
             return Promise.all(
                 keys
-                    // 同一ドメイン上の他アプリ（AI検知・層積検尺・丸太本数等）のキャッシュを保護
                     .filter((key) =>
                         key !== CACHE_NAME &&
                         key !== MODEL_CACHE_NAME &&
@@ -48,7 +47,6 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return;
 
-    // 分割大容量ファイルはHTML側の専用キャッシュ制御へ任せる
     if (
         url.pathname.includes('yolox_s_log.onnx.part') ||
         url.pathname.includes('ort-wasm-simd-threaded.asyncify.wasm.part')
