@@ -1,5 +1,5 @@
 // 丸太材積（log-volume-3d）専用 Service Worker（実質PWA・完全オフライン対応）
-const CACHE_NAME = 'log-volume-3d-v0.1-proto';
+const CACHE_NAME = 'log-volume-3d-v0.2-proto';
 const MODEL_CACHE_NAME = 'log-volume-3d-yolox-v47';
 const WASM_CACHE_NAME = 'log-volume-3d-ort-webgpu-v1.31.1-asyncify';
 
