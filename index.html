@@ -209,7 +209,7 @@
 <!-- 1. 撮影・読込カード -->
 <div class="card">
     <div class="header">
-        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.6 3D＆2Dマップ</span></h2>
+        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.6.1 3D＆2Dマップ</span></h2>
         <div class="header-right">
             <span class="badge" id="backendBadge">⚡ WebGPU対応 ⇄</span>
             <button type="button" class="settings-btn" onclick="openSettings()">⚙️ 設定</button>
@@ -556,11 +556,12 @@
     const MATCH_TOLERANCE = 0.65;
     const GHOST_RATIO = 0.35;
 
+    // 3D側面は樹皮に近い自然な茶色系（材質ごとに微妙な樹皮トーン差）、台帳・凡例バッジは材質カラー(hex)で判別
     const QUALITY_COLORS = {
-        'A':    { rgb: [67, 160, 71],  hex: '#2e7d32', label: 'A材（良質）' },
-        'B':    { rgb: [249, 168, 37], hex: '#f9a825', label: 'B材（並）' },
-        'C':    { rgb: [230, 74, 25],  hex: '#e64a19', label: 'C材（低質）' },
-        '不明': { rgb: [141, 110, 99], hex: '#6d4c41', label: '材質不明' }
+        'A':    { rgb: [138, 86, 54],  hex: '#2e7d32', label: 'A材（良質）' },
+        'B':    { rgb: [122, 84, 58],  hex: '#f9a825', label: 'B材（並）' },
+        'C':    { rgb: [98, 76, 60],   hex: '#e64a19', label: 'C材（低質）' },
+        '不明': { rgb: [115, 81, 57],  hex: '#6d4c41', label: '材質不明' }
     };
 
     const FRAME_COLORS = [
@@ -628,9 +629,9 @@
     let capturedGeo = { lat: null, lon: null, headingDeg: 0 };
     let previewDataUrl = null;
 
-    // 3Dビューワー状態
+    // 3Dビューワー状態（v3dPitch > 0 で斜め上・真上から見下ろす俯瞰視点）
     let v3dYaw = -0.58;
-    let v3dPitch = 0.34;
+    let v3dPitch = 0.38;
     let v3dZoom = 1.0;
     let v3dDragId = null;
     let v3dLastX = 0;
@@ -714,7 +715,7 @@
     async function toggleBackendPreference() {
         const isWasm = (activeBackend === 'wasm') || (!activeBackend && forceWasmFallback);
         const nextMode = isWasm ? 'webgpu' : 'wasm';
-        const reasonNote = webgpuErrorReason ? `\\n（状態: ${webgpuErrorReason}）` : '';
+        const reasonNote = webgpuErrorReason ? `\n（状態: ${webgpuErrorReason}）` : '';
         if (!confirm(nextMode === 'wasm'
             ? `推論モードを「🐢 WASM（安定）」へ切り替えますか？${reasonNote}`
             : `推論モードを「⚡ WebGPU（高速）」へ切り替えますか？${reasonNote}`)) return;
@@ -1378,7 +1379,7 @@
 
     function resetAllFrames() {
         if (frames.length === 0 || isProcessingFrame) return;
-        if (!confirm(`編集中の撮影データ ${frames.length}枚（${globalLogs.length}本）をリセットしますか？\\n※下の一覧表に登録済みの3D JSONデータは残ります。`)) return;
+        if (!confirm(`編集中の撮影データ ${frames.length}枚（${globalLogs.length}本）をリセットしますか？\n※下の一覧表に登録済みの3D JSONデータは残ります。`)) return;
         frames = []; globalLogs = []; polePoints = []; editHistory = []; lastAddedLog = null;
         manualAddSizeGlobal = null; isCalculated = false; pxPerMeterGlobal = 0; liveSessionRecordUid = null;
         resetZoom(); refreshEditViews(); drawGhostOverlay(); renderActiveRecordView(false);
@@ -1428,7 +1429,7 @@
                 const res = await addFrameCanvas(c);
                 if (res.ok) okCnt++; else failMsgs.push(`${fileList[i].name}: ${res.reason}`);
             }
-            if (failMsgs.length > 0) alert(`一部連結失敗:\\n` + failMsgs.join('\\n'));
+            if (failMsgs.length > 0) alert(`一部連結失敗:\n` + failMsgs.join('\n'));
             const modeLabel = (activeBackend === 'webgpu') ? 'WebGPU' : 'WASM';
             statusText.innerText = `✅ ${okCnt}枚連結完了（${modeLabel}・全 ${frames.length}枚 / ${globalLogs.length}本）。ポール両端に「＋」を合わせてください`;
             statusText.style.color = '#2e7d32';
@@ -1661,7 +1662,7 @@
 
         return {
             app: '丸太材積 (log-volume-3d)',
-            version: '0.6',
+            version: '0.6.1',
             timestamp: new Date().toISOString(),
             frames_linked: frames.length,
             location: loc,
@@ -1803,11 +1804,11 @@
 
         return {
             uid: `json_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            label: filename.replace(/\\.json$/i, ''),
+            label: filename.replace(/\.json$/i, ''),
             source: 'file',
             data: {
                 app: raw.app || '丸太材積 (log-volume-3d)',
-                version: raw.version || '0.6',
+                version: raw.version || '0.6.1',
                 timestamp: raw.timestamp || new Date().toISOString(),
                 frames_linked: raw.frames_linked || 1,
                 location: {
@@ -1845,7 +1846,7 @@
                 errs.push(`${f.name}: ${err.message}`);
             }
         }
-        if (errs.length > 0) alert('一部JSONの読込に失敗しました:\\n' + errs.join('\\n'));
+        if (errs.length > 0) alert('一部JSONの読込に失敗しました:\n' + errs.join('\n'));
         if (okCnt > 0) {
             activeRecordUid = firstNewUid;
             saveRecordsToStorage();
@@ -1976,7 +1977,7 @@
     }
 
     // ==========================================
-    // 🧊 3D楕円椪積ビューワー（Pure Canvas 2D・オフライン完全対応）
+    // 🧊 3D楕円椪積ビューワー（真上・斜め上俯瞰修正 ＋ 樹皮ブラウン仕上げ）
     // ==========================================
     function init3DViewerEvents() {
         canvas3d.addEventListener('pointerdown', (e) => {
@@ -1989,7 +1990,8 @@
             const dx = e.clientX - v3dLastX, dy = e.clientY - v3dLastY;
             v3dLastX = e.clientX; v3dLastY = e.clientY;
             v3dYaw += dx * 0.011;
-            v3dPitch = Math.max(-0.15, Math.min(1.48, v3dPitch + dy * 0.010));
+            // 下ドラッグで上からの俯瞰角度を増やす（水平〜真上まで）
+            v3dPitch = Math.max(-0.08, Math.min(1.52, v3dPitch + dy * 0.010));
             render3DViewer();
         });
         const endDrag = (e) => { if (e.pointerId === v3dDragId) v3dDragId = null; };
@@ -1998,10 +2000,10 @@
     }
 
     function set3DPreset(preset) {
-        if (preset === 'iso')   { v3dYaw = -0.58; v3dPitch = 0.34; v3dZoom = 1.0; }
-        if (preset === 'front') { v3dYaw = 0.0;   v3dPitch = 0.08; v3dZoom = 1.05; }
-        if (preset === 'side')  { v3dYaw = -1.52; v3dPitch = 0.14; v3dZoom = 1.0; }
-        if (preset === 'top')   { v3dYaw = 0.0;   v3dPitch = 1.46; v3dZoom = 1.0; }
+        if (preset === 'iso')   { v3dYaw = -0.58; v3dPitch = 0.38; v3dZoom = 1.0; }
+        if (preset === 'front') { v3dYaw = 0.0;   v3dPitch = 0.06; v3dZoom = 1.05; }
+        if (preset === 'side')  { v3dYaw = -1.52; v3dPitch = 0.16; v3dZoom = 1.0; }
+        if (preset === 'top')   { v3dYaw = 0.0;   v3dPitch = 1.48; v3dZoom = 1.0; }
         render3DViewer();
     }
 
@@ -2033,17 +2035,21 @@
         const cosY = Math.cos(v3dYaw), sinY = Math.sin(v3dYaw);
         const cosP = Math.cos(v3dPitch), sinP = Math.sin(v3dPitch);
 
+        // +pitch でカメラが上空へ回り込み、斜め上・真上から見下ろす座標変換
         const project = (wx, wy, wz) => {
             const x = wx - cx0, y = wy - cy0, z = wz - cz0;
-            const x1 = x * cosY - z * sinY, z1 = x * sinY + z * cosY;
-            const y2 = y * cosP - z1 * sinP, z2 = y * sinP + z1 * cosP;
+            const x1 = x * cosY - z * sinY;
+            const z1 = x * sinY + z * cosY;
+            const y2 = y * cosP + z1 * sinP;
+            const z2 = -y * sinP + z1 * cosP;
             const depth = camDist + z2;
             const s = focal / Math.max(0.4, depth);
             return { sx: cssW * 0.5 + x1 * s, sy: cssH * 0.54 - y2 * s, depth };
         };
 
+        // 1m 地面グリッド（上から見下ろす際に丸太の下敷きになるよう先に描画）
         const gPad = 1.5;
-        ctx3d.strokeStyle = 'rgba(148, 163, 184, 0.22)'; ctx3d.lineWidth = 1;
+        ctx3d.strokeStyle = 'rgba(148, 163, 184, 0.24)'; ctx3d.lineWidth = 1;
         ctx3d.beginPath();
         for (let gx = Math.floor(-gPad); gx <= Math.ceil(W + gPad); gx++) {
             const a = project(gx, 0, Math.floor(-gPad)), b = project(gx, 0, Math.ceil(L + gPad));
@@ -2062,6 +2068,8 @@
 
         for (let i = 0; i < d3.logs.length; i++) {
             const l = d3.logs[i], cosR = Math.cos(l.rot_rad || 0), sinR = Math.sin(l.rot_rad || 0);
+            // 丸太1本ごとに微妙な樹皮色の個体差（±9%）を付けて立体感と境界の見やすさを向上
+            const barkTone = 0.91 + (((i * 37) % 19) / 18) * 0.18;
             const frontPts = [], backPts = [];
             for (let k = 0; k < segs; k++) {
                 const th = (k / segs) * Math.PI * 2;
@@ -2073,17 +2081,18 @@
             }
             for (let k = 0; k < segs; k++) {
                 const kn = (k + 1) % segs, thMid = ((k + 0.5) / segs) * Math.PI * 2;
-                const light = Math.max(0.42, Math.min(1.12, 0.72 + Math.sin(thMid) * 0.34 - Math.cos(thMid) * 0.14));
+                // 上面を明るく・下面を暗くして丸太の丸みと樹皮感を演出
+                const light = Math.max(0.46, Math.min(1.22, (0.80 + Math.sin(thMid) * 0.36 - Math.cos(thMid) * 0.12) * barkTone));
                 const p0 = frontPts[k], p1 = frontPts[kn], p2 = backPts[kn], p3 = backPts[k];
                 faces.push({
                     depth: (p0.depth + p1.depth + p2.depth + p3.depth) * 0.25,
                     pts: [p0, p1, p2, p3],
                     fill: `rgb(${Math.min(255, Math.round(br * light))},${Math.min(255, Math.round(bg * light))},${Math.min(255, Math.round(bb * light))})`,
-                    stroke: 'rgba(0,0,0,0.22)'
+                    stroke: 'rgba(38, 22, 12, 0.34)'
                 });
             }
-            faces.push({ depth: frontPts.reduce((s, p) => s + p.depth, 0) / segs - 0.01, pts: frontPts, fill: '#e6c28c', stroke: '#5d4037' });
-            faces.push({ depth: backPts.reduce((s, p) => s + p.depth, 0) / segs - 0.01, pts: backPts, fill: '#d7ae73', stroke: '#5d4037' });
+            faces.push({ depth: frontPts.reduce((s, p) => s + p.depth, 0) / segs - 0.01, pts: frontPts, fill: '#ebd09e', stroke: '#5d4037' });
+            faces.push({ depth: backPts.reduce((s, p) => s + p.depth, 0) / segs - 0.01, pts: backPts, fill: '#d6b47e', stroke: '#5d4037' });
         }
 
         faces.sort((a, b) => b.depth - a.depth);
@@ -2095,8 +2104,10 @@
             ctx3d.closePath(); ctx3d.fillStyle = f.fill; ctx3d.fill(); ctx3d.strokeStyle = f.stroke; ctx3d.stroke();
         }
 
-        ctx3d.fillStyle = 'rgba(15, 23, 42, 0.75)'; ctx3d.fillRect(8, 8, 162, 24);
-        ctx3d.fillStyle = `rgb(${br},${bg},${bb})`; ctx3d.fillRect(14, 14, 12, 12);
+        // 左上ラベル：材質カラーチップ(hex)でA/B/C材質を判別しやすく表示
+        ctx3d.fillStyle = 'rgba(15, 23, 42, 0.78)'; ctx3d.fillRect(8, 8, 168, 24);
+        ctx3d.fillStyle = qPal.hex; ctx3d.fillRect(14, 14, 12, 12);
+        ctx3d.strokeStyle = '#ffffff'; ctx3d.lineWidth = 1; ctx3d.strokeRect(14, 14, 12, 12);
         ctx3d.fillStyle = '#f8fafc'; ctx3d.font = 'bold 11px sans-serif';
         ctx3d.fillText(`${d3.spec.tree} / ${qPal.label}`, 32, 24);
 
@@ -2540,9 +2551,9 @@
         const rec = getActiveRecord();
         if (!rec || !rec.data.logs.length) return alert('選択中のデータがありません');
         const sp = rec.data.spec;
-        let csv = '\\ufeffNo,樹種,材質,材長(m),末口直径(cm),材積(m3),実測短径(cm),実測長径(cm),備考\\n';
+        let csv = '\ufeffNo,樹種,材質,材長(m),末口直径(cm),材積(m3),実測短径(cm),実測長径(cm),備考\n';
         rec.data.logs.forEach((l, idx) => {
-            csv += `${idx + 1},${sp.tree},${sp.quality},${sp.length_m},${l.diameter_cm},${l.volume_m3.toFixed(3)},${l.raw_short_cm ?? ''},${l.raw_long_cm ?? ''},${l.manual ? '手動追加' : 'AI検知'}\\n`;
+            csv += `${idx + 1},${sp.tree},${sp.quality},${sp.length_m},${l.diameter_cm},${l.volume_m3.toFixed(3)},${l.raw_short_cm ?? ''},${l.raw_long_cm ?? ''},${l.manual ? '手動追加' : 'AI検知'}\n`;
         });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
@@ -2562,10 +2573,10 @@
 
     function exportAllSummaryCsv() {
         if (pileRecords.length === 0) return alert('一覧にデータがありません');
-        let csv = '\\ufeffNo,名称,日時,樹種,材質,材長(m),本数,合計材積(m3),幅(m),高(m),緯度,経度,方位\\n';
+        let csv = '\ufeffNo,名称,日時,樹種,材質,材長(m),本数,合計材積(m3),幅(m),高(m),緯度,経度,方位\n';
         pileRecords.forEach((rec, idx) => {
             const d = rec.data, sp = d.spec, sm = d.summary, loc = d.location || {};
-            csv += `${idx + 1},"${rec.label.replace(/"/g, '""')}",${d.timestamp || ''},${sp.tree},${sp.quality},${sp.length_m},${sm.count},${sm.total_volume_m3.toFixed(3)},${sm.pile_width_m},${sm.pile_height_m},${loc.lat ?? ''},${loc.lon ?? ''},${loc.heading_deg ?? ''}\\n`;
+            csv += `${idx + 1},"${rec.label.replace(/"/g, '""')}",${d.timestamp || ''},${sp.tree},${sp.quality},${sp.length_m},${sm.count},${sm.total_volume_m3.toFixed(3)},${sm.pile_width_m},${sm.pile_height_m},${loc.lat ?? ''},${loc.lon ?? ''},${loc.heading_deg ?? ''}\n`;
         });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
