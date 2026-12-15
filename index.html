@@ -28,7 +28,7 @@
         .card { background: white; padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 14px; }
         .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #8b4513; padding-bottom: 6px; margin-bottom: 10px; gap: 6px; }
         .header-right { display: flex; align-items: center; gap: 6px; }
-        h2 { margin: 0; font-size: 1.06em; color: #5d4037; }
+        h2 { margin: 0; font-size: 1.04em; color: #5d4037; }
         h3 { margin: 0 0 8px 0; font-size: 0.96em; color: #5d4037; }
 
         .badge { font-size: 0.72em; background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; padding: 3px 8px; border-radius: 99px; font-weight: bold; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
@@ -184,7 +184,7 @@
 <!-- 1. 撮影・連結カード -->
 <div class="card">
     <div class="header">
-        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.4 ポール検尺</span></h2>
+        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.4.1 ポール検尺</span></h2>
         <div class="header-right">
             <span class="badge" id="backendBadge">⚡ WebGPU対応 ⇄</span>
             <button type="button" class="settings-btn" onclick="openSettings()">⚙️ 設定</button>
@@ -433,7 +433,7 @@
 
 <script>
     // ==========================================
-    // YOLOX-S ONNX 推論設定（WebGPU優先 + WASM自動退避 / 15%多め固定）
+    // YOLOX-S ONNX 推論設定（WebGPU優先 + WASM自動退避 / 15%多め固定 / 無歪み自動分割）
     // ==========================================
     const ONNX_MODEL_PARTS = ['./yolox_s_log.onnx.part1', './yolox_s_log.onnx.part2'];
     const WASM_PARTS = [
@@ -451,6 +451,7 @@
     const MODEL_INPUT_SIZE = 640;
     const CONF_THRESHOLD = 0.15;
     const IOU_THRESHOLD = 0.50;
+    const TILE_MERGE_IOU = 0.45;
     const MAX_OBJECTS = 2000;
     const MATCH_TOLERANCE = 0.65;
     const GHOST_RATIO = 0.35;
@@ -476,7 +477,7 @@
 
     // 連結フレーム＆統合丸太（グローバル座標）
     let frames = [];
-    let globalLogs = []; // { id, frameIdx, gx, gy, grx, gry, gr, gRot, score, isManual, diaCm, rawShortCm, rawLongCm, volM3 }
+    let globalLogs = [];
     let moveDirection = 'LR';
     let mergedViewMode = 'overlay';
     let overlayAlpha = 0.88;
@@ -487,14 +488,14 @@
 
     // 編集・ポール2点合わせ・検尺状態
     let interactionMode = 'pole'; // 'pole' | 'eraser' | 'add'
-    let polePoints = [];          // [{ gx, gy }, { gx, gy }]（グローバル座標）
+    let polePoints = [];
     let isCalculated = false;
     let pxPerMeterGlobal = 0;
     let currentQuality = '不明';
     let currentSettings = { customTrees: [] };
-    let editHistory = [];         // { type: 'erase', logs: [...] } | { type: 'add', log }
+    let editHistory = [];
     let lastAddedLog = null;
-    let manualAddSizeGlobal = null; // { rx, ry }
+    let manualAddSizeGlobal = null;
 
     // ポインタ・ズーム状態
     let activePointerId = null;
@@ -713,7 +714,7 @@
     }
 
     // ==========================================
-    // ONNX 推論エンジン（WebGPU優先 + WASM自動退避）
+    // ONNX 推論エンジン（WebGPU優先 + WASM自動退避 + 無歪み自動分割）
     // ==========================================
     async function fetchPartWithCache(url, cacheName) {
         if ('caches' in window) {
@@ -802,6 +803,22 @@
         return inter / ((a.x2 - a.x1) * (a.y2 - a.y1) + (b.x2 - b.x1) * (b.y2 - b.y1) - inter + 1e-6);
     }
 
+    function applyNmsBoxes(boxes, iouTh, maxKeep) {
+        boxes.sort((a, b) => b.score - a.score);
+        const kept = [];
+        for (let i = 0; i < boxes.length; i++) {
+            let sup = false;
+            for (let j = 0; j < kept.length; j++) {
+                if (calcIoU(boxes[i], kept[j]) > iouTh) { sup = true; break; }
+            }
+            if (!sup) {
+                kept.push(boxes[i]);
+                if (kept.length >= maxKeep) break;
+            }
+        }
+        return kept;
+    }
+
     function postprocessYoloxOutput(data, dims, imgW, imgH, confThreshold) {
         const numAnchors = dims[1], numProps = dims[2], numClasses = numProps - 5;
         const scaleX = imgW / MODEL_INPUT_SIZE, scaleY = imgH / MODEL_INPUT_SIZE;
@@ -821,14 +838,7 @@
                 boxes.push({ x1, y1, x2, y2, score, cx: (x1 + x2) / 2, cy: (y1 + y2) / 2, rx: (x2 - x1) / 2, ry: (y2 - y1) / 2, r: ((x2 - x1) + (y2 - y1)) / 4 });
             }
         }
-        boxes.sort((a, b) => b.score - a.score);
-        const kept = [];
-        for (let i = 0; i < boxes.length; i++) {
-            let sup = false;
-            for (let j = 0; j < kept.length; j++) { if (calcIoU(boxes[i], kept[j]) > IOU_THRESHOLD) { sup = true; break; } }
-            if (!sup) { kept.push(boxes[i]); if (kept.length >= MAX_OBJECTS) break; }
-        }
-        return kept;
+        return applyNmsBoxes(boxes, IOU_THRESHOLD, MAX_OBJECTS);
     }
 
     function inspectYoloxOutputHealth(data, dims) {
@@ -888,6 +898,76 @@
         } finally {
             disposeOrtResources(inputTensor, results);
         }
+    }
+
+    // 縦長（9:16等）や極端な横長のフレームを正方形に近いタイルへ自動分割して無歪み推論
+    function buildAxisTiles(longLen, shortLen) {
+        const tileLen = Math.min(longLen, Math.max(320, Math.round(shortLen * 1.15)));
+        if (tileLen >= longLen) return [{ start: 0, len: longLen, keepMin: 0, keepMax: longLen + 1 }];
+        const stride = Math.max(100, Math.round(tileLen * 0.75));
+        const starts = [];
+        let pos = 0;
+        while (pos + tileLen < longLen) { starts.push(pos); pos += stride; }
+        const lastStart = Math.max(0, longLen - tileLen);
+        if (starts.length === 0 || starts[starts.length - 1] !== lastStart) starts.push(lastStart);
+
+        return starts.map((st, idx) => ({
+            start: st,
+            len: tileLen,
+            keepMin: idx === 0 ? 0 : Math.round((st + (starts[idx - 1] + tileLen)) / 2),
+            keepMax: idx === starts.length - 1 ? longLen + 1 : Math.round((starts[idx + 1] + (st + tileLen)) / 2)
+        }));
+    }
+
+    async function runInferenceNoDistort(srcCanvas) {
+        const w = srcCanvas.width, h = srcCanvas.height;
+        const ratio = Math.max(w / h, h / w);
+        // 4:3（1.33）付近ならそのまま1回推論
+        if (ratio <= 1.35) {
+            return await runInferenceOnCanvas(srcCanvas);
+        }
+
+        const isPortrait = h > w;
+        const tiles = buildAxisTiles(isPortrait ? h : w, isPortrait ? w : h);
+        if (tiles.length === 1) {
+            return await runInferenceOnCanvas(srcCanvas);
+        }
+
+        const tileCanvas = document.createElement('canvas');
+        const tctx = tileCanvas.getContext('2d');
+        const accepted = [];
+
+        for (let i = 0; i < tiles.length; i++) {
+            const t = tiles[i];
+            const tw = isPortrait ? w : t.len;
+            const th = isPortrait ? t.len : h;
+            const sx = isPortrait ? 0 : t.start;
+            const sy = isPortrait ? t.start : 0;
+
+            tileCanvas.width = tw;
+            tileCanvas.height = th;
+            tctx.clearRect(0, 0, tw, th);
+            tctx.drawImage(srcCanvas, sx, sy, tw, th, 0, 0, tw, th);
+
+            const dets = await runInferenceOnCanvas(tileCanvas);
+            for (let j = 0; j < dets.length; j++) {
+                const d = dets[j];
+                const gcx = d.cx + sx;
+                const gcy = d.cy + sy;
+                const axisCenter = isPortrait ? gcy : gcx;
+                // 重複領域の中央境界で切り分け、タイル端で途切れた丸太の混入を防ぐ
+                if (axisCenter >= t.keepMin && axisCenter < t.keepMax) {
+                    accepted.push({
+                        x1: d.x1 + sx, y1: d.y1 + sy,
+                        x2: d.x2 + sx, y2: d.y2 + sy,
+                        score: d.score,
+                        cx: gcx, cy: gcy,
+                        rx: d.rx, ry: d.ry, r: d.r
+                    });
+                }
+            }
+        }
+        return applyNmsBoxes(accepted, TILE_MERGE_IOU, MAX_OBJECTS);
     }
 
     // ==========================================
@@ -1114,7 +1194,7 @@
 
     async function addFrameCanvas(frameCanvas) {
         const t0 = performance.now();
-        const boxes = await runInferenceOnCanvas(frameCanvas);
+        const boxes = await runInferenceNoDistort(frameCanvas);
         const sec = ((performance.now() - t0) / 1000).toFixed(2);
         const thumb = buildGrayThumb(frameCanvas, 180);
 
@@ -1134,7 +1214,6 @@
                     gRot: 0, score: b.score, isManual: false
                 });
             });
-            // ポールの初期位置を1枚目の中央下に横配置
             polePoints = [
                 { gx: f0.w * 0.30, gy: f0.h * 0.78 },
                 { gx: f0.w * 0.70, gy: f0.h * 0.78 }
@@ -1533,7 +1612,6 @@
             return;
         }
 
-        // ポール2点ドラッグ判定（キャンバスピクセル距離で判定）
         if (polePoints.length !== 2) return;
         const p0c = globalToCanvas(polePoints[0].gx, polePoints[0].gy);
         const p1c = globalToCanvas(polePoints[1].gx, polePoints[1].gy);
@@ -1678,7 +1756,6 @@
         document.getElementById('outMetaSummary').innerText =
             `${tree} ／ 材質:${currentQuality} ／ 材長:${lenM}m ／ ポール:${poleM}m ／ ${useRound2cm ? '2cm括約' : '1cm丸め'}`;
 
-        // 径級別集計表
         const sortedGrades = Array.from(gradeMap.entries()).sort((a, b) => a[0] - b[0]);
         document.getElementById('gradeTableBody').innerHTML = sortedGrades.map(([dia, st]) => {
             const pct = totalVol > 0 ? ((st.vol / totalVol) * 100).toFixed(1) : '0.0';
@@ -1723,7 +1800,6 @@
         off.height = mergedCanvas.height;
         const octx = off.getContext('2d');
 
-        // 十字マーカーを除いたクリーンな合成画像＋径級ドットを描画
         drawWorldToContext(octx, off.width, off.height, false, true);
 
         const timeStr = new Date().toLocaleString('ja-JP');
@@ -1798,7 +1874,6 @@
         const lenM = parseFloat(document.getElementById('logLength').value) || 4.0;
         const poleM = parseFloat(document.getElementById('poleLength').value) || 2.0;
 
-        // 3Dモデル用：椪積の左端を X=0m、最下端を Y=0m（上向きプラス）のメートル座標へ正規化
         const minGx = Math.min(...globalLogs.map(l => l.gx - l.grx));
         const maxGx = Math.max(...globalLogs.map(l => l.gx + l.grx));
         const minGy = Math.min(...globalLogs.map(l => l.gy - l.gry));
@@ -1807,21 +1882,11 @@
         const totalVol = globalLogs.reduce((s, l) => s + (l.volM3 || 0), 0);
         const payload = {
             app: '丸太材積 (log-volume-3d)',
-            version: '0.4',
+            version: '0.4.1',
             timestamp: new Date().toISOString(),
             frames_linked: frames.length,
-            location: {
-                lat: capturedGeo.lat,
-                lon: capturedGeo.lon,
-                heading_deg: capturedGeo.headingDeg
-            },
-            spec: {
-                tree,
-                quality: currentQuality,
-                length_m: lenM,
-                pole_m: poleM,
-                round2cm: document.getElementById('round2cmCheck').checked
-            },
+            location: { lat: capturedGeo.lat, lon: capturedGeo.lon, heading_deg: capturedGeo.headingDeg },
+            spec: { tree, quality: currentQuality, length_m: lenM, pole_m: poleM, round2cm: document.getElementById('round2cmCheck').checked },
             summary: {
                 count: globalLogs.length,
                 total_volume_m3: Number(totalVol.toFixed(3)),
@@ -1850,7 +1915,7 @@
     }
 
     // ==========================================
-    // フルスクリーン連続撮影カメラ ＋ 水準器 ＋ 前回端ゴースト
+    // フルスクリーン連続撮影カメラ（4:3優先）＋ 水準器 ＋ 前回端ゴースト
     // ==========================================
     async function openContinuousCamera() {
         document.getElementById('cameraModal').style.display = 'flex';
@@ -1862,7 +1927,12 @@
         try {
             if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
             mediaStream = await navigator.mediaDevices.getUserMedia({
-                video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+                video: {
+                    facingMode: { ideal: 'environment' },
+                    aspectRatio: { ideal: 4 / 3 },
+                    width: { ideal: 1600 },
+                    height: { ideal: 1200 }
+                },
                 audio: false
             });
             const video = document.getElementById('camVideo');
@@ -2146,7 +2216,6 @@
                 });
             }
         } else {
-            // 🌌 全天の星座マップ
             frames.forEach((f, idx) => {
                 const T = f.globalTf;
                 targetCtx.save();
@@ -2168,7 +2237,6 @@
             targetCtx.globalAlpha = 1.0;
         }
 
-        // 計算確定済みなら、各丸太の中心に径級ドット＋数値を描画
         if (isCalculated) {
             const dense = globalLogs.length > 140;
             const dotR = (dense ? 3.5 : 5.5) / drawScale;
@@ -2192,7 +2260,6 @@
         }
         targetCtx.restore();
 
-        // 2つの十字マーカー（キャンバス座標系で一定サイズ描画・証拠画像時は非描画）
         if (drawCrosshairsFlag && polePoints.length === 2) {
             const p0 = globalToCanvas(polePoints[0].gx, polePoints[0].gy);
             const p1 = globalToCanvas(polePoints[1].gx, polePoints[1].gy);
