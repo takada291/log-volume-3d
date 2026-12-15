@@ -35,193 +35,284 @@
         .badge.wasm-on { background: #e8f5e9; color: #2e7d32; border-color: #a5d6a7; }
 
         .hint { font-size: 0.82em; color: #5d4037; background: #fff8e1; border: 1px solid #ffe082; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.45; }
-        #statusText { font-weight: bold; font-size: 0.9em; color: #1565c0; text-align: center; margin: 8px 0; line-height: 1.4; }
+        #statusText { font-weight: bold; font-size: 0.9em; color: #1565c0; text-align: center; margin: 8px 0 4px; line-height: 1.4; }
 
         .btn { display: block; width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.98rem; color: white; cursor: pointer; text-align: center; box-sizing: border-box; touch-action: manipulation; }
         .btn-blue { background: #1565c0; }
         .btn-cyan { background: #0288d1; }
         .btn-green { background: #2e7d32; }
+        .btn-orange { background: #e65100; }
+        .btn-gray { background: #757575; }
+        .btn-red { background: #c62828; }
         .btn:disabled { background: #bdbdbd !important; cursor: not-allowed; }
 
-        .slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-        .slot-box { border: 2px dashed #bcaaa4; border-radius: 10px; padding: 8px; background: #fafafa; text-align: center; }
-        .slot-box.ready { border-style: solid; border-color: #4caf50; background: #f1f8e9; }
-        .slot-title { font-weight: bold; font-size: 0.88em; color: #5d4037; margin-bottom: 6px; }
-        .slot-btns { display: flex; gap: 5px; margin-bottom: 6px; }
-        .slot-btn { flex: 1; padding: 8px 4px; border-radius: 6px; font-size: 0.82em; font-weight: bold; color: #fff; cursor: pointer; display: block; text-align: center; }
-        .slot-meta { font-size: 0.78em; color: #555; min-height: 1.3em; }
+        .action-row { display: flex; gap: 8px; margin-bottom: 8px; }
+        .action-row > * { flex: 1; margin-bottom: 0; }
 
-        .canvas-wrap { width: 100%; background: #111; border-radius: 8px; overflow: hidden; margin-top: 6px; border: 1px solid #ccc; }
-        canvas { display: block; width: 100%; height: auto; }
+        .dir-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #efebe9; border: 1px solid #d7ccc8; border-radius: 8px; padding: 7px 10px; margin-bottom: 10px; font-size: 0.84em; font-weight: bold; color: #5d4037; }
+        .dir-btns { display: flex; gap: 4px; }
+        .dir-btn { padding: 5px 10px; border: 1.5px solid #a1887f; border-radius: 6px; background: #fff; color: #5d4037; font-weight: bold; font-size: 0.86em; cursor: pointer; touch-action: manipulation; }
+        .dir-btn.active { background: #5d4037; color: #fff; border-color: #5d4037; }
 
         .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
         .metric { background: #f5f5f5; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px; text-align: center; }
         .metric.highlight { background: #e8f5e9; border: 2px solid #4caf50; grid-column: 1 / -1; }
         .metric-label { font-size: 0.75em; color: #666; }
-        .metric-val { font-size: 1.35em; font-weight: bold; color: #333; margin-top: 2px; }
-        .metric.highlight .metric-val { font-size: 1.65em; color: #1b5e20; }
-
-        .param-table { width: 100%; border-collapse: collapse; font-size: 0.78em; margin-bottom: 10px; }
-        .param-table th, .param-table td { border: 1px solid #e0d6cf; padding: 5px 3px; text-align: center; }
-        .param-table th { background: #efebe9; color: #5d4037; }
+        .metric-val { font-size: 1.3em; font-weight: bold; color: #333; margin-top: 2px; }
+        .metric.highlight .metric-val { font-size: 1.75em; color: #1b5e20; }
 
         .mode-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
         .tab-btn { flex: 1; padding: 9px 4px; border: 2px solid #bcaaa4; border-radius: 8px; background: #fff; color: #5d4037; font-weight: bold; font-size: 0.84em; cursor: pointer; touch-action: manipulation; }
         .tab-btn.active { background: #5d4037; color: #fff; border-color: #5d4037; }
 
-        .overlay-slider-box { display: none; align-items: center; gap: 8px; background: #fff3e0; border: 1px solid #ffcc80; border-radius: 8px; padding: 7px 10px; margin-bottom: 8px; font-size: 0.82em; font-weight: bold; color: #e65100; }
-        .overlay-slider-box input[type="range"] { flex: 1; accent-color: #e65100; }
+        .slider-box { display: flex; align-items: center; gap: 8px; background: #fff3e0; border: 1px solid #ffcc80; border-radius: 8px; padding: 6px 10px; margin-bottom: 8px; font-size: 0.8em; font-weight: bold; color: #e65100; }
+        .slider-box input[type="range"] { flex: 1; accent-color: #e65100; }
+        .chk-inline { display: flex; align-items: center; gap: 4px; font-size: 0.92em; color: #5d4037; cursor: pointer; white-space: nowrap; }
 
-        .legend { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; font-size: 0.78em; margin: 6px 0 8px; color: #444; }
-        .legend-item { display: flex; align-items: center; gap: 4px; }
-        .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid #333; }
+        .canvas-wrap { width: 100%; background: #0d1117; border-radius: 8px; overflow: hidden; border: 1px solid #ccc; }
+        canvas { display: block; width: 100%; height: auto; }
 
-        .option-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; background: #f3e5f5; border: 1px solid #ce93d8; padding: 8px 10px; border-radius: 8px; font-size: 0.85em; }
-        .option-row select { padding: 6px 8px; border-radius: 6px; border: 1px solid #ab47bc; font-weight: bold; font-size: 0.92em; background: #fff; }
+        .frame-table { width: 100%; border-collapse: collapse; font-size: 0.78em; margin-top: 6px; }
+        .frame-table th, .frame-table td { border: 1px solid #e0d6cf; padding: 5px 3px; text-align: center; }
+        .frame-table th { background: #efebe9; color: #5d4037; }
+        .color-chip { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 3px; vertical-align: middle; border: 1px solid #333; }
 
         .license-note { text-align: center; font-size: 0.72em; color: #8d6e63; margin-top: 6px; }
+
+        /* ========== フルスクリーン連続撮影カメラUI ========== */
+        #cameraModal {
+            display: none; position: fixed; inset: 0; background: #000; z-index: 1000;
+            flex-direction: column; justify-content: space-between; overflow: hidden;
+            user-select: none; -webkit-user-select: none;
+        }
+        .cam-top-bar {
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
+            padding: 8px 10px; background: rgba(0,0,0,0.78); color: #fff; z-index: 10;
+        }
+        .cam-pill { font-size: 0.82em; font-weight: bold; background: rgba(255,255,255,0.14); padding: 5px 9px; border-radius: 99px; white-space: nowrap; }
+        .cam-pill.ok { background: rgba(46, 125, 50, 0.85); }
+        .cam-top-btn { border: none; border-radius: 8px; padding: 6px 10px; font-weight: bold; font-size: 0.82em; color: #fff; cursor: pointer; touch-action: manipulation; }
+
+        .cam-stage {
+            position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; background: #000;
+        }
+        #camVideo { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
+        #ghostOverlay {
+            position: absolute; pointer-events: none; z-index: 4;
+        }
+        #levelOverlay {
+            position: absolute; inset: 0; pointer-events: none; z-index: 6;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .level-readout {
+            position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.62); color: #fff; padding: 4px 10px; border-radius: 99px;
+            font-size: 0.78em; font-weight: bold; white-space: nowrap; border: 1px solid rgba(255,255,255,0.25);
+        }
+        .level-readout.is-level { background: rgba(46,125,50,0.85); border-color: #69f0ae; }
+
+        /* ロール水準器（中央水平バー） */
+        .roll-guide { position: relative; width: 58%; max-width: 260px; height: 2px; }
+        .roll-ref { position: absolute; inset: 0; border-top: 1.5px dashed rgba(255,255,255,0.5); }
+        .roll-bar {
+            position: absolute; left: 10%; right: 10%; top: -1px; height: 3px;
+            background: #ffca28; border-radius: 2px; box-shadow: 0 0 6px rgba(0,0,0,0.8);
+            transform-origin: center center; transition: background-color 0.12s;
+        }
+        .roll-bar.is-level { background: #00e676; box-shadow: 0 0 10px #00e676; }
+
+        /* ピッチ水準器（右端縦バブル） */
+        .pitch-track {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            width: 14px; height: 110px; border-radius: 99px;
+            background: rgba(0,0,0,0.55); border: 1.5px solid rgba(255,255,255,0.5);
+        }
+        .pitch-center {
+            position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(255,255,255,0.75);
+        }
+        .pitch-bubble {
+            position: absolute; left: 2px; width: 10px; height: 10px; border-radius: 50%;
+            background: #ffca28; top: 50%; transform: translateY(-50%);
+        }
+        .pitch-bubble.is-level { background: #00e676; box-shadow: 0 0 8px #00e676; }
+
+        /* 撮影結果トースト */
+        #camToast {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.82); color: #fff; padding: 7px 14px; border-radius: 10px;
+            font-size: 0.84em; font-weight: bold; z-index: 9; max-width: 90%; text-align: center;
+            display: none; border: 1.5px solid rgba(255,255,255,0.3);
+        }
+        #camToast.ok { background: rgba(27, 94, 32, 0.92); border-color: #69f0ae; }
+        #camToast.err { background: rgba(183, 28, 28, 0.92); border-color: #ff8a80; }
+
+        #camFlash {
+            position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 12;
+            transition: opacity 0.18s ease-out;
+        }
+
+        .cam-bottom-bar {
+            background: rgba(0,0,0,0.86); padding: 8px 12px 14px; color: #fff; z-index: 10;
+        }
+        .cam-ghost-row {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.78em;
+        }
+        .cam-ghost-row input[type="range"] { flex: 1; accent-color: #00e5ff; }
+        .cam-controls {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .cam-side-btn {
+            flex: 1; padding: 10px 6px; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 10px;
+            background: rgba(255,255,255,0.12); color: #fff; font-weight: bold; font-size: 0.82em;
+            cursor: pointer; touch-action: manipulation;
+        }
+        .cam-side-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+        .cam-side-btn.finish { background: #2e7d32; border-color: #69f0ae; }
+        .shutter-btn {
+            width: 68px; height: 68px; border-radius: 50%; border: 4px solid #fff;
+            background: #e53935; cursor: pointer; flex-shrink: 0; position: relative;
+            box-shadow: 0 0 12px rgba(229,57,53,0.6); touch-action: manipulation;
+        }
+        .shutter-btn:active { transform: scale(0.93); }
+        .shutter-btn:disabled { background: #757575; border-color: #bdbdbd; }
     </style>
 </head>
 <body>
 
 <div class="card">
     <div class="header">
-        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.2 星座+画像照合</span></h2>
+        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.3 連続連結</span></h2>
         <span class="badge" id="backendBadge">⚡ WebGPU対応 ⇄</span>
     </div>
 
     <div class="hint">
-        <b>🧪 高精度マッチング検証：</b>左右に <b>3〜4割重なる2枚</b> の写真から、星座座標の幾何ハッシュ投票＋超軽量画像パターン照合（NCC）で偽マッチを排除します。
+        <b>📸 Step 1（連続連結＋水準器＆ゴースト）：</b>カメラを起動し、前回の端（35%半透明）に丸太を重ねて連続撮影すると、3枚以上でも自動で1つの座標系へ連結します。
     </div>
 
-    <!-- 2枚の写真スロット -->
-    <div class="slot-grid">
-        <div class="slot-box" id="slotBox1">
-            <div class="slot-title">① 1枚目（左エリア）</div>
-            <div class="slot-btns">
-                <label class="slot-btn btn-blue">📸 撮影
-                    <input type="file" id="inputCam1" accept="image/*" capture="environment" style="display:none;">
-                </label>
-                <label class="slot-btn btn-cyan">🖼️ 選択
-                    <input type="file" id="inputFile1" accept="image/*" style="display:none;">
-                </label>
-            </div>
-            <div class="slot-meta" id="meta1">未選択</div>
-        </div>
-
-        <div class="slot-box" id="slotBox2">
-            <div class="slot-title">② 2枚目（右エリア）</div>
-            <div class="slot-btns">
-                <label class="slot-btn btn-blue">📸 撮影
-                    <input type="file" id="inputCam2" accept="image/*" capture="environment" style="display:none;">
-                </label>
-                <label class="slot-btn btn-cyan">🖼️ 選択
-                    <input type="file" id="inputFile2" accept="image/*" style="display:none;">
-                </label>
-            </div>
-            <div class="slot-meta" id="meta2">未選択</div>
+    <div class="dir-bar">
+        <span>🚶 移動方向</span>
+        <div class="dir-btns">
+            <button type="button" class="dir-btn active" id="dirLR" onclick="setMoveDirection('LR')">左 → 右</button>
+            <button type="button" class="dir-btn" id="dirRL" onclick="setMoveDirection('RL')">右 → 左</button>
         </div>
     </div>
 
-    <!-- 一致判定の許容度（実験用） -->
-    <div class="option-row">
-        <span style="font-weight:bold; color:#4a148c;">🔭 星座照合の許容幅</span>
-        <select id="matchTolerance" onchange="if(photo1.boxes.length && photo2.boxes.length) runMatchingAndRender();">
-            <option value="0.50">厳しめ（高精度向け）</option>
-            <option value="0.65" selected>標準（推奨）</option>
-            <option value="0.85">広め（手ブレ・距離差あり）</option>
-        </select>
+    <div class="action-row">
+        <button type="button" class="btn btn-green" id="btnOpenCamera" onclick="openContinuousCamera()">📷 連続撮影カメラ</button>
+        <label class="btn btn-cyan" style="cursor:pointer;">
+            🖼️ 写真を追加（複数可）
+            <input type="file" id="inputMultiFiles" accept="image/*" multiple style="display:none;">
+        </label>
     </div>
 
-    <button class="btn btn-green" id="btnRunMatch" onclick="runAllExperiment()" disabled>⚡ 2枚を検知して星座マッチングを実行</button>
-    <div id="statusText">1枚目と2枚目の重ね撮り写真を読み込んでください</div>
+    <div class="action-row" style="margin-bottom:4px;">
+        <button type="button" class="btn btn-orange" id="btnUndoFrame" onclick="undoLastFrame()" disabled style="padding:9px; font-size:0.88rem;">↩️ 最後の1枚を取消</button>
+        <button type="button" class="btn btn-gray" id="btnResetAll" onclick="resetAllFrames()" disabled style="padding:9px; font-size:0.88rem;">🗑️ 全リセット</button>
+    </div>
+
+    <div id="statusText">「📷 連続撮影カメラ」または「🖼️ 写真を追加」から開始してください</div>
 </div>
 
-<!-- 結果サマリー＆全天の星座マップ -->
+<!-- 統合結果＆全天星座マップ / 座標ベース合成写真 -->
 <div class="card" id="resultCard" style="display:none;">
-    <h3>📊 マッチング結果</h3>
+    <h3>📊 連続連結の結果</h3>
 
     <div class="summary-grid">
         <div class="metric highlight">
-            <div class="metric-label">重複除外後の合計本数（1枚目 ＋ 2枚目新規）</div>
-            <div class="metric-val"><span id="resMergedTotal">0</span> 本</div>
+            <div class="metric-label">重複除外後の合計本数（全 <span id="resFrameCount">0</span> 枚連結）</div>
+            <div class="metric-val"><span id="resTotalLogs">0</span> 本</div>
         </div>
         <div class="metric">
-            <div class="metric-label">1枚目 検知</div>
-            <div class="metric-val"><span id="resCount1">0</span> 本</div>
+            <div class="metric-label">累計検知（重複込み）</div>
+            <div class="metric-val"><span id="resRawTotal">0</span> 本</div>
         </div>
         <div class="metric">
-            <div class="metric-label">2枚目 検知（新規 / 重複）</div>
-            <div class="metric-val" style="font-size:1.1em;">
-                <span id="resCount2">0</span> 本
-                <div style="font-size:0.72em; color:#555;">新規 <b id="resNew2" style="color:#2e7d32;">0</b> / 重複 <b id="resDup2" style="color:#c62828;">0</b></div>
-            </div>
+            <div class="metric-label">自動除外した重複</div>
+            <div class="metric-val" style="color:#c62828;"><span id="resDupTotal">0</span> 本</div>
         </div>
     </div>
 
-    <table class="param-table">
-        <thead>
-            <tr>
-                <th>一致ペア</th>
-                <th>横ズレ</th>
-                <th>傾き</th>
-                <th>縮尺比</th>
-                <th>平均誤差</th>
-                <th>画像一致度</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td id="pPairs">-</td>
-                <td id="pDx">-</td>
-                <td id="pRot">-</td>
-                <td id="pScale">-</td>
-                <td id="pErr">-</td>
-                <td id="pNcc">-</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <!-- 全天の星座マップ ⇄ 自動合成写真 の切替 -->
     <div class="mode-tabs">
         <button type="button" class="tab-btn active" id="tabOverlay" onclick="setMergedViewMode('overlay')">🖼️ 座標ベース合成写真</button>
         <button type="button" class="tab-btn" id="tabConstellation" onclick="setMergedViewMode('constellation')">🌌 全天の星座マップ</button>
     </div>
 
-    <div class="overlay-slider-box" id="overlaySliderBox">
-        <span>2枚目透過:</span>
-        <input type="range" id="overlayAlphaSlider" min="0" max="100" value="55" oninput="updateOverlayAlpha(this.value)">
-        <span id="overlayAlphaVal">55%</span>
-    </div>
-
-    <div class="legend" id="mergedLegend" style="display:none;">
-        <span class="legend-item"><span class="dot" style="background:#39ff14;"></span>1枚目のみ</span>
-        <span class="legend-item"><span class="dot" style="background:#00e5ff;"></span>重複一致（ペア）</span>
-        <span class="legend-item"><span class="dot" style="background:#ffea00;"></span>2枚目 新規加算</span>
+    <div class="slider-box" id="overlayCtrlBox">
+        <span>重ね透過:</span>
+        <input type="range" id="overlayAlphaSlider" min="30" max="100" value="85" oninput="updateOverlayAlpha(this.value)">
+        <span id="overlayAlphaVal">85%</span>
+        <label class="chk-inline">
+            <input type="checkbox" id="chkShowBoxes" onchange="renderMergedCanvas()">枠表示
+        </label>
     </div>
 
     <div class="canvas-wrap">
         <canvas id="mergedCanvas"></canvas>
     </div>
-</div>
 
-<!-- 個別確認（1枚目・2枚目の枠色分け） -->
-<div class="card" id="detailCard" style="display:none;">
-    <h3>🔍 個別判定の確認（ペア番号で照合チェック）</h3>
-    <div class="legend">
-        <span class="legend-item"><span class="dot" style="background:#00e5ff;"></span>一致ペア</span>
-        <span class="legend-item"><span class="dot" style="background:#9e9e9e;"></span>重複除外（2枚目）</span>
-        <span class="legend-item"><span class="dot" style="background:#39ff14;"></span>加算対象</span>
-    </div>
-
-    <div style="font-weight:bold; font-size:0.84em; color:#5d4037; margin-top:6px;">① 1枚目（左エリア）</div>
-    <div class="canvas-wrap"><canvas id="canvas1"></canvas></div>
-
-    <div style="font-weight:bold; font-size:0.84em; color:#5d4037; margin-top:12px;">② 2枚目（右エリア：グレー枠が重複除外）</div>
-    <div class="canvas-wrap"><canvas id="canvas2"></canvas></div>
+    <h3 style="margin-top:12px;">🎞️ 連結フレーム一覧</h3>
+    <table class="frame-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>検知</th>
+                <th>新規</th>
+                <th>重複</th>
+                <th>一致度</th>
+                <th>傾き</th>
+                <th>縮尺</th>
+            </tr>
+        </thead>
+        <tbody id="frameTableBody"></tbody>
+    </table>
 </div>
 
 <div class="license-note">ONNX Runtime Web v1.31.1 (MIT) / YOLOX-S Custom Model v47 (Apache-2.0)</div>
+
+<!-- フルスクリーン連続撮影カメラモーダル -->
+<div id="cameraModal">
+    <div class="cam-top-bar">
+        <span class="cam-pill ok" id="camSummaryPill">0枚 / 0本</span>
+        <span class="cam-pill" id="camDirPill">左→右</span>
+        <button type="button" class="cam-top-btn" id="btnSensorPerm" style="background:#0288d1;" onclick="requestTiltPermission()">📐 水準器</button>
+        <button type="button" class="cam-top-btn" style="background:#616161;" onclick="closeContinuousCamera()">✕ 閉じる</button>
+    </div>
+
+    <div class="cam-stage" id="camStage">
+        <video id="camVideo" autoplay playsinline muted></video>
+        <canvas id="ghostOverlay"></canvas>
+
+        <!-- 水準器オーバーレイ -->
+        <div id="levelOverlay">
+            <div class="level-readout" id="levelReadout">📐 水準器待機中</div>
+            <div class="roll-guide">
+                <div class="roll-ref"></div>
+                <div class="roll-bar" id="rollBar"></div>
+            </div>
+            <div class="pitch-track">
+                <div class="pitch-center"></div>
+                <div class="pitch-bubble" id="pitchBubble"></div>
+            </div>
+        </div>
+
+        <div id="camToast"></div>
+        <div id="camFlash"></div>
+    </div>
+
+    <div class="cam-bottom-bar">
+        <div class="cam-ghost-row">
+            <span>👻 重ねガイド透過:</span>
+            <input type="range" id="ghostAlphaSlider" min="0" max="75" value="42" oninput="updateGhostOpacity(this.value)">
+            <span id="ghostAlphaVal">42%</span>
+        </div>
+        <div class="cam-controls">
+            <button type="button" class="cam-side-btn" id="btnCamUndo" onclick="undoLastFrame()" disabled>↩️ 1枚戻す</button>
+            <button type="button" class="shutter-btn" id="btnShutter" onclick="captureAndLinkFrame()" aria-label="撮影"></button>
+            <button type="button" class="cam-side-btn finish" onclick="closeContinuousCamera()">✅ 完了して確認</button>
+        </div>
+    </div>
+</div>
 
 <script>
     // ==========================================
@@ -244,26 +335,44 @@
     const CONF_THRESHOLD = 0.15;
     const IOU_THRESHOLD = 0.50;
     const MAX_OBJECTS = 2000;
+    const MATCH_TOLERANCE = 0.65;
+    const GHOST_RATIO = 0.35; // 前回画像の端35%をゴースト表示
+
+    const FRAME_COLORS = [
+        '#39ff14', '#ffea00', '#00e5ff', '#ff6e40', '#ea80fc',
+        '#69f0ae', '#ffd740', '#40c4ff', '#ff80ab', '#b2ff59'
+    ];
 
     const statusText = document.getElementById('statusText');
     const backendBadge = document.getElementById('backendBadge');
-    const btnRunMatch = document.getElementById('btnRunMatch');
 
-    // バックエンド状態
+    // ONNXバックエンド状態
     let ortSession = null;
-    let activeBackend = null; // 'webgpu' | 'wasm' | null
+    let activeBackend = null;
     let forceWasmFallback = (localStorage.getItem(BACKEND_PREF_KEY) === 'wasm');
     let webgpuVerifiedOk = false;
     let webgpuErrorReason = forceWasmFallback ? 'この端末はWASM固定で稼働中' : '';
     let wasmBlobUrl = null;
     let prepCanvas = null;
 
-    // 2枚の写真データ
-    const photo1 = { canvas: null, thumb: null, w: 0, h: 0, boxes: [], sec: 0 };
-    const photo2 = { canvas: null, thumb: null, w: 0, h: 0, boxes: [], sec: 0 };
-    let lastMatchResult = null;
-    let mergedViewMode = 'overlay'; // デフォルトで座標ベース合成写真を表示（ズレ即確認）
-    let overlayAlpha = 0.55;
+    // 連続連結データ（Step 2の検尺・Step 3の3D出力へそのまま引き継ぐ構造）
+    // frames[k] = { index, canvas, thumb, w, h, boxes, globalTf, localTf, newCount, dupCount, ncc, avgErr, sec }
+    // globalLogs[n] = { id, frameIdx, gx, gy, grx, gry, gr, gRot, score }
+    let frames = [];
+    let globalLogs = [];
+    let moveDirection = 'LR'; // 'LR' (左→右) | 'RL' (右→左)
+    let mergedViewMode = 'overlay';
+    let overlayAlpha = 0.85;
+    let isProcessingFrame = false;
+
+    // ライブカメラ＆水準器状態
+    let mediaStream = null;
+    let ghostOpacity = 0.42;
+    let sensorActive = false;
+    let smoothRoll = 0;
+    let smoothPitch = 0;
+    let hasMotionSample = false;
+    let toastTimer = null;
 
     window.addEventListener('load', () => {
         if ('serviceWorker' in navigator) {
@@ -272,6 +381,7 @@
                 .catch(err => console.log('SW fail', err));
         }
         updateBackendBadge();
+        window.addEventListener('resize', syncGhostOverlayBounds);
     });
 
     function updateBackendBadge() {
@@ -316,96 +426,49 @@
         localStorage.setItem(BACKEND_PREF_KEY, nextMode);
         await releaseCurrentSession();
         statusText.innerText = (nextMode === 'wasm')
-            ? '🐢 WASMへ切り替えました。再度実行してください'
-            : '⚡ WebGPUへ切り替えました。再度実行してください';
+            ? '🐢 WASMへ切り替えました'
+            : '⚡ WebGPUへ切り替えました';
         statusText.style.color = '#1565c0';
     }
 
+    function setMoveDirection(dir) {
+        moveDirection = dir;
+        document.getElementById('dirLR').classList.toggle('active', dir === 'LR');
+        document.getElementById('dirRL').classList.toggle('active', dir === 'RL');
+        document.getElementById('camDirPill').innerText = (dir === 'LR') ? '左→右' : '右→左';
+        drawGhostOverlay();
+    }
+
     // ==========================================
-    // 写真読み込み＆超軽量グレースケール縮小サムネイル生成
+    // 2D相似変換ユーティリティ（統一形式：x' = a*x - b*y + tx, y' = b*x + a*y + ty）
     // ==========================================
-    function buildGrayThumb(srcCanvas, maxSide = 180) {
-        const scale = Math.min(1, maxSide / Math.max(srcCanvas.width, srcCanvas.height));
-        const tw = Math.max(16, Math.round(srcCanvas.width * scale));
-        const th = Math.max(16, Math.round(srcCanvas.height * scale));
-        const tc = document.createElement('canvas');
-        tc.width = tw;
-        tc.height = th;
-        const tctx = tc.getContext('2d', { willReadFrequently: true });
-        tctx.imageSmoothingEnabled = true;
-        tctx.drawImage(srcCanvas, 0, 0, tw, th);
-        const rgba = tctx.getImageData(0, 0, tw, th).data;
-        const gray = new Float32Array(tw * th);
-        for (let i = 0; i < tw * th; i++) {
-            const p = i << 2;
-            gray[i] = 0.299 * rgba[p] + 0.587 * rgba[p + 1] + 0.114 * rgba[p + 2];
-        }
+    function identitySim() {
+        return { a: 1, b: 0, tx: 0, ty: 0, scale: 1, rotRad: 0 };
+    }
+
+    function applySim(tf, x, y) {
         return {
-            w: tw,
-            h: th,
-            scaleX: tw / srcCanvas.width,
-            scaleY: th / srcCanvas.height,
-            gray
+            x: tf.a * x - tf.b * y + tf.tx,
+            y: tf.b * x + tf.a * y + tf.ty
         };
     }
 
-    function loadPhotoToSlot(file, slotNum) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            const img = new Image();
-            img.onload = () => {
-                const maxSide = 1280;
-                let w = img.naturalWidth || img.width;
-                let h = img.naturalHeight || img.height;
-                const scale = Math.min(1, maxSide / Math.max(w, h));
-                w = Math.max(1, Math.round(w * scale));
-                h = Math.max(1, Math.round(h * scale));
-
-                const off = document.createElement('canvas');
-                off.width = w;
-                off.height = h;
-                const octx = off.getContext('2d', { willReadFrequently: true });
-                octx.imageSmoothingEnabled = true;
-                octx.imageSmoothingQuality = 'high';
-                octx.drawImage(img, 0, 0, w, h);
-
-                const target = (slotNum === 1) ? photo1 : photo2;
-                target.canvas = off;
-                target.thumb = buildGrayThumb(off, 180);
-                target.w = w;
-                target.h = h;
-                target.boxes = [];
-                target.sec = 0;
-
-                document.getElementById(`slotBox${slotNum}`).classList.add('ready');
-                document.getElementById(`meta${slotNum}`).innerText = `読込済 (${w}×${h})`;
-
-                const viewCanvas = document.getElementById(`canvas${slotNum}`);
-                viewCanvas.width = w;
-                viewCanvas.height = h;
-                viewCanvas.getContext('2d').drawImage(off, 0, 0);
-                document.getElementById('detailCard').style.display = 'block';
-
-                const readyBoth = !!(photo1.canvas && photo2.canvas);
-                btnRunMatch.disabled = !readyBoth;
-                if (readyBoth) {
-                    statusText.innerText = '✅ 2枚そろいました！「星座マッチングを実行」を押してください';
-                    statusText.style.color = '#2e7d32';
-                } else {
-                    statusText.innerText = `もう片方（${slotNum === 1 ? '2枚目' : '1枚目'}）の写真を読み込んでください`;
-                    statusText.style.color = '#1565c0';
-                }
-            };
-            img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
+    function invertSim(tf) {
+        const s2 = tf.a * tf.a + tf.b * tf.b;
+        const ia = tf.a / s2;
+        const ib = -tf.b / s2;
+        const itx = -(ia * tf.tx - ib * tf.ty);
+        const ity = -(ib * tf.tx + ia * tf.ty);
+        return { a: ia, b: ib, tx: itx, ty: ity, scale: Math.hypot(ia, ib), rotRad: Math.atan2(ib, ia) };
     }
 
-    document.getElementById('inputCam1').addEventListener('change', (e) => { loadPhotoToSlot(e.target.files[0], 1); e.target.value = ''; });
-    document.getElementById('inputFile1').addEventListener('change', (e) => { loadPhotoToSlot(e.target.files[0], 1); e.target.value = ''; });
-    document.getElementById('inputCam2').addEventListener('change', (e) => { loadPhotoToSlot(e.target.files[0], 2); e.target.value = ''; });
-    document.getElementById('inputFile2').addEventListener('change', (e) => { loadPhotoToSlot(e.target.files[0], 2); e.target.value = ''; });
+    function composeSim(tf2, tf1) {
+        const a = tf2.a * tf1.a - tf2.b * tf1.b;
+        const b = tf2.b * tf1.a + tf2.a * tf1.b;
+        const tx = tf2.a * tf1.tx - tf2.b * tf1.ty + tf2.tx;
+        const ty = tf2.b * tf1.tx + tf2.a * tf1.ty + tf2.ty;
+        return { a, b, tx, ty, scale: Math.hypot(a, b), rotRad: Math.atan2(b, a) };
+    }
 
     // ==========================================
     // ONNX 推論エンジン（WebGPU優先 + WASM自動退避）
@@ -420,9 +483,7 @@
                 if (!res.ok) throw new Error(`${url} の取得に失敗 (HTTP ${res.status})`);
                 await cache.put(url, res.clone());
                 return await res.arrayBuffer();
-            } catch (e) {
-                console.warn('Cache API fallback:', e);
-            }
+            } catch (e) {}
         }
         const res = await fetch(url);
         if (!res.ok) throw new Error(`${url} の取得に失敗 (HTTP ${res.status})`);
@@ -529,9 +590,7 @@
     }
 
     function postprocessYoloxOutput(data, dims, imgW, imgH, confThreshold) {
-        const numAnchors = dims[1];
-        const numProps = dims[2];
-        const numClasses = numProps - 5;
+        const numAnchors = dims[1], numProps = dims[2], numClasses = numProps - 5;
         const scaleX = imgW / MODEL_INPUT_SIZE;
         const scaleY = imgH / MODEL_INPUT_SIZE;
 
@@ -666,8 +725,26 @@
     }
 
     // ==========================================
-    // v0.2 高精度マッチング：幾何ハッシュ投票 ＋ 重なり一致率評価 ＋ 超軽量画像NCC照合
+    // 超軽量グレースケール縮小サムネイル＆高精度マッチング（v0.2エンジン継承）
     // ==========================================
+    function buildGrayThumb(srcCanvas, maxSide = 180) {
+        const scale = Math.min(1, maxSide / Math.max(srcCanvas.width, srcCanvas.height));
+        const tw = Math.max(16, Math.round(srcCanvas.width * scale));
+        const th = Math.max(16, Math.round(srcCanvas.height * scale));
+        const tc = document.createElement('canvas');
+        tc.width = tw; tc.height = th;
+        const tctx = tc.getContext('2d', { willReadFrequently: true });
+        tctx.imageSmoothingEnabled = true;
+        tctx.drawImage(srcCanvas, 0, 0, tw, th);
+        const rgba = tctx.getImageData(0, 0, tw, th).data;
+        const gray = new Float32Array(tw * th);
+        for (let i = 0; i < tw * th; i++) {
+            const p = i << 2;
+            gray[i] = 0.299 * rgba[p] + 0.587 * rgba[p + 1] + 0.114 * rgba[p + 2];
+        }
+        return { w: tw, h: th, scaleX: tw / srcCanvas.width, scaleY: th / srcCanvas.height, gray };
+    }
+
     function selectCandidateIndices(boxes, preferRight, maxCount) {
         if (boxes.length <= maxCount) return boxes.map((_, i) => i);
         const sorted = boxes.map((_, i) => i).sort((a, b) =>
@@ -686,30 +763,23 @@
     function buildNeighborPairs(boxes, indices, kNeighbors) {
         const pairs = [];
         for (let a = 0; a < indices.length; a++) {
-            const idxA = indices[a];
-            const pA = boxes[idxA];
+            const pA = boxes[indices[a]];
             const dists = [];
             for (let b = 0; b < indices.length; b++) {
                 if (a === b) continue;
-                const idxB = indices[b];
-                const pB = boxes[idxB];
-                const dx = pB.cx - pA.cx;
-                const dy = pB.cy - pA.cy;
+                const pB = boxes[indices[b]];
+                const dx = pB.cx - pA.cx, dy = pB.cy - pA.cy;
                 const d = Math.hypot(dx, dy);
-                if (d > (pA.r + pB.r) * 0.65) {
-                    dists.push({ idxB, d, dx, dy });
-                }
+                if (d > (pA.r + pB.r) * 0.65) dists.push({ idxB: indices[b], d, dx, dy });
             }
             dists.sort((u, v) => u.d - v.d);
             const limit = Math.min(kNeighbors, dists.length);
             for (let k = 0; k < limit; k++) {
-                const nb = dists[k];
-                const pB = boxes[nb.idxB];
+                const nb = dists[k], pB = boxes[nb.idxB];
                 pairs.push({
                     x1: pA.cx, y1: pA.cy, r1: pA.r,
                     x2: pB.cx, y2: pB.cy, r2: pB.r,
-                    d: nb.d,
-                    ang: Math.atan2(nb.dy, nb.dx)
+                    d: nb.d, ang: Math.atan2(nb.dy, nb.dx)
                 });
             }
         }
@@ -719,20 +789,16 @@
     function fitSimilarityLSQ(matchedPairs, boxes1, boxes2) {
         const n = matchedPairs.length;
         if (n < 2) return null;
-
         let mx1 = 0, my1 = 0, mx2 = 0, my2 = 0;
         for (let k = 0; k < n; k++) {
-            const p1 = boxes1[matchedPairs[k].i1];
-            const p2 = boxes2[matchedPairs[k].i2];
-            mx1 += p1.cx; my1 += p1.cy;
-            mx2 += p2.cx; my2 += p2.cy;
+            const p1 = boxes1[matchedPairs[k].i1], p2 = boxes2[matchedPairs[k].i2];
+            mx1 += p1.cx; my1 += p1.cy; mx2 += p2.cx; my2 += p2.cy;
         }
         mx1 /= n; my1 /= n; mx2 /= n; my2 /= n;
 
         let denom = 0, numA = 0, numB = 0;
         for (let k = 0; k < n; k++) {
-            const p1 = boxes1[matchedPairs[k].i1];
-            const p2 = boxes2[matchedPairs[k].i2];
+            const p1 = boxes1[matchedPairs[k].i1], p2 = boxes2[matchedPairs[k].i2];
             const x = p1.cx - mx1, y = p1.cy - my1;
             const u = p2.cx - mx2, v = p2.cy - my2;
             denom += x * x + y * y;
@@ -740,14 +806,10 @@
             numB += x * v - y * u;
         }
         if (denom < 1e-6) return null;
-
-        const a = numA / denom;
-        const b = numB / denom;
+        const a = numA / denom, b = numB / denom;
         const tx = mx2 - (a * mx1 - b * my1);
         const ty = my2 - (b * mx1 + a * my1);
-        const scale = Math.hypot(a, b);
-        const rotRad = Math.atan2(b, a);
-        return { a, b, tx, ty, scale, rotRad };
+        return { a, b, tx, ty, scale: Math.hypot(a, b), rotRad: Math.atan2(b, a) };
     }
 
     function findOneToOneMatches(boxes1, boxes2, tf, tolFactor, w2, h2) {
@@ -760,9 +822,7 @@
             if (ux < -60 || ux > w2 + 60 || uy < -60 || uy > h2 + 60) continue;
 
             const expectedR = p1.r * s;
-            let bestI2 = -1;
-            let bestDist = Infinity;
-
+            let bestI2 = -1, bestDist = Infinity;
             for (let i2 = 0; i2 < boxes2.length; i2++) {
                 const p2 = boxes2[i2];
                 const d = Math.hypot(ux - p2.cx, uy - p2.cy);
@@ -771,8 +831,7 @@
                 if (d <= maxD && d < bestDist) {
                     const rRatio = p2.r / Math.max(1, expectedR);
                     if (rRatio >= 0.60 && rRatio <= 1.67) {
-                        bestDist = d;
-                        bestI2 = i2;
+                        bestDist = d; bestI2 = i2;
                     }
                 }
             }
@@ -780,72 +839,51 @@
                 const p2 = boxes2[bestI2];
                 const avgR = (expectedR + p2.r) * 0.5;
                 candidates.push({
-                    i1,
-                    i2: bestI2,
-                    dist: bestDist,
+                    i1, i2: bestI2, dist: bestDist,
                     normErr: bestDist / Math.max(1, avgR),
                     radErr: Math.abs(Math.log(p2.r / Math.max(1, expectedR)))
                 });
             }
         }
-
         candidates.sort((a, b) => a.dist - b.dist);
-        const used1 = new Set();
-        const used2 = new Set();
-        const matched = [];
+        const used1 = new Set(), used2 = new Set(), matched = [];
         for (let k = 0; k < candidates.length; k++) {
             const c = candidates[k];
             if (!used1.has(c.i1) && !used2.has(c.i2)) {
-                used1.add(c.i1);
-                used2.add(c.i2);
-                matched.push(c);
+                used1.add(c.i1); used2.add(c.i2); matched.push(c);
             }
         }
         return matched;
     }
 
-    // 超軽量・画像パターン相関（NCC: -1.0〜+1.0、明るさ変化に強い）
     function sampleBilinearGray(thumb, x, y) {
         const x0 = Math.floor(x), y0 = Math.floor(y);
         const fx = x - x0, fy = y - y0;
-        const w = thumb.w, g = thumb.gray;
-        const idx = y0 * w + x0;
-        const v00 = g[idx];
-        const v10 = g[idx + 1];
-        const v01 = g[idx + w];
-        const v11 = g[idx + w + 1];
-        return (v00 * (1 - fx) + v10 * fx) * (1 - fy) + (v01 * (1 - fx) + v11 * fx) * fy;
+        const w = thumb.w, g = thumb.gray, idx = y0 * w + x0;
+        return (g[idx] * (1 - fx) + g[idx + 1] * fx) * (1 - fy) + (g[idx + w] * (1 - fx) + g[idx + w + 1] * fx) * fy;
     }
 
-    function computeOverlapNCC(thumb1, thumb2, tf, bounds1) {
+    function computeOverlapNCC(thumb1, thumb2, tf, bounds1, w1, h1) {
         const runWindow = (bMinX, bMaxX, bMinY, bMaxY) => {
             const xStart = Math.max(1, Math.floor(bMinX * thumb1.scaleX));
             const xEnd = Math.min(thumb1.w - 2, Math.ceil(bMaxX * thumb1.scaleX));
             const yStart = Math.max(1, Math.floor(bMinY * thumb1.scaleY));
             const yEnd = Math.min(thumb1.h - 2, Math.ceil(bMaxY * thumb1.scaleY));
             const step = 2;
-
-            const invSx1 = 1 / thumb1.scaleX;
-            const invSy1 = 1 / thumb1.scaleY;
+            const invSx1 = 1 / thumb1.scaleX, invSy1 = 1 / thumb1.scaleY;
 
             let n = 0, s1 = 0, s2 = 0, s11 = 0, s22 = 0, s12 = 0;
             for (let ty1 = yStart; ty1 <= yEnd; ty1 += step) {
-                const y1 = ty1 * invSy1;
-                const rowOff = ty1 * thumb1.w;
+                const y1 = ty1 * invSy1, rowOff = ty1 * thumb1.w;
                 for (let tx1 = xStart; tx1 <= xEnd; tx1 += step) {
                     const x1 = tx1 * invSx1;
                     const x2 = tf.a * x1 - tf.b * y1 + tf.tx;
                     const y2 = tf.b * x1 + tf.a * y1 + tf.ty;
-                    const tx2 = x2 * thumb2.scaleX;
-                    const ty2 = y2 * thumb2.scaleY;
-
+                    const tx2 = x2 * thumb2.scaleX, ty2 = y2 * thumb2.scaleY;
                     if (tx2 >= 1 && tx2 < thumb2.w - 2 && ty2 >= 1 && ty2 < thumb2.h - 2) {
                         const v1 = thumb1.gray[rowOff + tx1];
                         const v2 = sampleBilinearGray(thumb2, tx2, ty2);
-                        n++;
-                        s1 += v1; s2 += v2;
-                        s11 += v1 * v1; s22 += v2 * v2;
-                        s12 += v1 * v2;
+                        n++; s1 += v1; s2 += v2; s11 += v1 * v1; s22 += v2 * v2; s12 += v1 * v2;
                     }
                 }
             }
@@ -854,26 +892,23 @@
             const den = Math.sqrt(Math.max(0, (n * s11 - s1 * s1) * (n * s22 - s2 * s2)));
             return { ncc: den > 1e-4 ? (num / den) : 0, samples: n };
         };
-
-        // まずはパララックスの少ない「丸太山＋周囲シルエット」領域で評価
         const localRes = runWindow(bounds1.minX, bounds1.maxX, bounds1.minY, bounds1.maxY);
-        if (localRes.samples >= 60) return localRes;
-        // 領域が狭すぎる場合は画像全体の重なり領域でフォールバック
-        return runWindow(0, photo1.w, 0, photo1.h);
+        return (localRes.samples >= 60) ? localRes : runWindow(0, w1, 0, h1);
     }
 
-    function matchConstellationsV2(boxes1, boxes2, w1, h1, w2, h2, thumb1, thumb2, tolFactor) {
+    function matchFrames(prevFrame, currBoxes, currW, currH, currThumb) {
+        const boxes1 = prevFrame.boxes, boxes2 = currBoxes;
+        const w1 = prevFrame.w, h1 = prevFrame.h, w2 = currW, h2 = currH;
         if (boxes1.length < 3 || boxes2.length < 3) {
-            return { ok: false, reason: '各写真に3本以上の丸太が必要です', matched: [], tf: null };
+            return { ok: false, reason: '丸太が3本未満のため連結できません' };
         }
 
-        // 1. 全領域から偏りなく近傍エッジを生成（途中打ち切りなし）
-        const idx1 = selectCandidateIndices(boxes1, true, 110);
-        const idx2 = selectCandidateIndices(boxes2, false, 110);
+        const preferRightPrev = (moveDirection === 'LR');
+        const idx1 = selectCandidateIndices(boxes1, preferRightPrev, 110);
+        const idx2 = selectCandidateIndices(boxes2, !preferRightPrev, 110);
         const pairs1 = buildNeighborPairs(boxes1, idx1, 4);
         const pairs2 = buildNeighborPairs(boxes2, idx2, 4);
 
-        // 2. 4次元幾何ハッシュ投票（平行移動・回転・縮尺）
         const posBin = Math.max(24, Math.min(w1, h1) * 0.045);
         const angBin = 5 * Math.PI / 180;
         const scaleBin = 0.08;
@@ -886,7 +921,6 @@
             const p1 = pairs1[a];
             for (let b = 0; b < pairs2.length; b++) {
                 const p2 = pairs2[b];
-
                 const scale = p2.d / p1.d;
                 if (scale < 0.68 || scale > 1.45) continue;
 
@@ -895,9 +929,9 @@
                 while (dAng < -Math.PI) dAng += 2 * Math.PI;
                 if (Math.abs(dAng) > maxRotRad) continue;
 
-                const rCheck1 = p2.r1 / Math.max(1, p1.r1 * scale);
-                const rCheck2 = p2.r2 / Math.max(1, p1.r2 * scale);
-                if (rCheck1 < 0.62 || rCheck1 > 1.60 || rCheck2 < 0.62 || rCheck2 > 1.60) continue;
+                const r1c = p2.r1 / Math.max(1, p1.r1 * scale);
+                const r2c = p2.r2 / Math.max(1, p1.r2 * scale);
+                if (r1c < 0.62 || r1c > 1.60 || r2c < 0.62 || r2c > 1.60) continue;
 
                 const cos = Math.cos(dAng), sin = Math.sin(dAng);
                 const sa = scale * cos, sb = scale * sin;
@@ -911,70 +945,37 @@
                     entry = { count: 0, sumA: 0, sumB: 0, sumTx: 0, sumTy: 0 };
                     bins.set(key, entry);
                 }
-                entry.count++;
-                entry.sumA += sa;
-                entry.sumB += sb;
-                entry.sumTx += tx;
-                entry.sumTy += ty;
+                entry.count++; entry.sumA += sa; entry.sumB += sb; entry.sumTx += tx; entry.sumTy += ty;
             }
         }
+        if (bins.size === 0) return { ok: false, reason: '重なりが不足しているため一致候補が見つかりません' };
 
-        if (bins.size === 0) {
-            return { ok: false, reason: '一致候補が見つかりませんでした（重なり不足・角度差大の可能性）', matched: [], tf: null };
-        }
-
-        // 得票数上位の45ビンを抽出
-        const topBins = Array.from(bins.values())
-            .sort((u, v) => v.count - u.count)
-            .slice(0, 45);
-
-        // 3. 上位候補を最小二乗精密化＆重複候補を統合
+        const topBins = Array.from(bins.values()).sort((u, v) => v.count - u.count).slice(0, 45);
         const refinedList = [];
         for (let k = 0; k < topBins.length; k++) {
             const bn = topBins[k];
-            const a0 = bn.sumA / bn.count;
-            const b0 = bn.sumB / bn.count;
-            let tf = {
-                a: a0,
-                b: b0,
-                tx: bn.sumTx / bn.count,
-                ty: bn.sumTy / bn.count,
-                scale: Math.hypot(a0, b0),
-                rotRad: Math.atan2(b0, a0)
-            };
-
-            let matched = findOneToOneMatches(boxes1, boxes2, tf, tolFactor * 1.15, w2, h2);
+            const a0 = bn.sumA / bn.count, b0 = bn.sumB / bn.count;
+            let tf = { a: a0, b: b0, tx: bn.sumTx / bn.count, ty: bn.sumTy / bn.count, scale: Math.hypot(a0, b0), rotRad: Math.atan2(b0, a0) };
+            let matched = findOneToOneMatches(boxes1, boxes2, tf, MATCH_TOLERANCE * 1.15, w2, h2);
             if (matched.length < 3) continue;
 
             for (let iter = 0; iter < 2; iter++) {
                 const fitted = fitSimilarityLSQ(matched, boxes1, boxes2);
-                if (!fitted || fitted.scale < 0.65 || fitted.scale > 1.50 || Math.abs(fitted.rotRad) > maxRotRad) {
-                    matched = [];
-                    break;
-                }
+                if (!fitted || fitted.scale < 0.65 || fitted.scale > 1.50 || Math.abs(fitted.rotRad) > maxRotRad) { matched = []; break; }
                 tf = fitted;
-                matched = findOneToOneMatches(boxes1, boxes2, tf, tolFactor, w2, h2);
+                matched = findOneToOneMatches(boxes1, boxes2, tf, MATCH_TOLERANCE, w2, h2);
                 if (matched.length < 3) break;
             }
             if (matched.length < 3) continue;
 
-            // 既にほぼ同じ変換が登録済みならスキップ
             const isDupTf = refinedList.some(item =>
-                Math.abs(item.tf.tx - tf.tx) < 16 &&
-                Math.abs(item.tf.ty - tf.ty) < 16 &&
-                Math.abs(item.tf.rotRad - tf.rotRad) < 0.04 &&
-                Math.abs(item.tf.scale - tf.scale) < 0.04
+                Math.abs(item.tf.tx - tf.tx) < 16 && Math.abs(item.tf.ty - tf.ty) < 16 &&
+                Math.abs(item.tf.rotRad - tf.rotRad) < 0.04 && Math.abs(item.tf.scale - tf.scale) < 0.04
             );
-            if (!isDupTf) {
-                refinedList.push({ tf, matched, votes: bn.count });
-            }
+            if (!isDupTf) refinedList.push({ tf, matched });
         }
+        if (refinedList.length === 0) return { ok: false, reason: '一致ペアが3組未満でした（重なり3割以上にしてください）' };
 
-        if (refinedList.length === 0) {
-            return { ok: false, reason: '精密化後に残る一致ペアがありませんでした（重なり3割以上でお試しください）', matched: [], tf: null };
-        }
-
-        // 丸太群のバウンディングボックス（NCC計算用：背景の遠景パララックス影響を抑える）
         const padX = w1 * 0.12, padY = h1 * 0.15;
         const logBounds1 = {
             minX: Math.max(0, Math.min(...boxes1.map(b => b.x1)) - padX),
@@ -982,301 +983,621 @@
             minY: Math.max(0, Math.min(...boxes1.map(b => b.y1)) - padY),
             maxY: Math.min(h1, Math.max(...boxes1.map(b => b.y2)) + padY)
         };
+        const margin1 = (boxes1.reduce((s, b) => s + b.r, 0) / boxes1.length) * 0.6;
+        const margin2 = (boxes2.reduce((s, b) => s + b.r, 0) / boxes2.length) * 0.6;
 
-        // 4. 重なり領域内の一致率(F1) × 幾何誤差 × 画像パターン一致度(NCC) で総合スコアリング
-        const avgR1 = boxes1.reduce((s, b) => s + b.r, 0) / boxes1.length;
-        const avgR2 = boxes2.reduce((s, b) => s + b.r, 0) / boxes2.length;
-        const margin1 = avgR1 * 0.6;
-        const margin2 = avgR2 * 0.6;
-
-        let bestCand = null;
+        let best = null;
         for (let k = 0; k < refinedList.length; k++) {
-            const cand = refinedList[k];
-            const tf = cand.tf;
-            const matched = cand.matched;
+            const { tf, matched } = refinedList[k];
+            const invTf = invertSim(tf);
 
-            const s2 = tf.a * tf.a + tf.b * tf.b;
-            const ia = tf.a / s2, ib = tf.b / s2;
-            const invTx = -(ia * tf.tx + ib * tf.ty);
-            const invTy = -(-ib * tf.tx + ia * tf.ty);
-
-            // 重なり領域内に入っているはずの丸太本数を両写真でカウント
-            let inOverlap1 = 0;
+            let inOv1 = 0, inOv2 = 0;
             for (let i = 0; i < boxes1.length; i++) {
-                const p1 = boxes1[i];
-                const ux = tf.a * p1.cx - tf.b * p1.cy + tf.tx;
-                const uy = tf.b * p1.cx + tf.a * p1.cy + tf.ty;
-                if (ux >= margin2 && ux <= w2 - margin2 && uy >= margin2 && uy <= h2 - margin2) {
-                    inOverlap1++;
-                }
+                const p = applySim(tf, boxes1[i].cx, boxes1[i].cy);
+                if (p.x >= margin2 && p.x <= w2 - margin2 && p.y >= margin2 && p.y <= h2 - margin2) inOv1++;
             }
-            let inOverlap2 = 0;
             for (let i = 0; i < boxes2.length; i++) {
-                const p2 = boxes2[i];
-                const x1 = ia * p2.cx + ib * p2.cy + invTx;
-                const y1 = -ib * p2.cx + ia * p2.cy + invTy;
-                if (x1 >= margin1 && x1 <= w1 - margin1 && y1 >= margin1 && y1 <= h1 - margin1) {
-                    inOverlap2++;
-                }
+                const p = applySim(invTf, boxes2[i].cx, boxes2[i].cy);
+                if (p.x >= margin1 && p.x <= w1 - margin1 && p.y >= margin1 && p.y <= h1 - margin1) inOv2++;
             }
-
-            const prec1 = Math.min(1, matched.length / Math.max(1, inOverlap1));
-            const prec2 = Math.min(1, matched.length / Math.max(1, inOverlap2));
-            const f1Overlap = (2 * prec1 * prec2) / Math.max(1e-6, prec1 + prec2);
-
+            const prec1 = Math.min(1, matched.length / Math.max(1, inOv1));
+            const prec2 = Math.min(1, matched.length / Math.max(1, inOv2));
+            const f1 = (2 * prec1 * prec2) / Math.max(1e-6, prec1 + prec2);
             const meanNormErr = matched.reduce((s, m) => s + m.normErr, 0) / matched.length;
             const meanRadErr = matched.reduce((s, m) => s + m.radErr, 0) / matched.length;
             const avgErr = matched.reduce((s, m) => s + m.dist, 0) / matched.length;
 
-            // 幾何スコア（数だけでなく、重なり領域内の一致率とズレの小ささを強く重視）
-            const geoScore =
-                Math.sqrt(matched.length) *
-                (0.20 + 0.80 * f1Overlap) *
-                Math.exp(-meanNormErr * 2.2) *
-                Math.exp(-meanRadErr * 1.3);
-
-            // 画像パターン一致度（NCC）で1列ズレ・偽一致をシャットアウト
-            const vis = computeOverlapNCC(thumb1, thumb2, tf, logBounds1);
+            const geoScore = Math.sqrt(matched.length) * (0.20 + 0.80 * f1) * Math.exp(-meanNormErr * 2.2) * Math.exp(-meanRadErr * 1.3);
+            const vis = computeOverlapNCC(prevFrame.thumb, currThumb, tf, logBounds1, w1, h1);
             let visFactor = 1.0;
             if (vis.samples >= 40) {
                 visFactor = 0.12 + Math.max(0, vis.ncc) * 1.9;
-                if (vis.ncc < 0.20) visFactor *= 0.30; // 視覚的に全く合っていない候補を強く減点
+                if (vis.ncc < 0.20) visFactor *= 0.30;
             }
-
-            const totalScore = geoScore * visFactor;
-            if (!bestCand || totalScore > bestCand.totalScore) {
-                bestCand = {
-                    tf,
-                    matched,
-                    avgErr,
-                    f1Overlap,
-                    ncc: vis.ncc,
-                    totalScore,
-                    candCount: refinedList.length
-                };
+            const score = geoScore * visFactor;
+            if (!best || score > best.score) {
+                best = { tf, matched, avgErr, ncc: vis.ncc, score };
             }
         }
 
-        if (!bestCand) {
-            return { ok: false, reason: '有効なマッチング候補が得られませんでした', matched: [], tf: null };
+        // 品質ガード（誤連結でチェーン全体が崩れるのを防止）
+        if (!best || (best.ncc < 0.18 && best.matched.length < 6)) {
+            const pct = best ? Math.round(Math.max(0, best.ncc) * 100) : 0;
+            return { ok: false, reason: `連結の確信度が不足（一致度 ${pct}%）。重なりを増やして撮り直してください` };
         }
-
-        return { ok: true, ...bestCand };
+        return { ok: true, ...best };
     }
 
     // ==========================================
-    // 実行フロー＆結果描画
+    // フレーム追加・チェーン連結・重複除外コア処理
     // ==========================================
-    async function runAllExperiment() {
-        if (!photo1.canvas || !photo2.canvas) return;
-        btnRunMatch.disabled = true;
-        btnRunMatch.innerText = '⏳ 2枚を検知・照合中...';
+    async function addFrameCanvas(frameCanvas) {
+        const t0 = performance.now();
+        const boxes = await runInferenceOnCanvas(frameCanvas);
+        const sec = ((performance.now() - t0) / 1000).toFixed(2);
+        const thumb = buildGrayThumb(frameCanvas, 180);
+
+        if (boxes.length === 0) {
+            return { ok: false, reason: '丸太が検知できませんでした（0本）' };
+        }
+
+        // 1枚目：基準座標系（恒等変換）として登録
+        if (frames.length === 0) {
+            const f0 = {
+                index: 0,
+                canvas: frameCanvas,
+                thumb,
+                w: frameCanvas.width,
+                h: frameCanvas.height,
+                boxes,
+                globalTf: identitySim(),
+                localTf: identitySim(),
+                newCount: boxes.length,
+                dupCount: 0,
+                ncc: 1.0,
+                avgErr: 0,
+                sec
+            };
+            frames.push(f0);
+            boxes.forEach(b => {
+                globalLogs.push({
+                    id: `${0}_${globalLogs.length}`,
+                    frameIdx: 0,
+                    gx: b.cx, gy: b.cy,
+                    grx: b.rx, gry: b.ry, gr: b.r,
+                    gRot: 0, score: b.score
+                });
+            });
+            refreshAllViews();
+            return { ok: true, frame: f0 };
+        }
+
+        // 2枚目以降：直前フレームとマッチングしてグローバル変換を連鎖合成
+        const prevFrame = frames[frames.length - 1];
+        const mRes = matchFrames(prevFrame, boxes, frameCanvas.width, frameCanvas.height, thumb);
+        if (!mRes.ok) {
+            return { ok: false, reason: mRes.reason };
+        }
+
+        const tfCurrToPrev = invertSim(mRes.tf);
+        const globalTf = composeSim(prevFrame.globalTf, tfCurrToPrev);
+        const gScale = globalTf.scale;
+        const gRot = globalTf.rotRad;
+        const matchedCurrSet = new Set(mRes.matched.map(m => m.i2));
+
+        let newCount = 0;
+        let dupCount = 0;
+        const frameIdx = frames.length;
+        const newLogsToAdd = [];
+
+        for (let i = 0; i < boxes.length; i++) {
+            const b = boxes[i];
+            if (matchedCurrSet.has(i)) {
+                dupCount++;
+                continue;
+            }
+            const gp = applySim(globalTf, b.cx, b.cy);
+            const gr = b.r * gScale;
+
+            // 3枚以上にまたがる既存丸太とのグローバル重複も防止
+            let isGlobalDup = false;
+            for (let j = 0; j < globalLogs.length; j++) {
+                const ex = globalLogs[j];
+                const d = Math.hypot(gp.x - ex.gx, gp.y - ex.gy);
+                if (d < ((gr + ex.gr) * 0.5) * 0.65) {
+                    isGlobalDup = true;
+                    break;
+                }
+            }
+            if (isGlobalDup) {
+                dupCount++;
+                continue;
+            }
+
+            newCount++;
+            newLogsToAdd.push({
+                id: `${frameIdx}_${i}`,
+                frameIdx,
+                gx: gp.x, gy: gp.y,
+                grx: b.rx * gScale, gry: b.ry * gScale, gr,
+                gRot, score: b.score
+            });
+        }
+
+        const fNew = {
+            index: frameIdx,
+            canvas: frameCanvas,
+            thumb,
+            w: frameCanvas.width,
+            h: frameCanvas.height,
+            boxes,
+            globalTf,
+            localTf: mRes.tf,
+            newCount,
+            dupCount,
+            ncc: mRes.ncc,
+            avgErr: mRes.avgErr,
+            sec
+        };
+        frames.push(fNew);
+        globalLogs.push(...newLogsToAdd);
+        refreshAllViews();
+        return { ok: true, frame: fNew };
+    }
+
+    function undoLastFrame() {
+        if (frames.length === 0 || isProcessingFrame) return;
+        const removed = frames.pop();
+        globalLogs = globalLogs.filter(l => l.frameIdx < frames.length);
+        refreshAllViews();
+        drawGhostOverlay();
+        showCamToast(`↩️ ${removed.index + 1}枚目を取り消しました（現在 ${frames.length}枚 / ${globalLogs.length}本）`, '');
+        statusText.innerText = frames.length > 0
+            ? `↩️ 最後の1枚を取り消しました（現在 ${frames.length}枚・合計 ${globalLogs.length}本）`
+            : '「📷 連続撮影カメラ」または「🖼️ 写真を追加」から開始してください';
+        statusText.style.color = '#e65100';
+    }
+
+    function resetAllFrames() {
+        if (frames.length === 0 || isProcessingFrame) return;
+        if (!confirm(`連結中の ${frames.length}枚（${globalLogs.length}本）をすべてリセットしますか？`)) return;
+        frames = [];
+        globalLogs = [];
+        refreshAllViews();
+        drawGhostOverlay();
+        statusText.innerText = '🗑️ リセットしました。1枚目から撮影または選択してください';
         statusText.style.color = '#1565c0';
+    }
+
+    // ==========================================
+    // アルバムからの複数枚（または1枚ずつ）追加処理
+    // ==========================================
+    function loadFileToCanvas(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxSide = 1280;
+                    let w = img.naturalWidth || img.width;
+                    let h = img.naturalHeight || img.height;
+                    const scale = Math.min(1, maxSide / Math.max(w, h));
+                    w = Math.max(1, Math.round(w * scale));
+                    h = Math.max(1, Math.round(h * scale));
+                    const c = document.createElement('canvas');
+                    c.width = w; c.height = h;
+                    const cctx = c.getContext('2d', { willReadFrequently: true });
+                    cctx.imageSmoothingEnabled = true;
+                    cctx.imageSmoothingQuality = 'high';
+                    cctx.drawImage(img, 0, 0, w, h);
+                    resolve(c);
+                };
+                img.onerror = () => reject(new Error('画像の読込に失敗しました'));
+                img.src = ev.target.result;
+            };
+            reader.onerror = () => reject(new Error('ファイルの読込に失敗しました'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    document.getElementById('inputMultiFiles').addEventListener('change', async (e) => {
+        const fileList = Array.from(e.target.files || []);
+        e.target.value = '';
+        if (fileList.length === 0 || isProcessingFrame) return;
+
+        // 複数選択時はファイル名順で並べて順番に連結
+        fileList.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+        isProcessingFrame = true;
+        let okCnt = 0, failMsgs = [];
 
         try {
-            statusText.innerText = '⏳ 1枚目をAI検知中...';
-            const t1 = performance.now();
-            photo1.boxes = await runInferenceOnCanvas(photo1.canvas);
-            photo1.sec = ((performance.now() - t1) / 1000).toFixed(2);
-            document.getElementById('meta1').innerText = `検知 ${photo1.boxes.length}本 (${photo1.sec}秒)`;
+            for (let i = 0; i < fileList.length; i++) {
+                statusText.innerText = `⏳ ${i + 1} / ${fileList.length} 枚目を解析・連結中...`;
+                statusText.style.color = '#1565c0';
+                const c = await loadFileToCanvas(fileList[i]);
+                const res = await addFrameCanvas(c);
+                if (res.ok) {
+                    okCnt++;
+                } else {
+                    failMsgs.push(`${fileList[i].name}: ${res.reason}`);
+                }
+            }
 
-            statusText.innerText = '⏳ 2枚目をAI検知中...';
-            const t2 = performance.now();
-            photo2.boxes = await runInferenceOnCanvas(photo2.canvas);
-            photo2.sec = ((performance.now() - t2) / 1000).toFixed(2);
-            document.getElementById('meta2').innerText = `検知 ${photo2.boxes.length}本 (${photo2.sec}秒)`;
-
-            runMatchingAndRender();
+            if (failMsgs.length > 0) {
+                alert(`一部の写真で連結に失敗しました:\n` + failMsgs.join('\n'));
+            }
+            const modeLabel = (activeBackend === 'webgpu') ? 'WebGPU' : 'WASM';
+            statusText.innerText = `✅ ${okCnt}枚連結完了（${modeLabel}・全 ${frames.length}枚 / 合計 ${globalLogs.length}本）`;
+            statusText.style.color = '#2e7d32';
         } catch (err) {
-            console.error(err);
             alert('エラー: ' + err.message);
             statusText.innerText = 'エラー: ' + err.message;
             statusText.style.color = '#d32f2f';
         } finally {
-            btnRunMatch.disabled = false;
-            btnRunMatch.innerText = '⚡ 2枚を検知して星座マッチングを実行';
+            isProcessingFrame = false;
+        }
+    });
+
+    // ==========================================
+    // フルスクリーン連続撮影カメラ ＋ 水準器 ＋ 前回端ゴースト
+    // ==========================================
+    async function openContinuousCamera() {
+        const modal = document.getElementById('cameraModal');
+        modal.style.display = 'flex';
+        updateCameraHeader();
+
+        // モデルを裏で先読み（初回シャッターを高速化）
+        ensureOnnxSession().catch(() => {});
+
+        // iOSのセンサー許可もユーザー操作のこのタイミングで試行
+        requestTiltPermission(true);
+
+        try {
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(t => t.stop());
+                mediaStream = null;
+            }
+            mediaStream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: { ideal: 'environment' },
+                    width: { ideal: 1920 },
+                    height: { ideal: 1080 }
+                },
+                audio: false
+            });
+            const video = document.getElementById('camVideo');
+            video.srcObject = mediaStream;
+            await video.play();
+
+            setTimeout(() => {
+                syncGhostOverlayBounds();
+                drawGhostOverlay();
+            }, 150);
+            video.onloadedmetadata = () => {
+                syncGhostOverlayBounds();
+                drawGhostOverlay();
+            };
+
+            showCamToast(
+                frames.length === 0
+                    ? '1枚目を水平に構えて撮影してください'
+                    : `現在 ${frames.length}枚連結済。半透明ガイドに重ねて次を撮影してください`,
+                ''
+            );
+        } catch (err) {
+            alert('カメラを起動できませんでした: ' + err.message);
+            closeContinuousCamera();
         }
     }
 
-    function runMatchingAndRender() {
-        const tol = parseFloat(document.getElementById('matchTolerance').value) || 0.65;
-        const tM = performance.now();
-        const res = matchConstellationsV2(
-            photo1.boxes, photo2.boxes,
-            photo1.w, photo1.h, photo2.w, photo2.h,
-            photo1.thumb, photo2.thumb,
-            tol
-        );
-        const matchMs = Math.round(performance.now() - tM);
-        lastMatchResult = res;
+    function closeContinuousCamera() {
+        if (mediaStream) {
+            mediaStream.getTracks().forEach(t => t.stop());
+            mediaStream = null;
+        }
+        const video = document.getElementById('camVideo');
+        if (video) video.srcObject = null;
+        document.getElementById('cameraModal').style.display = 'none';
+        if (frames.length > 0) {
+            statusText.innerText = `✅ 全 ${frames.length}枚を連結済み（重複除外後 ${globalLogs.length}本）`;
+            statusText.style.color = '#2e7d32';
+        }
+    }
 
-        document.getElementById('resultCard').style.display = 'block';
-        document.getElementById('detailCard').style.display = 'block';
+    function updateCameraHeader() {
+        document.getElementById('camSummaryPill').innerText = `${frames.length}枚 / ${globalLogs.length}本`;
+        document.getElementById('camDirPill').innerText = (moveDirection === 'LR') ? '左→右' : '右→左';
+        document.getElementById('btnCamUndo').disabled = (frames.length === 0);
+    }
 
-        const modeLabel = (activeBackend === 'webgpu') ? 'WebGPU' : 'WASM';
+    function syncGhostOverlayBounds() {
+        const video = document.getElementById('camVideo');
+        const ghost = document.getElementById('ghostOverlay');
+        const stage = document.getElementById('camStage');
+        if (!video || !ghost || !stage || document.getElementById('cameraModal').style.display !== 'flex') return;
 
-        if (!res.ok) {
-            document.getElementById('resMergedTotal').innerText = '-';
-            document.getElementById('resCount1').innerText = photo1.boxes.length;
-            document.getElementById('resCount2').innerText = photo2.boxes.length;
-            document.getElementById('resNew2').innerText = '-';
-            document.getElementById('resDup2').innerText = '-';
-            ['pPairs','pDx','pRot','pScale','pErr','pNcc'].forEach(id => document.getElementById(id).innerText = '-');
-            statusText.innerText = `⚠️ マッチング失敗: ${res.reason}`;
-            statusText.style.color = '#d32f2f';
-            drawIndividualViews(null);
-            clearMergedCanvas('一致する星座パターンが見つかりませんでした');
-            return;
+        const vRect = video.getBoundingClientRect();
+        const sRect = stage.getBoundingClientRect();
+        if (vRect.width < 10 || vRect.height < 10) return;
+
+        ghost.style.left = `${vRect.left - sRect.left}px`;
+        ghost.style.top = `${vRect.top - sRect.top}px`;
+        ghost.style.width = `${vRect.width}px`;
+        ghost.style.height = `${vRect.height}px`;
+        ghost.width = Math.round(vRect.width);
+        ghost.height = Math.round(vRect.height);
+        drawGhostOverlay();
+    }
+
+    function updateGhostOpacity(val) {
+        ghostOpacity = parseInt(val, 10) / 100;
+        document.getElementById('ghostAlphaVal').innerText = `${val}%`;
+        drawGhostOverlay();
+    }
+
+    function drawGhostOverlay() {
+        const ghost = document.getElementById('ghostOverlay');
+        if (!ghost || ghost.width < 10 || ghost.height < 10) return;
+        const gctx = ghost.getContext('2d');
+        gctx.clearRect(0, 0, ghost.width, ghost.height);
+
+        if (frames.length === 0 || ghostOpacity <= 0) return;
+        const last = frames[frames.length - 1];
+        const gw = ghost.width, gh = ghost.height;
+        const stripW = Math.round(gw * GHOST_RATIO);
+        const srcStripW = Math.round(last.w * GHOST_RATIO);
+
+        gctx.save();
+        gctx.globalAlpha = ghostOpacity;
+        if (moveDirection === 'LR') {
+            // 左→右移動：前回の「右端35%」を画面の「左端35%」へ表示
+            gctx.drawImage(last.canvas, last.w - srcStripW, 0, srcStripW, last.h, 0, 0, stripW, gh);
+        } else {
+            // 右→左移動：前回の「左端35%」を画面の「右端35%」へ表示
+            gctx.drawImage(last.canvas, 0, 0, srcStripW, last.h, gw - stripW, 0, stripW, gh);
+        }
+        gctx.restore();
+
+        // 重ね合わせ境界線とガイド文字
+        const lineX = (moveDirection === 'LR') ? stripW : (gw - stripW);
+        gctx.save();
+        gctx.strokeStyle = '#00e5ff';
+        gctx.lineWidth = 2;
+        gctx.setLineDash([8, 6]);
+        gctx.beginPath();
+        gctx.moveTo(lineX, 0);
+        gctx.lineTo(lineX, gh);
+        gctx.stroke();
+
+        gctx.setLineDash([]);
+        gctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+        const label = (moveDirection === 'LR') ? '◀ 前回の右端（ここに重ねる）' : '前回の左端（ここに重ねる） ▶';
+        gctx.font = 'bold 12px sans-serif';
+        const tw = gctx.measureText(label).width;
+        const lx = (moveDirection === 'LR') ? 8 : Math.max(8, gw - tw - 18);
+        gctx.fillRect(lx, gh - 30, tw + 12, 22);
+        gctx.fillStyle = '#00e5ff';
+        gctx.fillText(label, lx + 6, gh - 15);
+        gctx.restore();
+    }
+
+    function showCamToast(msg, type) {
+        const el = document.getElementById('camToast');
+        el.innerText = msg;
+        el.className = type || '';
+        el.style.display = 'block';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3600);
+    }
+
+    async function captureAndLinkFrame() {
+        if (isProcessingFrame) return;
+        const video = document.getElementById('camVideo');
+        if (!video || video.videoWidth < 10) return;
+
+        isProcessingFrame = true;
+        const btn = document.getElementById('btnShutter');
+        btn.disabled = true;
+
+        // シャッターフラッシュ演出
+        const flash = document.getElementById('camFlash');
+        flash.style.opacity = '0.75';
+        setTimeout(() => { flash.style.opacity = '0'; }, 100);
+
+        try {
+            const maxSide = 1280;
+            let w = video.videoWidth, h = video.videoHeight;
+            const scale = Math.min(1, maxSide / Math.max(w, h));
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
+
+            const cap = document.createElement('canvas');
+            cap.width = w; cap.height = h;
+            const cctx = cap.getContext('2d', { willReadFrequently: true });
+            cctx.imageSmoothingEnabled = true;
+            cctx.imageSmoothingQuality = 'high';
+            cctx.drawImage(video, 0, 0, w, h);
+
+            showCamToast('⏳ AI検知＆星座マッチング中...', '');
+            const res = await addFrameCanvas(cap);
+
+            // iOS SafariでWebGPU推論直後にカメラ映像が停止した場合の自動復帰ガード
+            if (video.paused && mediaStream) {
+                video.play().catch(() => {});
+            }
+
+            if (res.ok) {
+                const f = res.frame;
+                const nccPct = Math.round(Math.max(0, f.ncc) * 100);
+                const msg = (f.index === 0)
+                    ? `✅ 1枚目OK！ ${f.newCount}本検知（${f.sec}秒）→ ガイドに合わせて次を撮影`
+                    : `✅ ${f.index + 1}枚目連結OK！ +${f.newCount}本（重複${f.dupCount}除外 / 一致度${nccPct}%）`;
+                showCamToast(msg, 'ok');
+                syncGhostOverlayBounds();
+                drawGhostOverlay();
+            } else {
+                showCamToast(`⚠️ 連結失敗（破棄）：${res.reason}`, 'err');
+            }
+        } catch (err) {
+            showCamToast('エラー: ' + err.message, 'err');
+        } finally {
+            isProcessingFrame = false;
+            btn.disabled = false;
+            updateCameraHeader();
+        }
+    }
+
+    // ==========================================
+    // 水準器（重力加速度ベクトル計算でジンバルロック完全回避）
+    // ==========================================
+    async function requestTiltPermission(silent = false) {
+        if (sensorActive) return;
+        try {
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                const res = await DeviceMotionEvent.requestPermission();
+                if (res !== 'granted') {
+                    if (!silent) alert('水準器を使うには動作と方向のアクセスを許可してください');
+                    return;
+                }
+            }
+            window.addEventListener('devicemotion', handleDeviceMotion);
+            sensorActive = true;
+            const btn = document.getElementById('btnSensorPerm');
+            btn.innerText = '📐 水準器ON';
+            btn.style.background = '#2e7d32';
+        } catch (e) {
+            if (!silent) console.warn('Sensor perm error:', e);
+        }
+    }
+
+    function handleDeviceMotion(ev) {
+        const g = ev.accelerationIncludingGravity;
+        if (!g || g.x === null || g.y === null || g.z === null) return;
+
+        // 画面の向きに応じて「画面の左右軸(sx)・上下軸(sy)・前後軸(sz)」へ変換
+        const angle = (screen.orientation && typeof screen.orientation.angle === 'number')
+            ? screen.orientation.angle
+            : (typeof window.orientation === 'number' ? window.orientation : 0);
+
+        let sx = g.x, sy = g.y;
+        const sz = g.z;
+        if (angle === 90) { sx = -g.y; sy = g.x; }
+        else if (angle === -90 || angle === 270) { sx = g.y; sy = -g.x; }
+        else if (angle === 180) { sx = -g.x; sy = -g.y; }
+
+        // 左右の傾き（0°が水平）と、前後のあおり（0°が正面垂直）
+        const rawRoll = Math.atan2(sx, Math.max(0.5, Math.abs(sy))) * (180 / Math.PI);
+        const rawPitch = Math.atan2(sz, Math.max(0.5, Math.hypot(sx, sy))) * (180 / Math.PI);
+
+        if (!hasMotionSample) {
+            smoothRoll = rawRoll;
+            smoothPitch = rawPitch;
+            hasMotionSample = true;
+        } else {
+            smoothRoll = smoothRoll * 0.78 + rawRoll * 0.22;
+            smoothPitch = smoothPitch * 0.78 + rawPitch * 0.22;
         }
 
-        const dupCount = res.matched.length;
-        const new2Count = photo2.boxes.length - dupCount;
-        const mergedTotal = photo1.boxes.length + new2Count;
+        const rollOk = Math.abs(smoothRoll) <= 3.0;
+        const pitchOk = Math.abs(smoothPitch) <= 8.0;
+        const allOk = rollOk && pitchOk;
 
-        const s2 = res.tf.a * res.tf.a + res.tf.b * res.tf.b;
-        const shiftX = -(res.tf.a * res.tf.tx + res.tf.b * res.tf.ty) / s2;
-        const rotDeg = (res.tf.rotRad * 180 / Math.PI).toFixed(1);
-        const scalePct = (res.tf.scale * 100).toFixed(1);
-        const nccPct = Math.round(Math.max(0, res.ncc) * 100);
+        const bar = document.getElementById('rollBar');
+        bar.style.transform = `rotate(${Math.max(-35, Math.min(35, -smoothRoll)).toFixed(1)}deg)`;
+        bar.classList.toggle('is-level', rollOk);
 
-        document.getElementById('resMergedTotal').innerText = mergedTotal;
-        document.getElementById('resCount1').innerText = photo1.boxes.length;
-        document.getElementById('resCount2').innerText = photo2.boxes.length;
-        document.getElementById('resNew2').innerText = new2Count;
-        document.getElementById('resDup2').innerText = dupCount;
+        const bubble = document.getElementById('pitchBubble');
+        const clampedPitch = Math.max(-25, Math.min(25, smoothPitch));
+        const pct = 50 + (clampedPitch / 25) * 42;
+        bubble.style.top = `${pct.toFixed(1)}%`;
+        bubble.classList.toggle('is-level', pitchOk);
 
-        document.getElementById('pPairs').innerText = `${dupCount}組`;
-        document.getElementById('pDx').innerText = `${Math.round(shiftX)}px`;
-        document.getElementById('pRot').innerText = `${rotDeg}°`;
-        document.getElementById('pScale').innerText = `${scalePct}%`;
-        document.getElementById('pErr').innerText = `${res.avgErr.toFixed(1)}px`;
-        const nccCell = document.getElementById('pNcc');
-        nccCell.innerText = `${nccPct}%`;
-        nccCell.style.color = nccPct >= 55 ? '#2e7d32' : (nccPct >= 35 ? '#e65100' : '#c62828');
-        nccCell.style.fontWeight = 'bold';
+        const readout = document.getElementById('levelReadout');
+        readout.classList.toggle('is-level', allOk);
+        readout.innerText = allOk
+            ? `✅ 水平・垂直OK（傾き ${smoothRoll.toFixed(1)}° / あおり ${smoothPitch.toFixed(1)}°）`
+            : `📐 傾き ${smoothRoll.toFixed(1)}° / あおり ${smoothPitch.toFixed(1)}°`;
+    }
 
-        statusText.innerText = `✅ マッチング成功！（${modeLabel}・照合 ${matchMs}ms / 画像一致度 ${nccPct}%）重複 ${dupCount}本除外 → 合計 ${mergedTotal}本`;
-        statusText.style.color = nccPct >= 45 ? '#2e7d32' : '#e65100';
+    // ==========================================
+    // 結果UI・全天星座マップ・座標ベース合成写真描画
+    // ==========================================
+    function refreshAllViews() {
+        const hasFrames = frames.length > 0;
+        document.getElementById('resultCard').style.display = hasFrames ? 'block' : 'none';
+        document.getElementById('btnUndoFrame').disabled = !hasFrames;
+        document.getElementById('btnResetAll').disabled = !hasFrames;
+        updateCameraHeader();
 
-        setMergedViewMode(mergedViewMode);
-        drawIndividualViews(res);
+        if (!hasFrames) return;
+
+        const rawTotal = frames.reduce((s, f) => s + f.boxes.length, 0);
+        const dupTotal = frames.reduce((s, f) => s + f.dupCount, 0);
+        document.getElementById('resFrameCount').innerText = frames.length;
+        document.getElementById('resTotalLogs').innerText = globalLogs.length;
+        document.getElementById('resRawTotal').innerText = rawTotal;
+        document.getElementById('resDupTotal').innerText = dupTotal;
+
+        const tbody = document.getElementById('frameTableBody');
+        tbody.innerHTML = frames.map((f, idx) => {
+            const color = FRAME_COLORS[idx % FRAME_COLORS.length];
+            const nccStr = idx === 0 ? '基準' : `${Math.round(Math.max(0, f.ncc) * 100)}%`;
+            const rotStr = idx === 0 ? '0.0°' : `${(f.globalTf.rotRad * 180 / Math.PI).toFixed(1)}°`;
+            const sclStr = idx === 0 ? '100%' : `${(f.globalTf.scale * 100).toFixed(1)}%`;
+            return `<tr>
+                <td><span class="color-chip" style="background:${color};"></span>${idx + 1}</td>
+                <td>${f.boxes.length}</td>
+                <td style="color:#2e7d32; font-weight:bold;">+${f.newCount}</td>
+                <td style="color:#c62828;">${f.dupCount}</td>
+                <td><b>${nccStr}</b></td>
+                <td>${rotStr}</td>
+                <td>${sclStr}</td>
+            </tr>`;
+        }).join('');
+
+        renderMergedCanvas();
     }
 
     function setMergedViewMode(mode) {
         mergedViewMode = mode;
-        document.getElementById('tabConstellation').classList.toggle('active', mode === 'constellation');
         document.getElementById('tabOverlay').classList.toggle('active', mode === 'overlay');
-        document.getElementById('mergedLegend').style.display = (mode === 'constellation') ? 'flex' : 'none';
-        document.getElementById('overlaySliderBox').style.display = (mode === 'overlay') ? 'flex' : 'none';
-        if (lastMatchResult && lastMatchResult.ok) drawMergedView(lastMatchResult);
+        document.getElementById('tabConstellation').classList.toggle('active', mode === 'constellation');
+        document.getElementById('overlayCtrlBox').style.display = (mode === 'overlay') ? 'flex' : 'none';
+        renderMergedCanvas();
     }
 
     function updateOverlayAlpha(val) {
         overlayAlpha = parseInt(val, 10) / 100;
         document.getElementById('overlayAlphaVal').innerText = `${val}%`;
-        if (lastMatchResult && lastMatchResult.ok && mergedViewMode === 'overlay') {
-            drawMergedView(lastMatchResult);
-        }
+        if (mergedViewMode === 'overlay') renderMergedCanvas();
     }
 
-    function clearMergedCanvas(msg) {
-        const mc = document.getElementById('mergedCanvas');
-        mc.width = 800; mc.height = 240;
-        const mctx = mc.getContext('2d');
-        mctx.fillStyle = '#111';
-        mctx.fillRect(0, 0, mc.width, mc.height);
-        mctx.fillStyle = '#ffcc80';
-        mctx.font = 'bold 20px sans-serif';
-        mctx.textAlign = 'center';
-        mctx.fillText(msg, mc.width / 2, mc.height / 2);
-    }
+    function renderMergedCanvas() {
+        if (frames.length === 0) return;
 
-    function drawIndividualViews(res) {
-        const map1ToPair = new Map();
-        const map2ToPair = new Map();
-        if (res && res.ok) {
-            res.matched.forEach((m, idx) => {
-                map1ToPair.set(m.i1, idx + 1);
-                map2ToPair.set(m.i2, idx + 1);
-            });
-        }
-
-        // 1枚目
-        const c1 = document.getElementById('canvas1');
-        c1.width = photo1.w; c1.height = photo1.h;
-        const ctx1 = c1.getContext('2d');
-        ctx1.drawImage(photo1.canvas, 0, 0);
-        photo1.boxes.forEach((b, i) => {
-            const pairNo = map1ToPair.get(i);
-            const color = pairNo ? '#00e5ff' : '#39ff14';
-            drawEllipseMark(ctx1, b, color, pairNo ? `#${pairNo}` : null);
+        // 全フレームの4隅からグローバル境界を算出
+        const corners = [];
+        frames.forEach(f => {
+            const pts = [
+                applySim(f.globalTf, 0, 0),
+                applySim(f.globalTf, f.w, 0),
+                applySim(f.globalTf, 0, f.h),
+                applySim(f.globalTf, f.w, f.h)
+            ];
+            corners.push(...pts);
         });
 
-        // 2枚目
-        const c2 = document.getElementById('canvas2');
-        c2.width = photo2.w; c2.height = photo2.h;
-        const ctx2 = c2.getContext('2d');
-        ctx2.drawImage(photo2.canvas, 0, 0);
-        photo2.boxes.forEach((b, i) => {
-            const pairNo = map2ToPair.get(i);
-            const color = pairNo ? '#9e9e9e' : '#39ff14';
-            drawEllipseMark(ctx2, b, color, pairNo ? `#${pairNo}` : null, !!pairNo);
-        });
-    }
-
-    function drawEllipseMark(targetCtx, b, color, label, isDimmed = false) {
-        targetCtx.save();
-        targetCtx.beginPath();
-        targetCtx.ellipse(b.cx, b.cy, b.rx, b.ry, 0, 0, 2 * Math.PI);
-        if (isDimmed) {
-            targetCtx.fillStyle = 'rgba(158, 158, 158, 0.35)';
-            targetCtx.fill();
-        }
-        targetCtx.strokeStyle = color;
-        targetCtx.lineWidth = isDimmed ? 2 : 3;
-        targetCtx.stroke();
-
-        if (label) {
-            const fs = Math.max(13, Math.min(20, Math.round(b.r * 0.75)));
-            targetCtx.font = `bold ${fs}px Arial`;
-            targetCtx.textAlign = 'center';
-            targetCtx.textBaseline = 'middle';
-            targetCtx.lineWidth = 3;
-            targetCtx.strokeStyle = '#000';
-            targetCtx.strokeText(label, b.cx, b.cy);
-            targetCtx.fillStyle = isDimmed ? '#e0e0e0' : '#00e5ff';
-            targetCtx.fillText(label, b.cx, b.cy);
-        }
-        targetCtx.restore();
-    }
-
-    function drawMergedView(res) {
-        const tf = res.tf;
-        const s2 = tf.a * tf.a + tf.b * tf.b;
-        const ia = tf.a / s2;
-        const ib = tf.b / s2;
-        const invTx = -(ia * tf.tx + ib * tf.ty);
-        const invTy = -(-ib * tf.tx + ia * tf.ty);
-
-        const to1 = (u, v) => ({
-            x: ia * u + ib * v + invTx,
-            y: -ib * u + ia * v + invTy
-        });
-
-        const corners = [
-            { x: 0, y: 0 }, { x: photo1.w, y: 0 }, { x: 0, y: photo1.h }, { x: photo1.w, y: photo1.h },
-            to1(0, 0), to1(photo2.w, 0), to1(0, photo2.h), to1(photo2.w, photo2.h)
-        ];
         const minX = Math.min(...corners.map(p => p.x));
         const maxX = Math.max(...corners.map(p => p.x));
         const minY = Math.min(...corners.map(p => p.y));
         const maxY = Math.max(...corners.map(p => p.y));
 
-        const worldW = maxX - minX;
-        const worldH = maxY - minY;
+        const worldW = Math.max(1, maxX - minX);
+        const worldH = Math.max(1, maxY - minY);
         const pad = 20;
-        const maxCanvasW = 1400;
-        const drawScale = Math.min(1, (maxCanvasW - pad * 2) / Math.max(1, worldW));
+        const maxOutW = 1600;
+        const maxOutH = 1200;
+        const drawScale = Math.min(1, (maxOutW - pad * 2) / worldW, (maxOutH - pad * 2) / worldH);
 
         const mc = document.getElementById('mergedCanvas');
         mc.width = Math.max(200, Math.round(worldW * drawScale + pad * 2));
@@ -1290,63 +1611,65 @@
         mctx.translate(pad - minX * drawScale, pad - minY * drawScale);
         mctx.scale(drawScale, drawScale);
 
+        const showBoxes = document.getElementById('chkShowBoxes').checked;
+
         if (mergedViewMode === 'overlay') {
-            mctx.drawImage(photo1.canvas, 0, 0);
-            mctx.save();
-            mctx.globalAlpha = overlayAlpha;
-            mctx.transform(ia, -ib, ib, ia, invTx, invTy);
-            mctx.drawImage(photo2.canvas, 0, 0);
-            mctx.restore();
+            frames.forEach((f, idx) => {
+                const T = f.globalTf;
+                mctx.save();
+                mctx.globalAlpha = (idx === 0) ? 1.0 : overlayAlpha;
+                mctx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
+                mctx.drawImage(f.canvas, 0, 0);
+                mctx.restore();
 
-            // 1枚目・2枚目の撮影枠
-            mctx.strokeStyle = 'rgba(57, 255, 20, 0.75)';
-            mctx.lineWidth = 3 / drawScale;
-            mctx.strokeRect(0, 0, photo1.w, photo1.h);
+                // フレーム境界の点線枠
+                mctx.save();
+                mctx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
+                mctx.strokeStyle = FRAME_COLORS[idx % FRAME_COLORS.length];
+                mctx.globalAlpha = 0.7;
+                mctx.lineWidth = 2.5 / drawScale;
+                if (idx > 0) mctx.setLineDash([12 / drawScale, 8 / drawScale]);
+                mctx.strokeRect(0, 0, f.w, f.h);
+                mctx.restore();
+            });
 
-            mctx.save();
-            mctx.transform(ia, -ib, ib, ia, invTx, invTy);
-            mctx.strokeStyle = 'rgba(255, 234, 0, 0.9)';
-            mctx.setLineDash([12 / drawScale, 8 / drawScale]);
-            mctx.lineWidth = 3 / drawScale;
-            mctx.strokeRect(0, 0, photo2.w, photo2.h);
-            mctx.restore();
+            if (showBoxes) {
+                globalLogs.forEach(l => {
+                    const color = FRAME_COLORS[l.frameIdx % FRAME_COLORS.length];
+                    mctx.beginPath();
+                    mctx.ellipse(l.gx, l.gy, l.grx, l.gry, l.gRot, 0, 2 * Math.PI);
+                    mctx.strokeStyle = color;
+                    mctx.lineWidth = 2 / drawScale;
+                    mctx.stroke();
+                });
+            }
         } else {
-            // 🌌 全天の星座マップ（楕円プロット）
-            mctx.strokeStyle = 'rgba(255,255,255,0.18)';
-            mctx.lineWidth = 2 / drawScale;
-            mctx.strokeRect(0, 0, photo1.w, photo1.h);
-            mctx.save();
-            mctx.transform(ia, -ib, ib, ia, invTx, invTy);
-            mctx.setLineDash([10 / drawScale, 8 / drawScale]);
-            mctx.strokeRect(0, 0, photo2.w, photo2.h);
-            mctx.restore();
+            // 🌌 全天の星座マップ（フレーム別色分け）
+            frames.forEach((f, idx) => {
+                const T = f.globalTf;
+                mctx.save();
+                mctx.transform(T.a, T.b, -T.b, T.a, T.tx, T.ty);
+                mctx.strokeStyle = FRAME_COLORS[idx % FRAME_COLORS.length];
+                mctx.globalAlpha = 0.35;
+                mctx.lineWidth = 2 / drawScale;
+                if (idx > 0) mctx.setLineDash([10 / drawScale, 8 / drawScale]);
+                mctx.strokeRect(0, 0, f.w, f.h);
+                mctx.restore();
+            });
 
-            const matched1Set = new Set(res.matched.map(m => m.i1));
-            const matched2Set = new Set(res.matched.map(m => m.i2));
-
-            photo1.boxes.forEach((b, i) => {
-                const isDup = matched1Set.has(i);
+            globalLogs.forEach(l => {
+                const color = FRAME_COLORS[l.frameIdx % FRAME_COLORS.length];
                 mctx.beginPath();
-                mctx.ellipse(b.cx, b.cy, b.rx, b.ry, 0, 0, 2 * Math.PI);
-                mctx.fillStyle = isDup ? 'rgba(0, 229, 255, 0.45)' : 'rgba(57, 255, 20, 0.45)';
+                mctx.ellipse(l.gx, l.gy, l.grx, l.gry, l.gRot, 0, 2 * Math.PI);
+                mctx.fillStyle = color;
+                mctx.globalAlpha = 0.42;
                 mctx.fill();
-                mctx.strokeStyle = isDup ? '#00e5ff' : '#39ff14';
+                mctx.globalAlpha = 0.95;
+                mctx.strokeStyle = color;
                 mctx.lineWidth = 2 / drawScale;
                 mctx.stroke();
             });
-
-            const invScale = 1 / tf.scale;
-            photo2.boxes.forEach((b, i) => {
-                if (matched2Set.has(i)) return;
-                const p = to1(b.cx, b.cy);
-                mctx.beginPath();
-                mctx.ellipse(p.x, p.y, b.rx * invScale, b.ry * invScale, -tf.rotRad, 0, 2 * Math.PI);
-                mctx.fillStyle = 'rgba(255, 234, 0, 0.45)';
-                mctx.fill();
-                mctx.strokeStyle = '#ffea00';
-                mctx.lineWidth = 2 / drawScale;
-                mctx.stroke();
-            });
+            mctx.globalAlpha = 1.0;
         }
 
         mctx.restore();
