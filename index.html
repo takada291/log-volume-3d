@@ -25,6 +25,7 @@
 
     <style>
         body { font-family: -apple-system, sans-serif; padding: 10px; background: #fdf5e6; color: #333; margin: 0; padding-bottom: 44px; }
+        .app-shell { max-width: 1240px; margin: 0 auto; }
         .card { background: white; padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 14px; }
         .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #8b4513; padding-bottom: 6px; margin-bottom: 10px; gap: 6px; }
         .header-right { display: flex; align-items: center; gap: 6px; }
@@ -119,7 +120,7 @@
 
         /* 3D楕円椪積ビューワー */
         .viewer3d-box { background: #111827; border: 2px solid #374151; border-radius: 10px; padding: 8px; margin-bottom: 10px; color: #fff; }
-        .viewer3d-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.8em; gap: 6px; }
+        .viewer3d-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.78em; gap: 4px 8px; }
         #canvas3d { display: block; width: 100%; height: 255px; border-radius: 6px; background: #0f172a; touch-action: none; cursor: grab; }
         #canvas3d:active { cursor: grabbing; }
         .v3d-btns { display: flex; gap: 5px; margin-top: 7px; }
@@ -128,9 +129,9 @@
 
         /* 2D配置マップ（地理院タイル＋赤丸・全椪積表示） */
         .map2d-box { background: #e0f2f1; border: 2px solid #80cbc4; border-radius: 10px; padding: 8px; margin-bottom: 10px; }
-        .map2d-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 0.8em; font-weight: bold; color: #004d40; }
-        .map2d-layer-btns { display: flex; gap: 4px; }
-        .map-mini-btn { padding: 4px 8px; border: 1px solid #00796b; border-radius: 5px; background: #fff; color: #00695c; font-size: 0.86em; font-weight: bold; cursor: pointer; touch-action: manipulation; }
+        .map2d-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-bottom: 6px; font-size: 0.78em; font-weight: bold; color: #004d40; }
+        .map2d-layer-btns { display: flex; gap: 4px; flex-shrink: 0; }
+        .map-mini-btn { padding: 4px 8px; border: 1px solid #00796b; border-radius: 5px; background: #fff; color: #00695c; font-size: 0.88em; font-weight: bold; cursor: pointer; touch-action: manipulation; white-space: nowrap; flex-shrink: 0; }
         .map-mini-btn.active { background: #00796b; color: #fff; }
         #canvas2dMap { display: block; width: 100%; height: 225px; border-radius: 6px; background: #1e293b; border: 1px solid #4db6ac; touch-action: none; cursor: grab; }
         #canvas2dMap.picking { cursor: crosshair; border: 2px solid #d32f2f; }
@@ -199,46 +200,70 @@
         .cam-side-btn { flex: 1; padding: 10px 6px; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 10px; background: rgba(255,255,255,0.12); color: #fff; font-weight: bold; font-size: 0.82em; cursor: pointer; touch-action: manipulation; }
         .cam-side-btn:disabled { opacity: 0.35; cursor: not-allowed; }
         .cam-side-btn.finish { background: #2e7d32; border-color: #69f0ae; }
-        .shutter-btn { width: 68px; height: 68px; border-radius: 50%; border: 4px solid #fff; background: #e53935; cursor: pointer; flex-shrink: 0; box-shadow: 0 0 12px rgba(229,57,53,0.6); touch-action: manipulation; }
+        .shutter-btn { width: 68px; height: 68px; border-radius: 50%; border: 4px solid #fff; background: #e53935; cursor: pointer; flex-shrink: 0; box-shadow: 0 0 12px rgba(229,57,53,0.6); touch-action: manipulation; color: #fff; font-weight: bold; font-size: 0.75em; display: flex; align-items: center; justify-content: center; padding: 0; }
         .shutter-btn:active { transform: scale(0.93); }
-        .shutter-btn:disabled { background: #757575; border-color: #bdbdbd; }
+        .shutter-btn:disabled { background: #757575; border-color: #bdbdbd; box-shadow: none; }
+        .shutter-btn.processing { background: #ef6c00 !important; border-color: #ffe082 !important; animation: shutterPulse 1.0s infinite ease-in-out; }
+        @keyframes shutterPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.92); } }
+
+        /* ========== タブレット横画面・PC向け 2カラム対応（幅840px以上） ========== */
+        .two-col-grid, .dash-grid { display: block; }
+        @media (min-width: 840px) {
+            body { padding: 14px 18px 48px; }
+            .card { padding: 16px 18px; }
+            .top-bar-grid { display: grid; grid-template-columns: 230px 1fr 1.15fr; gap: 10px; align-items: stretch; margin-bottom: 6px; }
+            .top-bar-grid .dir-bar { margin-bottom: 0; }
+            .top-bar-grid .action-row { margin-bottom: 0; }
+            .two-col-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(300px, 0.92fr); gap: 16px; align-items: start; }
+            .dash-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr); gap: 16px; align-items: start; }
+            .result-banner { display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 10px 16px; gap: 12px; }
+            .result-banner-left { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+            .result-banner-right { text-align: right; }
+            #canvas3d { height: 330px; }
+            #canvas2dMap { height: 280px; }
+            .record-table-wrap { max-height: 260px; }
+            .dash-col-left .map2d-box { margin-bottom: 0; }
+        }
     </style>
 </head>
 <body>
+<div class="app-shell">
 
 <!-- 1. 撮影・読込カード -->
 <div class="card">
     <div class="header">
-        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.6.1 3D＆2Dマップ</span></h2>
+        <h2>丸太材積 <span style="font-size:0.74em; color:#2e7d32;">v0.6.2 2カラム対応</span></h2>
         <div class="header-right">
             <span class="badge" id="backendBadge">⚡ WebGPU対応 ⇄</span>
             <button type="button" class="settings-btn" onclick="openSettings()">⚙️ 設定</button>
         </div>
     </div>
 
-    <div class="dir-bar">
-        <span>🚶 移動方向</span>
-        <div class="dir-btns">
-            <button type="button" class="dir-btn active" id="dirLR" onclick="setMoveDirection('LR')">左 → 右</button>
-            <button type="button" class="dir-btn" id="dirRL" onclick="setMoveDirection('RL')">右 → 左</button>
+    <div class="top-bar-grid">
+        <div class="dir-bar">
+            <span>🚶 移動方向</span>
+            <div class="dir-btns">
+                <button type="button" class="dir-btn active" id="dirLR" onclick="setMoveDirection('LR')">左 → 右</button>
+                <button type="button" class="dir-btn" id="dirRL" onclick="setMoveDirection('RL')">右 → 左</button>
+            </div>
         </div>
-    </div>
 
-    <div class="action-row">
-        <button type="button" class="btn btn-green" id="btnOpenCamera" onclick="openContinuousCamera()">📷 連続撮影カメラ</button>
-        <label class="btn btn-cyan" style="cursor:pointer;">
-            🖼️ 写真を追加（複数）
-            <input type="file" id="inputMultiFiles" accept="image/*" multiple style="display:none;">
-        </label>
-    </div>
+        <div class="action-row">
+            <button type="button" class="btn btn-green" id="btnOpenCamera" onclick="openContinuousCamera()">📷 連続撮影カメラ</button>
+            <label class="btn btn-cyan" style="cursor:pointer;">
+                🖼️ 写真を追加（複数）
+                <input type="file" id="inputMultiFiles" accept="image/*" multiple style="display:none;">
+            </label>
+        </div>
 
-    <div class="action-row" style="margin-bottom:4px;">
-        <label class="btn btn-purple" style="padding:8px; font-size:0.84rem; cursor:pointer; flex:1.3;">
-            📂 3D JSON読込（複数可）
-            <input type="file" id="inputJsonFiles" accept=".json,application/json" multiple style="display:none;">
-        </label>
-        <button type="button" class="btn btn-orange" id="btnUndoFrame" onclick="undoLastFrame()" disabled style="padding:8px; font-size:0.82rem;">↩️ 1枚取消</button>
-        <button type="button" class="btn btn-gray" id="btnResetAll" onclick="resetAllFrames()" disabled style="padding:8px; font-size:0.82rem;">🗑️ リセット</button>
+        <div class="action-row" style="margin-bottom:4px;">
+            <label class="btn btn-purple" style="padding:8px; font-size:0.84rem; cursor:pointer; flex:1.3;">
+                📂 3D JSON読込（複数可）
+                <input type="file" id="inputJsonFiles" accept=".json,application/json" multiple style="display:none;">
+            </label>
+            <button type="button" class="btn btn-orange" id="btnUndoFrame" onclick="undoLastFrame()" disabled style="padding:8px; font-size:0.82rem;">↩️ 1枚取消</button>
+            <button type="button" class="btn btn-gray" id="btnResetAll" onclick="resetAllFrames()" disabled style="padding:8px; font-size:0.82rem;">🗑️ リセット</button>
+        </div>
     </div>
 
     <div id="statusText">1. 「📷 連続撮影」「🖼️ 写真追加」または「📂 3D JSON読込」から開始してください</div>
@@ -253,6 +278,8 @@
         </span>
     </div>
 
+    <div class="two-col-grid">
+    <div class="edit-col-left">
     <div class="mode-tabs">
         <button type="button" class="tab-btn active" id="tabOverlay" onclick="setMergedViewMode('overlay')">🖼️ 合成写真</button>
         <button type="button" class="tab-btn" id="tabConstellation" onclick="setMergedViewMode('constellation')">🌌 全天星座マップ</button>
@@ -280,6 +307,8 @@
         <button type="button" class="zoom-ctrl-btn" data-pan="down" aria-label="下へ移動">↓</button>
     </div>
 
+    </div>
+    <div class="edit-col-right">
     <div class="edit-panel">
         <div class="edit-guide" id="editGuideText">👆 2つの「＋」をポールの両端へ合わせてください（誤検知は「⚪ 消去」、漏れは「➕ 追加」）</div>
         <div class="mode-switch-btns">
@@ -348,6 +377,8 @@
     </div>
 
     <button type="button" class="btn btn-orange" style="padding:13px; font-size:1.0rem;" onclick="confirmPoleAndCalculate()">✅ ポール確定 ＆ 3D・地図へ登録</button>
+    </div>
+    </div>
 </div>
 
 <!-- 3. 3Dビューアー・2D配置マップ・3D JSON一覧表・径級別集計カード -->
@@ -355,12 +386,18 @@
     <h3>📊 検尺結果 ＆ 3D・2Dマップ</h3>
 
     <div class="result-banner">
-        <div class="result-title-tag" id="outActiveLabel">選択中データ</div>
-        <div class="result-main"><span id="outTotalVol">0.000</span> m³</div>
-        <div class="result-sub">本数: <span id="outTotalCount">0</span> 本 ／ 平均末口径: <span id="outAvgDia">0.0</span> cm</div>
-        <div class="result-meta" id="outMetaSummary">-</div>
+        <div class="result-banner-left">
+            <div class="result-title-tag" id="outActiveLabel">選択中データ</div>
+            <div class="result-main"><span id="outTotalVol">0.000</span> m³</div>
+        </div>
+        <div class="result-banner-right">
+            <div class="result-sub">本数: <span id="outTotalCount">0</span> 本 ／ 平均末口径: <span id="outAvgDia">0.0</span> cm</div>
+            <div class="result-meta" id="outMetaSummary">-</div>
+        </div>
     </div>
 
+    <div class="dash-grid">
+    <div class="dash-col-left">
     <!-- 🧊 3D楕円椪積ビューワー -->
     <div class="viewer3d-box">
         <div class="viewer3d-head">
@@ -399,6 +436,8 @@
         <div class="map-coord-bar" id="mapCoordInfo">位置情報未設定（「📍 位置補正」で地図をタップして配置できます）</div>
     </div>
 
+    </div>
+    <div class="dash-col-right">
     <!-- 選択中データの出力ボタン -->
     <div class="export-grid">
         <button type="button" class="btn btn-orange full" id="btnEvidenceImg" onclick="openSavePreview()">📸 証拠画像を保存 / 共有</button>
@@ -460,9 +499,12 @@
             <tbody id="frameTableBody"></tbody>
         </table>
     </details>
+    </div>
+    </div>
 </div>
 
 <div class="license-note">ONNX Runtime Web v1.31.1 (MIT) / YOLOX-S Custom Model v47 (Apache-2.0) / 地図: 地理院タイル</div>
+</div><!-- /.app-shell -->
 
 <!-- 設定モーダル -->
 <div id="settingsModal" class="modal">
@@ -580,6 +622,7 @@
 
     // ONNXバックエンド状態
     let ortSession = null;
+    let ortSessionPromise = null;
     let activeBackend = null;
     let forceWasmFallback = (localStorage.getItem(BACKEND_PREF_KEY) === 'wasm');
     let webgpuVerifiedOk = false;
@@ -685,6 +728,16 @@
                 render2DMap();
             }
         });
+        if (typeof ResizeObserver !== 'undefined') {
+            const ro = new ResizeObserver(() => {
+                if (getActiveRecord()) {
+                    render3DViewer();
+                    render2DMap();
+                }
+            });
+            ro.observe(canvas3d);
+            ro.observe(canvas2dMap);
+        }
     });
 
     // ==========================================
@@ -707,6 +760,10 @@
     }
 
     async function releaseCurrentSession() {
+        if (ortSessionPromise) {
+            try { await ortSessionPromise; } catch (e) {}
+            ortSessionPromise = null;
+        }
         if (ortSession) { try { if (typeof ortSession.release === 'function') await ortSession.release(); } catch (e) {} ortSession = null; }
         activeBackend = null;
         updateBackendBadge();
@@ -818,7 +875,7 @@
     function canvasToGlobal(cx, cy) { return { gx: (cx - worldMeta.pad) / worldMeta.drawScale + worldMeta.minX, gy: (cy - worldMeta.pad) / worldMeta.drawScale + worldMeta.minY }; }
 
     // ==========================================
-    // ONNX 推論エンジン（WebGPU優先 + WASM自動退避 + 無歪み自動分割 + 端切れ除去）
+    // ONNX 推論エンジン（WebGPU優先 + WASM自動退避 + 排他制御 + 無歪み自動分割 + 端切れ除去）
     // ==========================================
     async function fetchPartWithCache(url, cacheName) {
         if ('caches' in window) {
@@ -848,28 +905,38 @@
 
     async function ensureOnnxSession() {
         if (ortSession) return ortSession;
+        if (ortSessionPromise) return await ortSessionPromise;
         if (typeof ort === 'undefined') throw new Error("推論エンジン未読込です。オンラインで再読み込みしてください。");
-        if (!wasmBlobUrl) {
-            const wasmMerged = await fetchAndMergeParts(WASM_PARTS, WASM_CACHE_NAME);
-            wasmBlobUrl = URL.createObjectURL(new Blob([wasmMerged], { type: 'application/wasm' }));
-        }
-        ort.env.wasm.wasmPaths = { mjs: new URL(ORT_MJS_PATH, window.location.href).href, wasm: wasmBlobUrl };
-        ort.env.wasm.numThreads = 1; ort.env.wasm.simd = true;
 
-        const modelBytes = await fetchAndMergeParts(ONNX_MODEL_PARTS, MODEL_CACHE_NAME);
-        if (!forceWasmFallback && ('gpu' in navigator) && navigator.gpu) {
-            try {
-                const adapter = await navigator.gpu.requestAdapter();
-                if (adapter) {
-                    ortSession = await ort.InferenceSession.create(modelBytes, { executionProviders: ['webgpu'], graphOptimizationLevel: 'all' });
-                    activeBackend = 'webgpu'; webgpuErrorReason = ''; updateBackendBadge();
-                    return ortSession;
-                }
-            } catch (gpuErr) { webgpuErrorReason = `WebGPU初期化失敗: ${gpuErr && gpuErr.message ? gpuErr.message : String(gpuErr)}`; }
+        ortSessionPromise = (async () => {
+            if (!wasmBlobUrl) {
+                const wasmMerged = await fetchAndMergeParts(WASM_PARTS, WASM_CACHE_NAME);
+                wasmBlobUrl = URL.createObjectURL(new Blob([wasmMerged], { type: 'application/wasm' }));
+            }
+            ort.env.wasm.wasmPaths = { mjs: new URL(ORT_MJS_PATH, window.location.href).href, wasm: wasmBlobUrl };
+            ort.env.wasm.numThreads = 1; ort.env.wasm.simd = true;
+
+            const modelBytes = await fetchAndMergeParts(ONNX_MODEL_PARTS, MODEL_CACHE_NAME);
+            if (!forceWasmFallback && ('gpu' in navigator) && navigator.gpu) {
+                try {
+                    const adapter = await navigator.gpu.requestAdapter();
+                    if (adapter) {
+                        ortSession = await ort.InferenceSession.create(modelBytes, { executionProviders: ['webgpu'], graphOptimizationLevel: 'all' });
+                        activeBackend = 'webgpu'; webgpuErrorReason = ''; updateBackendBadge();
+                        return ortSession;
+                    }
+                } catch (gpuErr) { webgpuErrorReason = `WebGPU初期化失敗: ${gpuErr && gpuErr.message ? gpuErr.message : String(gpuErr)}`; }
+            }
+            ortSession = await ort.InferenceSession.create(modelBytes, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+            activeBackend = 'wasm'; updateBackendBadge();
+            return ortSession;
+        })();
+
+        try {
+            return await ortSessionPromise;
+        } finally {
+            ortSessionPromise = null;
         }
-        ortSession = await ort.InferenceSession.create(modelBytes, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
-        activeBackend = 'wasm'; updateBackendBadge();
-        return ortSession;
     }
 
     function preprocessImageToTensor(srcCanvas) {
@@ -1014,22 +1081,28 @@
         return cleaned;
     }
 
-    async function runInferenceNoDistort(srcCanvas) {
+    async function runInferenceNoDistort(srcCanvas, onTileProgress = null) {
         const w = srcCanvas.width, h = srcCanvas.height;
         const ratio = Math.max(w / h, h / w);
         let rawBoxes;
         if (ratio <= 1.35) {
+            if (onTileProgress) onTileProgress(1, 1);
+            await new Promise(r => setTimeout(r, 20));
             rawBoxes = await runInferenceOnCanvas(srcCanvas);
         } else {
             const isPortrait = h > w;
             const tiles = buildAxisTiles(isPortrait ? h : w, isPortrait ? w : h);
             if (tiles.length === 1) {
+                if (onTileProgress) onTileProgress(1, 1);
+                await new Promise(r => setTimeout(r, 20));
                 rawBoxes = await runInferenceOnCanvas(srcCanvas);
             } else {
                 const tileCanvas = document.createElement('canvas');
                 const tctx = tileCanvas.getContext('2d');
                 const accepted = [];
                 for (let i = 0; i < tiles.length; i++) {
+                    if (onTileProgress) onTileProgress(i + 1, tiles.length);
+                    await new Promise(r => setTimeout(r, 25));
                     const t = tiles[i];
                     const tw = isPortrait ? w : t.len, th = isPortrait ? t.len : h;
                     const sx = isPortrait ? 0 : t.start, sy = isPortrait ? t.start : 0;
@@ -1277,9 +1350,9 @@
         return (insideNorm <= 1.0 && (small.isEdgeClipped || big.isEdgeClipped || small.gr < big.gr * 0.65));
     }
 
-    async function addFrameCanvas(frameCanvas) {
+    async function addFrameCanvas(frameCanvas, onTileProgress = null) {
         const t0 = performance.now();
-        const boxes = await runInferenceNoDistort(frameCanvas);
+        const boxes = await runInferenceNoDistort(frameCanvas, onTileProgress);
         const sec = ((performance.now() - t0) / 1000).toFixed(2);
         const thumb = buildGrayThumb(frameCanvas, 180);
 
@@ -1662,7 +1735,7 @@
 
         return {
             app: '丸太材積 (log-volume-3d)',
-            version: '0.6.1',
+            version: '0.6.2',
             timestamp: new Date().toISOString(),
             frames_linked: frames.length,
             location: loc,
@@ -1808,7 +1881,7 @@
             source: 'file',
             data: {
                 app: raw.app || '丸太材積 (log-volume-3d)',
-                version: raw.version || '0.6.1',
+                version: raw.version || '0.6.2',
                 timestamp: raw.timestamp || new Date().toISOString(),
                 frames_linked: raw.frames_linked || 1,
                 location: {
@@ -2590,24 +2663,57 @@
     async function openContinuousCamera() {
         document.getElementById('cameraModal').style.display = 'flex';
         updateCameraHeader();
-        ensureOnnxSession().catch(() => {});
         requestGeoOnce();
         requestTiltPermission(true);
 
+        // AIモデルの事前読込（シングルトンPromiseで二重起動を完全防止）
+        const needPreload = !ortSession;
+        const preloadPromise = ensureOnnxSession().then(() => {
+            if (needPreload && !isProcessingFrame && document.getElementById('cameraModal').style.display === 'flex') {
+                const modeLabel = (activeBackend === 'webgpu') ? 'WebGPU' : 'WASM';
+                showCamToast(
+                    frames.length === 0
+                        ? `✅ AI準備完了(${modeLabel})！1枚目を撮影してください`
+                        : `✅ AI準備完了(${modeLabel})！透かしに合わせて次を撮影`,
+                    'ok', 3200
+                );
+            }
+        }).catch((err) => {
+            if (document.getElementById('cameraModal').style.display === 'flex') {
+                showCamToast(`⚠️ AIモデル準備エラー: ${err && err.message ? err.message : String(err)}`, 'err', 7000);
+            }
+        });
+
         try {
             if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-            mediaStream = await navigator.mediaDevices.getUserMedia({
-                video: { facingMode: { ideal: 'environment' }, aspectRatio: { ideal: 4 / 3 }, width: { ideal: 1600 }, height: { ideal: 1200 } },
-                audio: false
-            });
-            const video = document.getElementById('camVideo'); video.srcObject = mediaStream; await video.play();
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' }, aspectRatio: { ideal: 4 / 3 }, width: { ideal: 1600 }, height: { ideal: 1200 } },
+                    audio: false
+                });
+            } catch (constraintErr) {
+                // 一部Android端末で解像度・比率指定が拒否された場合のフォールバック
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
+                });
+            }
+            const video = document.getElementById('camVideo');
+            video.srcObject = mediaStream;
+            await video.play();
             setTimeout(() => { syncGhostOverlayBounds(); drawGhostOverlay(); }, 150);
             video.onloadedmetadata = () => { syncGhostOverlayBounds(); drawGhostOverlay(); };
-            showCamToast(frames.length === 0 ? '1枚目を水平に構えて撮影してください' : `現在 ${frames.length}枚連結済。透かしに重ねて次を撮影`, '');
+
+            if (needPreload && !ortSession) {
+                showCamToast('⏳ AIモデルを準備中（初回は数秒かかります）...', '', 0);
+            } else {
+                showCamToast(frames.length === 0 ? '1枚目を水平に構えて撮影してください' : `現在 ${frames.length}枚連結済。透かしに重ねて次を撮影`, '', 3600);
+            }
         } catch (err) {
             alert('カメラを起動できませんでした: ' + err.message);
             closeContinuousCamera();
         }
+        void preloadPromise;
     }
 
     function closeContinuousCamera() {
@@ -2661,20 +2767,36 @@
         gctx.restore();
     }
 
-    function showCamToast(msg, type) {
+    function showCamToast(msg, type, durationMs = 3600) {
         const el = document.getElementById('camToast'); el.innerText = msg; el.className = type || ''; el.style.display = 'block';
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3600);
+        if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+        if (durationMs > 0) {
+            toastTimer = setTimeout(() => { el.style.display = 'none'; toastTimer = null; }, durationMs);
+        }
     }
 
     async function captureAndLinkFrame() {
         if (isProcessingFrame) return;
-        const video = document.getElementById('camVideo'); if (!video || video.videoWidth < 10) return;
-        isProcessingFrame = true; const btn = document.getElementById('btnShutter'); btn.disabled = true;
-        const flash = document.getElementById('camFlash'); flash.style.opacity = '0.75'; setTimeout(() => { flash.style.opacity = '0'; }, 100);
+        const video = document.getElementById('camVideo');
+        if (!video || video.videoWidth < 10 || video.readyState < 2) {
+            showCamToast('⚠️ カメラ映像の準備中です。少し待ってから再度押してください', 'err', 3000);
+            return;
+        }
+        isProcessingFrame = true;
+        const btn = document.getElementById('btnShutter');
+        btn.disabled = true;
+        btn.classList.add('processing');
+        btn.innerText = '⏳';
+        const flash = document.getElementById('camFlash');
+        flash.style.opacity = '0.75'; setTimeout(() => { flash.style.opacity = '0'; }, 100);
 
         try {
-            const maxSide = 1280; let w = video.videoWidth, h = video.videoHeight;
+            // 先にUIへ処理中ステータスを描画させてからWASM等の重い処理へ入る
+            showCamToast(ortSession ? '⏳ AI検知中...' : '⏳ AIモデル準備中（初回は数秒かかります）...', '', 0);
+            await new Promise(r => setTimeout(r, 45));
+
+            const maxSide = (activeBackend === 'wasm' || forceWasmFallback) ? 1024 : 1280;
+            let w = video.videoWidth, h = video.videoHeight;
             const scale = Math.min(1, maxSide / Math.max(w, h));
             w = Math.max(1, Math.round(w * scale)); h = Math.max(1, Math.round(h * scale));
             const cap = document.createElement('canvas'); cap.width = w; cap.height = h;
@@ -2682,21 +2804,32 @@
             cctx.imageSmoothingEnabled = true; cctx.imageSmoothingQuality = 'high';
             cctx.drawImage(video, 0, 0, w, h);
 
-            showCamToast('⏳ AI検知＆星座マッチング中...', '');
-            const res = await addFrameCanvas(cap);
+            await ensureOnnxSession();
+            const modeLabel = (activeBackend === 'webgpu') ? 'WebGPU' : 'WASM';
+            const res = await addFrameCanvas(cap, (cur, total) => {
+                const stepStr = total > 1 ? ` (${cur}/${total})` : '';
+                showCamToast(`⏳ ${modeLabel}でAI検知中${stepStr}...`, '', 0);
+            });
             if (video.paused && mediaStream) video.play().catch(() => {});
 
             if (res.ok) {
                 const f = res.frame, nccPct = Math.round(Math.max(0, f.ncc) * 100);
                 showCamToast(f.index === 0
-                    ? `✅ 1枚目OK！ ${f.newCount}本検知（${f.sec}秒）→ 透かしに合わせて次へ`
-                    : `✅ ${f.index + 1}枚目連結OK！ +${f.newCount}本（重複${f.dupCount}除外 / 一致度${nccPct}%）`, 'ok');
+                    ? `✅ 1枚目OK！ ${f.newCount}本検知（${modeLabel}・${f.sec}秒）→ 透かしに合わせて次へ`
+                    : `✅ ${f.index + 1}枚目連結OK！ +${f.newCount}本（重複${f.dupCount}除外 / 一致度${nccPct}%）`, 'ok', 4200);
                 syncGhostOverlayBounds(); drawGhostOverlay();
-            } else showCamToast(`⚠️ 連結失敗（破棄）：${res.reason}`, 'err');
+            } else {
+                showCamToast(`⚠️ 連結失敗（破棄）：${res.reason}`, 'err', 5500);
+            }
         } catch (err) {
-            showCamToast('エラー: ' + err.message, 'err');
+            console.error('captureAndLinkFrame error:', err);
+            showCamToast('エラー: ' + (err && err.message ? err.message : String(err)), 'err', 7000);
         } finally {
-            isProcessingFrame = false; btn.disabled = false; updateCameraHeader();
+            isProcessingFrame = false;
+            btn.disabled = false;
+            btn.classList.remove('processing');
+            btn.innerText = '';
+            updateCameraHeader();
         }
     }
 
