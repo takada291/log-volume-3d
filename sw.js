@@ -1,7 +1,8 @@
-// 丸太材積（log-volume-3d）専用 Service Worker（実質PWA・完全オフライン対応）
-const CACHE_NAME = 'log-volume-3d-v0.6.2-2col-fix';
+// 丸太材積（log-volume-3d）専用 Service Worker（実質PWA・完全オフライン対応＋OSM林道タイル対応）
+const CACHE_NAME = 'log-volume-3d-v0.6.4-rindo-label';
 const MODEL_CACHE_NAME = 'log-volume-3d-yolox-v47';
 const WASM_CACHE_NAME = 'log-volume-3d-ort-webgpu-v1.31.1-asyncify';
+const RINDO_CACHE_NAME = 'log-volume-3d-rindo-cache';
 
 const PRECACHE_URLS = [
     './',
@@ -33,6 +34,7 @@ self.addEventListener('activate', (event) => {
                         key !== CACHE_NAME &&
                         key !== MODEL_CACHE_NAME &&
                         key !== WASM_CACHE_NAME &&
+                        key !== RINDO_CACHE_NAME &&
                         key.startsWith('log-volume-3d-')
                     )
                     .map((key) => caches.delete(key))
@@ -52,6 +54,22 @@ self.addEventListener('fetch', (event) => {
         url.pathname.includes('yolox_s_log.onnx.part') ||
         url.pathname.includes('ort-wasm-simd-threaded.asyncify.wasm.part')
     ) {
+        return;
+    }
+
+    // 同一ドメインのOSM林道データ（/rindo-data/）はネット優先・オフライン時キャッシュ再利用
+    if (url.pathname.startsWith('/rindo-data/')) {
+        event.respondWith(
+            fetch(event.request)
+                .then((response) => {
+                    if (response && response.ok) {
+                        const copy = response.clone();
+                        caches.open(RINDO_CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                    }
+                    return response;
+                })
+                .catch(() => caches.match(event.request, { ignoreSearch: true }))
+        );
         return;
     }
 
