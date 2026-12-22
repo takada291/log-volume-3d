@@ -1,7 +1,5 @@
-// 丸太材積（log-volume-3d）専用 Service Worker（実質PWA・完全オフライン対応＋OSM林道タイル対応）
-const CACHE_NAME = 'log-volume-3d-v0.6.4-rindo-label';
-const MODEL_CACHE_NAME = 'log-volume-3d-yolox-v47';
-const WASM_CACHE_NAME = 'log-volume-3d-ort-webgpu-v1.31.1-asyncify';
+// 丸太材積 v1.0（事務所PC・3D JSON管理特化版）専用 Service Worker（超軽量＋OSM林道キャッシュ対応）
+const CACHE_NAME = 'log-volume-3d-v1.0.0-office';
 const RINDO_CACHE_NAME = 'log-volume-3d-rindo-cache';
 
 const PRECACHE_URLS = [
@@ -9,9 +7,7 @@ const PRECACHE_URLS = [
     './index.html',
     './manifest.json',
     './icon-192.png',
-    './icon-512.png',
-    './ort-webgpu/ort.webgpu.min.js',
-    './ort-webgpu/ort-wasm-simd-threaded.asyncify.mjs'
+    './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -32,8 +28,6 @@ self.addEventListener('activate', (event) => {
                 keys
                     .filter((key) =>
                         key !== CACHE_NAME &&
-                        key !== MODEL_CACHE_NAME &&
-                        key !== WASM_CACHE_NAME &&
                         key !== RINDO_CACHE_NAME &&
                         key.startsWith('log-volume-3d-')
                     )
@@ -47,15 +41,7 @@ self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return;
 
     const url = new URL(event.request.url);
-    // 地理院タイルやGA4など外部ドメインはスルー（オフライン時でも本体に影響させない）
     if (url.origin !== self.location.origin) return;
-
-    if (
-        url.pathname.includes('yolox_s_log.onnx.part') ||
-        url.pathname.includes('ort-wasm-simd-threaded.asyncify.wasm.part')
-    ) {
-        return;
-    }
 
     // 同一ドメインのOSM林道データ（/rindo-data/）はネット優先・オフライン時キャッシュ再利用
     if (url.pathname.startsWith('/rindo-data/')) {
