@@ -242,7 +242,7 @@
 
 <div id="dropOverlay">
     <div class="drop-overlay-box">
-        📂 ここに 3D JSON ファイルをドロップして読み込み<br>
+        📂 ここに Log 3D JSON ファイルをドロップして読み込み<br>
         <span style="font-size:0.62em; font-weight:normal;">（単体JSON・複数JSON・全件まとめJSON すべて対応）</span>
     </div>
 </div>
@@ -260,7 +260,7 @@
 
     <div class="top-actions">
         <label class="btn btn-purple" style="cursor:pointer;">
-            📂 3D JSON読込（複数・まとめ可）
+            📂 Log 3D JSON読込（複数・まとめ可）
             <input type="file" id="inputJsonFiles" accept=".json,application/json" multiple style="display:none;">
         </label>
         <button type="button" class="btn btn-teal" id="btnBackupBundle" onclick="exportAllJsonBundle()" disabled>💼 台帳まとめJSON</button>
@@ -307,21 +307,21 @@
         </div>
     </div>
 
-    <div id="statusText">現場の「AI検知」アプリで保存した 3D JSON を読み込むか、画面へドラッグ＆ドロップしてください</div>
+    <div id="statusText">現場の「AI検知」アプリで保存した Log 3D JSON を読み込むか、画面へドラッグ＆ドロップしてください</div>
 </div>
 
 <!-- 空状態（データ未登録時のみ表示） -->
 <div class="card" id="emptyStateCard">
     <div class="empty-drop-card">
-        <h3>📂 3D JSON ファイルを読み込んで在庫・出荷管理を開始</h3>
+        <h3>📂 Log 3D JSON ファイルを読み込んで在庫・出荷管理を開始</h3>
         <p>
-            現場スマホの「AI検知」アプリから書き出した <b>3D JSON</b>（単体・複数・全件まとめJSON）を<br>
+            現場スマホの「AI検知」アプリから書き出した <b>Log 3D JSON</b>（単体・複数・全件まとめJSON）を<br>
             この画面に <b>ドラッグ＆ドロップ</b> するか、下のボタンから選択してください。<br>
             3D楕円椪積（拡大で各末口径表示）・林道付き配置マップ・出荷ステータス管理・Excelマクロ用CSV出力が使えます。
         </p>
         <div class="empty-drop-btn-wrap">
             <label class="btn btn-purple" style="padding:13px; font-size:0.98rem; cursor:pointer;">
-                📂 3D JSON ファイルを選ぶ
+                📂 Log 3D JSON ファイルを選ぶ
                 <input type="file" id="inputJsonFilesEmpty" accept=".json,application/json" multiple style="display:none;">
             </label>
         </div>
@@ -399,7 +399,7 @@
 
         <!-- 右カラム：椪積台帳 ＋ 出荷・管理編集 ＋ 径級別集計表 -->
         <div class="dash-col-right">
-            <!-- 📋 椪積台帳（3D JSON一覧） -->
+            <!-- 📋 椪積台帳（Log 3D JSON一覧） -->
             <div class="list-section">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                     <h3 style="margin:0;">📋 椪積台帳（行タップで切替）</h3>
@@ -493,10 +493,10 @@
                     </div>
                 </div>
 
-                <!-- 選択中データの出力ボタン（Excelマクロ互換CSV ＋ 3D JSON） -->
+                <!-- 選択中データの出力ボタン（Excelマクロ互換CSV ＋ Log 3D JSON） -->
                 <div class="export-grid">
                     <button type="button" class="btn btn-green" onclick="exportSelectedExcelMacroCsv()">📄 Excelマクロ用 CSV（選択中）</button>
-                    <button type="button" class="btn btn-purple" onclick="exportSelectedJson3D()">🧊 選択中 3D JSON 保存</button>
+                    <button type="button" class="btn btn-purple" onclick="exportSelectedJson3D()">🧊 選択中 Log 3D JSON 保存</button>
                 </div>
             </div>
 
@@ -522,7 +522,7 @@
     </div>
 </div>
 
-<div class="license-note">丸太材積 v1.1（3D JSON 在庫・出荷管理ダッシュボード・IndexedDB大容量保存対応） / 地図: 地理院タイル・OpenStreetMap</div>
+<div class="license-note">丸太材積 v1.1（Log 3D JSON 在庫・出荷管理ダッシュボード・IndexedDB大容量保存対応） / 地図: 地理院タイル・OpenStreetMap</div>
 </div><!-- /.app-shell -->
 
 <!-- 設定モーダル（追加樹種） -->
@@ -539,7 +539,7 @@
 
 <script>
     // ==========================================
-    // 丸太材積 v1.0：事務所PC向け 3D JSON 在庫・出荷管理ダッシュボード
+    // 丸太材積 v1.0：事務所PC向け Log 3D JSON 在庫・出荷管理ダッシュボード
     // ==========================================
     const SETTINGS_KEY = 'log_volume_3d_settings_v1';
     const RECORDS_STORAGE_KEY = 'log_volume_3d_records_v1';
@@ -1230,7 +1230,7 @@
         const parts = [];
         if (addedCnt > 0) parts.push(`新規 ${addedCnt}件`);
         if (updatedCnt > 0) parts.push(`上書き ${updatedCnt}件`);
-        statusText.innerText = `📂 3D JSONを読み込みました（${parts.join('・')} ／ 全 ${pileRecords.length}件）`;
+        statusText.innerText = `📂 Log 3D JSONを読み込みました（${parts.join('・')} ／ 全 ${pileRecords.length}件）`;
         statusText.style.color = '#5e35b1';
     }
 
@@ -1372,7 +1372,7 @@
         activeRecordUid = null;
         saveRecordsToStorage();
         refreshAllViews(false);
-        statusText.innerText = '🗑️ 台帳を全消去しました。新しい 3D JSON を読み込んでください';
+        statusText.innerText = '🗑️ 台帳を全消去しました。新しい Log 3D JSON を読み込んでください';
         statusText.style.color = '#1565c0';
     }
 
@@ -2634,7 +2634,7 @@
         triggerDownloadBlob(new Blob([csv], { type: 'text/csv' }), `丸太材積台帳-${getTimestampStr()}.csv`);
     }
 
-    // 選択中 3D JSON 保存（編集後のステータス・メモ・補正座標を保持）
+    // 選択中 Log 3D JSON 保存（編集後のステータス・メモ・補正座標を保持）
     function exportSelectedJson3D() {
         const rec = getActiveRecord();
         if (!rec) return alert('選択中のデータがありません');
