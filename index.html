@@ -73,6 +73,23 @@
         .kpi-vol { font-size: 1.28em; font-weight: bold; margin: 2px 0; }
         .kpi-sub { font-size: 0.72em; opacity: 0.9; font-weight: bold; }
 
+        
+        /* ストレージ容量 ＆ 最終バックアップ表示バー */
+        .storage-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; background: #f8f9fa; border: 1px solid #d7ccc8; border-radius: 8px; padding: 6px 10px; margin-top: 8px; font-size: 0.75em; color: #4e342e; }
+        .storage-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .storage-engine-pill { display: inline-flex; align-items: center; gap: 3px; background: #e3f2fd; color: #0d47a1; border: 1px solid #90caf9; border-radius: 99px; padding: 1px 7px; font-weight: bold; white-space: nowrap; }
+        .storage-engine-pill.fallback { background: #fff3e0; color: #e65100; border-color: #ffb74d; }
+        .storage-meter-wrap { display: inline-flex; align-items: center; gap: 5px; }
+        .storage-meter-track { width: 68px; height: 7px; background: #e0e0e0; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; }
+        .storage-meter-fill { height: 100%; width: 0%; background: #2e7d32; border-radius: 99px; transition: width 0.25s ease, background-color 0.25s ease; }
+        .storage-meter-fill.warn { background: #ef6c00; }
+        .storage-meter-fill.danger { background: #c62828; }
+        .storage-right { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+        .backup-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 99px; font-weight: bold; border: 1px solid #cfd8dc; background: #eceff1; color: #455a64; white-space: nowrap; cursor: default; font-size: 0.98em; }
+        .backup-pill.ok { background: #e8f5e9; border-color: #a5d6a7; color: #1b5e20; }
+        .backup-pill.warn { background: #fff3e0; border-color: #ffb74d; color: #e65100; cursor: pointer; }
+        .backup-pill.warn:hover { background: #ffe0b2; }
+
         #statusText { font-weight: bold; font-size: 0.82em; color: #1565c0; text-align: center; margin-top: 6px; line-height: 1.4; }
 
         /* 空状態カード（ドロップエリア兼用） */
@@ -235,7 +252,7 @@
 <!-- 1. ヘッダー・JSON読込・在庫KPIサマリーカード -->
 <div class="card">
     <div class="header">
-        <h2>丸太材積 <span class="version-tag">v1.0 事務所管理版</span></h2>
+        <h2>丸太材積 <span class="version-tag">v1.1 事務所管理版</span></h2>
         <div class="header-right">
             <button type="button" class="settings-btn" onclick="openSettings()">⚙️ 樹種設定</button>
         </div>
@@ -272,6 +289,21 @@
             <div class="kpi-title"><span>📊 全体合計</span><span id="kpiCnt_all">0件</span></div>
             <div class="kpi-vol"><span id="kpiVol_all">0.000</span> m³</div>
             <div class="kpi-sub" id="kpiSub_all">0本</div>
+        </div>
+    </div>
+
+    <!-- ストレージ使用容量 ＆ 最終バックアップ表示バー -->
+    <div class="storage-bar" id="storageBar">
+        <div class="storage-left">
+            <span class="storage-engine-pill" id="storageEnginePill">💾 IndexedDB</span>
+            <span id="storageDataText">台帳データ: 0 KB（0件）</span>
+            <span class="storage-meter-wrap" id="storageQuotaWrap">
+                <span class="storage-meter-track"><span class="storage-meter-fill" id="storageMeterFill"></span></span>
+                <span id="storageQuotaText">空き容量を確認中...</span>
+            </span>
+        </div>
+        <div class="storage-right">
+            <span class="backup-pill" id="backupStatusPill" onclick="onBackupPillClick()" title="クリックで台帳まとめJSONをバックアップ">💼 バックアップ: データなし</span>
         </div>
     </div>
 
@@ -490,7 +522,7 @@
     </div>
 </div>
 
-<div class="license-note">丸太材積 v1.0（3D JSON 在庫・出荷管理ダッシュボード） / 地図: 地理院タイル・OpenStreetMap</div>
+<div class="license-note">丸太材積 v1.1（3D JSON 在庫・出荷管理ダッシュボード・IndexedDB大容量保存対応） / 地図: 地理院タイル・OpenStreetMap</div>
 </div><!-- /.app-shell -->
 
 <!-- 設定モーダル（追加樹種） -->
@@ -511,6 +543,12 @@
     // ==========================================
     const SETTINGS_KEY = 'log_volume_3d_settings_v1';
     const RECORDS_STORAGE_KEY = 'log_volume_3d_records_v1';
+    const LAST_BACKUP_KEY = 'log_volume_3d_last_backup_v1';
+    const IDB_NAME = 'log_volume_3d_db_v1';
+    const IDB_VERSION = 1;
+    const IDB_STORE = 'app_state';
+    const IDB_RECORDS_KEY = 'pile_records';
+    const IDB_BACKUP_KEY = 'backup_meta';
     const JSON_SCHEMA_ID = 'forestry-log-pile-3d/1.0';
     const BUNDLE_SCHEMA_ID = 'forestry-log-pile-3d-bundle/1.0';
     const DEFAULT_TREES = ['スギ', 'ヒノキ', '他針', '他広'];
@@ -537,6 +575,11 @@
     let currentSettings = { customTrees: [] };
     let pileRecords = [];
     let activeRecordUid = null;
+    let idbInstance = null;
+    let storageEngine = 'indexeddb'; // 'indexeddb' | 'localstorage'
+    let idbWriteQueue = Promise.resolve();
+    let pendingSaveTimer = null;
+    let backupMeta = { timestamp: null, count: 0, dirty: false };
     let statusFilter = 'all'; // 'all' | 'in_stock' | 'reserved' | 'shipped'
     let searchKeyword = '';
     let gradeScope = 'single'; // 'single' | 'filtered'
@@ -621,6 +664,11 @@
         init2DMapEvents();
         initDragDropImport();
         loadStoredRecords();
+
+        window.addEventListener('beforeunload', () => { flushPendingSave(); });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') flushPendingSave();
+        });
 
         window.addEventListener('resize', () => {
             if (getActiveRecord()) {
@@ -745,7 +793,7 @@
                 schema: raw.schema || JSON_SCHEMA_ID,
                 pile_id: pileId,
                 app: raw.app || '丸太材積 (log-volume-3d)',
-                version: raw.version || '1.0',
+                version: raw.version || '1.1',
                 timestamp: ts,
                 frames_linked: raw.frames_linked || 1,
                 measurement: {
@@ -796,42 +844,302 @@
     }
 
     // ==========================================
-    // 永続保存・復元・JSON一括読込（ドラッグ＆ドロップ＆まとめJSON対応）
+    // IndexedDB 大容量永続保存・自動移行・使用容量＆最終バックアップ管理
     // ==========================================
-    function saveRecordsToStorage() {
-        try {
-            localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(pileRecords));
-        } catch (e) {
-            console.warn('Storage quota warn:', e);
-            statusText.innerText = '⚠️ ブラウザ保存容量の上限に近づいています。「💼 台帳まとめJSON」でバックアップしてください';
-            statusText.style.color = '#d32f2f';
+    function openAppDB() {
+        if (idbInstance) return Promise.resolve(idbInstance);
+        return new Promise((resolve, reject) => {
+            if (typeof indexedDB === 'undefined') {
+                return reject(new Error('IndexedDB not supported'));
+            }
+            const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+            req.onupgradeneeded = (ev) => {
+                const db = ev.target.result;
+                if (!db.objectStoreNames.contains(IDB_STORE)) {
+                    db.createObjectStore(IDB_STORE);
+                }
+            };
+            req.onsuccess = (ev) => {
+                idbInstance = ev.target.result;
+                idbInstance.onclose = () => { idbInstance = null; };
+                resolve(idbInstance);
+            };
+            req.onerror = () => reject(req.error || new Error('IndexedDB open error'));
+        });
+    }
+
+    async function idbGet(key) {
+        const db = await openAppDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function idbPut(key, val) {
+        const db = await openAppDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(val, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error || new Error('IDB transaction aborted'));
+        });
+    }
+
+    function formatBytes(bytes) {
+        if (!Number.isFinite(bytes) || bytes < 0) return '-';
+        if (bytes < 1024) return `${Math.round(bytes)} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes < 10240 ? 1 : 0)} KB`;
+        if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(bytes < 10 * 1024 * 1024 ? 2 : 1)} MB`;
+        return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+    }
+
+    function formatShortDateTime(isoStr) {
+        if (!isoStr) return '';
+        const d = new Date(isoStr);
+        if (Number.isNaN(d.getTime())) return '';
+        return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function saveBackupMetaLocal() {
+        try { localStorage.setItem(LAST_BACKUP_KEY, JSON.stringify(backupMeta)); } catch (e) {}
+        if (storageEngine === 'indexeddb') {
+            idbWriteQueue = idbWriteQueue
+                .then(() => idbPut(IDB_BACKUP_KEY, { ...backupMeta }))
+                .catch(e => console.warn('Backup meta IDB warn:', e));
         }
     }
 
-    function loadStoredRecords() {
+    function updateBackupStatusUi() {
+        const pill = document.getElementById('backupStatusPill');
+        if (!pill) return;
+        if (pileRecords.length === 0) {
+            pill.className = 'backup-pill';
+            pill.innerText = backupMeta.timestamp
+                ? `💼 最終バックアップ: ${formatShortDateTime(backupMeta.timestamp)}`
+                : '💼 バックアップ: データなし';
+            return;
+        }
+        if (!backupMeta.timestamp) {
+            pill.className = 'backup-pill warn';
+            pill.innerText = '⚠️ バックアップ未実施（ここを押して保存）';
+            return;
+        }
+        const dtStr = formatShortDateTime(backupMeta.timestamp);
+        if (backupMeta.dirty) {
+            pill.className = 'backup-pill warn';
+            pill.innerText = `🕒 最終バックアップ: ${dtStr}（未保存の変更あり）`;
+        } else {
+            pill.className = 'backup-pill ok';
+            pill.innerText = `✅ 最終バックアップ: ${dtStr}（最新）`;
+        }
+    }
+
+    function onBackupPillClick() {
+        if (pileRecords.length === 0) return;
+        if (!backupMeta.timestamp || backupMeta.dirty) {
+            exportAllJsonBundle();
+        }
+    }
+
+    async function updateStorageUsageUi() {
+        const engPill = document.getElementById('storageEnginePill');
+        const dataEl = document.getElementById('storageDataText');
+        const quotaEl = document.getElementById('storageQuotaText');
+        const fillEl = document.getElementById('storageMeterFill');
+        if (!engPill || !dataEl || !quotaEl || !fillEl) return;
+
+        // 現在の台帳データ実サイズ（UTF-8換算）
+        let dataBytes = 0;
         try {
-            const saved = JSON.parse(localStorage.getItem(RECORDS_STORAGE_KEY) || '[]');
-            if (Array.isArray(saved) && saved.length > 0) {
-                pileRecords = [];
-                saved.forEach(item => {
-                    if (!item || !item.data || !Array.isArray(item.data.logs)) return;
-                    try {
-                        const norm = normalizeRecordData(item.data, item.label || '保存データ');
-                        if (item.uid) norm.uid = item.uid;
-                        if (item.label) norm.label = item.label;
-                        pileRecords.push(norm);
-                    } catch (e) {}
-                });
-                if (pileRecords.length > 0) {
-                    activeRecordUid = pileRecords[0].uid;
-                    statusText.innerText = `📋 保存済みの椪積データ ${pileRecords.length}件 を復元しました（行タップで3D・地図・管理画面を切替）`;
-                    statusText.style.color = '#2e7d32';
+            dataBytes = new Blob([JSON.stringify(pileRecords)]).size;
+        } catch (e) {
+            dataBytes = JSON.stringify(pileRecords).length;
+        }
+        dataEl.innerText = `台帳データ: ${formatBytes(dataBytes)}（${pileRecords.length}件）`;
+
+        if (storageEngine === 'indexeddb') {
+            engPill.innerText = '💾 IndexedDB（大容量）';
+            engPill.className = 'storage-engine-pill';
+
+            if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+                try {
+                    const est = await navigator.storage.estimate();
+                    const usage = Number(est.usage) || 0;
+                    const quota = Number(est.quota) || 0;
+                    if (quota > 0) {
+                        const freeBytes = Math.max(0, quota - usage);
+                        const pct = Math.min(100, (usage / quota) * 100);
+                        fillEl.style.width = `${Math.max(pct > 0 ? 2 : 0, Math.round(pct))}%`;
+                        fillEl.className = 'storage-meter-fill' + (pct >= 85 ? ' danger' : (pct >= 65 ? ' warn' : ''));
+                        quotaEl.innerText = `空き目安: 約 ${formatBytes(freeBytes)}（サイト使用 ${formatBytes(usage)} / 上限目安 ${formatBytes(quota)}）`;
+                        return;
+                    }
+                } catch (e) {
+                    console.warn('storage.estimate warn:', e);
                 }
             }
+            fillEl.style.width = '4%';
+            fillEl.className = 'storage-meter-fill';
+            quotaEl.innerText = '空き目安: 余裕あり（数千件以上保存可）';
+        } else {
+            engPill.innerText = '💾 localStorage（標準）';
+            engPill.className = 'storage-engine-pill fallback';
+            const limitBytes = 5 * 1024 * 1024;
+            const freeBytes = Math.max(0, limitBytes - dataBytes);
+            const pct = Math.min(100, (dataBytes / limitBytes) * 100);
+            fillEl.style.width = `${Math.max(dataBytes > 0 ? 2 : 0, Math.round(pct))}%`;
+            fillEl.className = 'storage-meter-fill' + (pct >= 80 ? ' danger' : (pct >= 55 ? ' warn' : ''));
+            quotaEl.innerText = `空き目安: 約 ${formatBytes(freeBytes)} / 5.0 MB`;
+        }
+    }
+
+    function persistRecordsNow() {
+        const snapshot = pileRecords;
+        if (storageEngine === 'indexeddb') {
+            idbWriteQueue = idbWriteQueue
+                .then(() => idbPut(IDB_RECORDS_KEY, snapshot))
+                .then(() => updateStorageUsageUi())
+                .catch((e) => {
+                    console.warn('IndexedDB save warn, fallback to localStorage:', e);
+                    storageEngine = 'localstorage';
+                    try {
+                        localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(snapshot));
+                    } catch (lsErr) {
+                        statusText.innerText = '⚠️ ブラウザ保存容量の上限に達しました。「💼 台帳まとめJSON」でバックアップしてください';
+                        statusText.style.color = '#d32f2f';
+                    }
+                    updateStorageUsageUi();
+                });
+        } else {
+            try {
+                localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(snapshot));
+            } catch (e) {
+                console.warn('Storage quota warn:', e);
+                statusText.innerText = '⚠️ ブラウザ保存容量の上限に近づいています。「💼 台帳まとめJSON」でバックアップしてください';
+                statusText.style.color = '#d32f2f';
+            }
+            updateStorageUsageUi();
+        }
+    }
+
+    function saveRecordsToStorage(immediate = true, markDirty = true) {
+        if (markDirty && pileRecords.length > 0) {
+            backupMeta.dirty = true;
+            saveBackupMetaLocal();
+        } else if (pileRecords.length === 0) {
+            backupMeta.dirty = false;
+            saveBackupMetaLocal();
+        }
+        updateBackupStatusUi();
+
+        if (pendingSaveTimer) {
+            clearTimeout(pendingSaveTimer);
+            pendingSaveTimer = null;
+        }
+        if (immediate) {
+            persistRecordsNow();
+        } else {
+            pendingSaveTimer = setTimeout(() => {
+                pendingSaveTimer = null;
+                persistRecordsNow();
+            }, 260);
+        }
+    }
+
+    function flushPendingSave() {
+        if (pendingSaveTimer) {
+            clearTimeout(pendingSaveTimer);
+            pendingSaveTimer = null;
+            persistRecordsNow();
+        }
+    }
+
+    function parseRawRecordList(rawArr) {
+        const out = [];
+        if (!Array.isArray(rawArr)) return out;
+        rawArr.forEach(item => {
+            if (!item || !item.data || !Array.isArray(item.data.logs)) return;
+            try {
+                const norm = normalizeRecordData(item.data, item.label || '保存データ');
+                if (item.uid) norm.uid = item.uid;
+                if (item.label) norm.label = item.label;
+                out.push(norm);
+            } catch (e) {}
+        });
+        return out;
+    }
+
+    async function loadStoredRecords() {
+        let migratedCount = 0;
+        let lsRecords = [];
+        try {
+            const rawLs = JSON.parse(localStorage.getItem(RECORDS_STORAGE_KEY) || '[]');
+            lsRecords = parseRawRecordList(rawLs);
+        } catch (e) { lsRecords = []; }
+
+        try {
+            const rawBk = JSON.parse(localStorage.getItem(LAST_BACKUP_KEY) || 'null');
+            if (rawBk && typeof rawBk === 'object') {
+                backupMeta = {
+                    timestamp: rawBk.timestamp || null,
+                    count: Number(rawBk.count) || 0,
+                    dirty: !!rawBk.dirty
+                };
+            }
+        } catch (e) {}
+
+        try {
+            await openAppDB();
+            storageEngine = 'indexeddb';
+
+            const idbRaw = await idbGet(IDB_RECORDS_KEY);
+            const idbBk = await idbGet(IDB_BACKUP_KEY);
+            if (idbBk && idbBk.timestamp && (!backupMeta.timestamp || idbBk.timestamp > backupMeta.timestamp)) {
+                backupMeta = {
+                    timestamp: idbBk.timestamp,
+                    count: Number(idbBk.count) || 0,
+                    dirty: !!idbBk.dirty
+                };
+            }
+
+            let idbRecords = parseRawRecordList(idbRaw);
+
+            // 旧 localStorage データが存在する場合は自動で IndexedDB へ統合移行し、5MB枠を解放
+            if (lsRecords.length > 0) {
+                const existingUids = new Set(idbRecords.map(r => r.uid));
+                const toAdd = lsRecords.filter(r => !existingUids.has(r.uid));
+                if (toAdd.length > 0) {
+                    idbRecords = [...idbRecords, ...toAdd];
+                    migratedCount = toAdd.length;
+                }
+                await idbPut(IDB_RECORDS_KEY, idbRecords);
+                try { localStorage.removeItem(RECORDS_STORAGE_KEY); } catch (e) {}
+            }
+
+            pileRecords = idbRecords;
         } catch (e) {
-            console.warn('Record load warn:', e);
+            console.warn('IndexedDB init failed, using localStorage fallback:', e);
+            storageEngine = 'localstorage';
+            pileRecords = lsRecords;
+        }
+
+        if (pileRecords.length > 0) {
+            activeRecordUid = pileRecords[0].uid;
+            if (migratedCount > 0) {
+                statusText.innerText = `🚀 旧保存領域から ${migratedCount}件 を大容量ストレージ（IndexedDB）へ自動移行しました（全 ${pileRecords.length}件）`;
+                statusText.style.color = '#1565c0';
+            } else {
+                statusText.innerText = `📋 保存済みの椪積データ ${pileRecords.length}件 を復元しました（行タップで3D・地図・管理画面を切替）`;
+                statusText.style.color = '#2e7d32';
+            }
         }
         refreshAllViews(true);
+        updateBackupStatusUi();
+        updateStorageUsageUi();
     }
 
     function getActiveRecord() {
@@ -1210,7 +1518,7 @@
         rec.data.management.unit_price_jpy = (priceRaw !== '' && Number.isFinite(Number(priceRaw))) ? Number(priceRaw) : null;
         rec.data.management.memo = document.getElementById('edMemo').value.trim();
 
-        saveRecordsToStorage();
+        saveRecordsToStorage(false);
         updateKpiSummary();
         renderRecordTable();
         updateActiveBannerAndForm();
@@ -2341,11 +2649,12 @@
     // 台帳まるごとバックアップ JSON（全件まとめ）
     function exportAllJsonBundle() {
         if (pileRecords.length === 0) return alert('保存するデータがありません');
+        const exportedAt = new Date().toISOString();
         const bundle = {
             schema: BUNDLE_SCHEMA_ID,
             app: '丸太材積 (log-volume-3d)',
-            version: '1.0',
-            exported_at: new Date().toISOString(),
+            version: '1.1',
+            exported_at: exportedAt,
             count: pileRecords.length,
             piles: pileRecords.map(r => ({ ...r.data, label: r.label }))
         };
@@ -2353,6 +2662,11 @@
             new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' }),
             `丸太材積台帳まとめ_${getTimestampStr()}.json`
         );
+        backupMeta = { timestamp: exportedAt, count: pileRecords.length, dirty: false };
+        saveBackupMetaLocal();
+        updateBackupStatusUi();
+        statusText.innerText = `💼 台帳まとめJSON（${pileRecords.length}件）をバックアップ保存しました`;
+        statusText.style.color = '#00796b';
     }
 </script>
 </body>
