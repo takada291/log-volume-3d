@@ -252,7 +252,7 @@
 <!-- 1. ヘッダー・JSON読込・在庫KPIサマリーカード -->
 <div class="card">
     <div class="header">
-        <h2>丸太材積 <span class="version-tag">v1.1 事務所管理版</span></h2>
+        <h2>丸太材積 <span class="version-tag">v1.1.1 事務所管理版</span></h2>
         <div class="header-right">
             <button type="button" class="settings-btn" onclick="openSettings()">⚙️ 樹種設定</button>
         </div>
@@ -522,7 +522,7 @@
     </div>
 </div>
 
-<div class="license-note">丸太材積 v1.1（Log 3D JSON 在庫・出荷管理ダッシュボード・IndexedDB大容量保存対応） / 地図: 地理院タイル・OpenStreetMap</div>
+<div class="license-note">丸太材積 v1.1.1（Log 3D JSON 在庫・出荷管理ダッシュボード・IndexedDB大容量保存対応） / 地図: 地理院タイル・OpenStreetMap</div>
 </div><!-- /.app-shell -->
 
 <!-- 設定モーダル（追加樹種） -->
@@ -1629,18 +1629,33 @@
         render3DViewer();
     }
 
+    const V3D_SEGS = 16;
+    const V3D_COS = Array.from({ length: V3D_SEGS }, (_, k) => Math.cos((k / V3D_SEGS) * Math.PI * 2));
+    const V3D_SIN = Array.from({ length: V3D_SEGS }, (_, k) => Math.sin((k / V3D_SEGS) * Math.PI * 2));
+    const V3D_SIDE_LIGHT = Array.from({ length: V3D_SEGS }, (_, k) => {
+        const thMid = ((k + 0.5) / V3D_SEGS) * Math.PI * 2;
+        const hi = Math.pow(Math.max(0, Math.sin(thMid - 0.35)), 3) * 0.14;
+        return 0.76 + Math.sin(thMid) * 0.34 - Math.cos(thMid) * 0.14 + hi;
+    });
+
     function calcCapBounds(pts) {
-        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, sx = 0, sy = 0, sd = 0;
-        for (let i = 0; i < pts.length; i++) {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, sx = 0, sy = 0, sd = 0, area2 = 0;
+        const n = pts.length || 1;
+        for (let i = 0; i < n; i++) {
             const p = pts[i];
+            const q = pts[(i + 1) % n];
             if (p.sx < minX) minX = p.sx;
             if (p.sx > maxX) maxX = p.sx;
             if (p.sy < minY) minY = p.sy;
             if (p.sy > maxY) maxY = p.sy;
             sx += p.sx; sy += p.sy; sd += p.depth;
+            area2 += p.sx * q.sy - q.sx * p.sy;
         }
-        const n = pts.length || 1;
-        return { cx: sx / n, cy: sy / n, depth: sd / n, minDim: Math.min(maxX - minX, maxY - minY) };
+        return {
+            cx: sx / n, cy: sy / n, depth: sd / n,
+            minDim: Math.min(maxX - minX, maxY - minY),
+            area: area2 * 0.5
+        };
     }
 
     function render3DViewer() {
@@ -1665,6 +1680,7 @@
         const L = d3.spec.length_m || 4.0;
         const cx0 = W / 2, cy0 = H / 2, cz0 = L / 2;
         const span = Math.max(W, L, H * 1.4, 2.0);
+        // ズーム時は焦点距離（表示スケール）を上げて近距離クリッピング破綻を防止
         const camDist = span * 1.85;
         const focal = Math.min(cssW, cssH) * 1.15 * v3dZoom;
         const originX = cssW * 0.5 + v3dPanX;
@@ -1698,7 +1714,6 @@
         }
         ctx3d.stroke();
 
-        const segs = d3.logs.length > 350 ? 6 : 8;
         const qPal = QUALITY_COLORS[d3.spec.quality] || QUALITY_COLORS['不明'];
         const [br, bg, bb] = qPal.rgb;
         const faces = [];
@@ -1710,9 +1725,8 @@
             const frontPts = [], backPts = [];
             let logMinX = Infinity, logMaxX = -Infinity, logMinY = Infinity, logMaxY = -Infinity;
 
-            for (let k = 0; k < segs; k++) {
-                const th = (k / segs) * Math.PI * 2;
-                const ex = l.rx_m * Math.cos(th), ey = l.ry_m * Math.sin(th);
+            for (let k = 0; k < V3D_SEGS; k++) {
+                const ex = l.rx_m * V3D_COS[k], ey = l.ry_m * V3D_SIN[k];
                 const wx = l.x_m + ex * cosR - ey * sinR;
                 const wy = Math.max(0, l.y_m + ex * sinR + ey * cosR);
                 const fp = project(wx, wy, 0);
@@ -1725,42 +1739,53 @@
                 if (fp.sy > logMaxY) logMaxY = fp.sy; if (bp.sy > logMaxY) logMaxY = bp.sy;
             }
 
+            // 画面外の丸太は描画スキップして拡大・移動時の動作を高速化
             if (logMaxX < -30 || logMinX > cssW + 30 || logMaxY < -30 || logMinY > cssH + 30) continue;
 
-            for (let k = 0; k < segs; k++) {
-                const kn = (k + 1) % segs, thMid = ((k + 0.5) / segs) * Math.PI * 2;
-                const light = Math.max(0.46, Math.min(1.22, (0.80 + Math.sin(thMid) * 0.36 - Math.cos(thMid) * 0.12) * barkTone));
+            for (let k = 0; k < V3D_SEGS; k++) {
+                const kn = (k + 1) % V3D_SEGS;
                 const p0 = frontPts[k], p1 = frontPts[kn], p2 = backPts[kn], p3 = backPts[k];
+                // 背面カリング：カメラから見えない裏側の側面を除外
+                if ((p2.sx - p0.sx) * (p3.sy - p1.sy) - (p2.sy - p0.sy) * (p3.sx - p1.sx) <= 0) continue;
+
+                const light = Math.max(0.42, Math.min(1.24, V3D_SIDE_LIGHT[k] * barkTone));
+                const fillCol = `rgb(${Math.min(255, Math.round(br * light))},${Math.min(255, Math.round(bg * light))},${Math.min(255, Math.round(bb * light))})`;
                 faces.push({
                     depth: (p0.depth + p1.depth + p2.depth + p3.depth) * 0.25,
                     pts: [p0, p1, p2, p3],
-                    fill: `rgb(${Math.min(255, Math.round(br * light))},${Math.min(255, Math.round(bg * light))},${Math.min(255, Math.round(bb * light))})`,
-                    stroke: 'rgba(38, 22, 12, 0.34)'
+                    fill: fillCol,
+                    stroke: fillCol, // 塗りと同色の細線でシーム隙間を防ぎつつ滑らかな曲面表現
+                    lineW: 0.7
                 });
             }
 
             const fInfo = calcCapBounds(frontPts);
             const bInfo = calcCapBounds(backPts);
-            const frontCloser = (fInfo.depth <= bInfo.depth);
+            const frontVis = (fInfo.area < 0);
+            const backVis = (bInfo.area > 0);
             const diaText = (l.diameter_cm !== undefined && l.diameter_cm !== null) ? String(l.diameter_cm) : '';
 
-            let frontLabel = null, backLabel = null;
-            if (diaText) {
-                if (frontCloser && fInfo.minDim >= 12 && fInfo.cx > -20 && fInfo.cx < cssW + 20 && fInfo.cy > -20 && fInfo.cy < cssH + 20) {
+            // 木口もカメラから見える表側のみ描画（拡大して12px以上になったら末口径を表示）
+            if (frontVis) {
+                let frontLabel = null;
+                if (diaText && fInfo.minDim >= 12 && fInfo.cx > -20 && fInfo.cx < cssW + 20 && fInfo.cy > -20 && fInfo.cy < cssH + 20) {
                     frontLabel = { text: diaText, cx: fInfo.cx, cy: fInfo.cy, minDim: fInfo.minDim, fontPx: Math.max(8, Math.min(22, Math.round(fInfo.minDim * 0.48))) };
                     diaLabelCount++;
-                } else if (!frontCloser && bInfo.minDim >= 12 && bInfo.cx > -20 && bInfo.cx < cssW + 20 && bInfo.cy > -20 && bInfo.cy < cssH + 20) {
+                }
+                faces.push({ depth: fInfo.depth - 0.01, pts: frontPts, fill: '#ebd09e', stroke: '#5d4037', lineW: 1.0, label: frontLabel });
+            }
+            if (backVis) {
+                let backLabel = null;
+                if (diaText && bInfo.minDim >= 12 && bInfo.cx > -20 && bInfo.cx < cssW + 20 && bInfo.cy > -20 && bInfo.cy < cssH + 20) {
                     backLabel = { text: diaText, cx: bInfo.cx, cy: bInfo.cy, minDim: bInfo.minDim, fontPx: Math.max(8, Math.min(22, Math.round(bInfo.minDim * 0.48))) };
                     diaLabelCount++;
                 }
+                faces.push({ depth: bInfo.depth - 0.01, pts: backPts, fill: '#d6b47e', stroke: '#5d4037', lineW: 1.0, label: backLabel });
             }
-
-            faces.push({ depth: fInfo.depth - 0.01, pts: frontPts, fill: '#ebd09e', stroke: '#5d4037', label: frontLabel });
-            faces.push({ depth: bInfo.depth - 0.01, pts: backPts, fill: '#d6b47e', stroke: '#5d4037', label: backLabel });
         }
 
         faces.sort((a, b) => b.depth - a.depth);
-        ctx3d.lineWidth = 0.75;
+        ctx3d.lineJoin = 'round';
         ctx3d.textAlign = 'center';
         ctx3d.textBaseline = 'middle';
 
@@ -1768,7 +1793,10 @@
             const f = faces[i], pts = f.pts;
             ctx3d.beginPath(); ctx3d.moveTo(pts[0].sx, pts[0].sy);
             for (let k = 1; k < pts.length; k++) ctx3d.lineTo(pts[k].sx, pts[k].sy);
-            ctx3d.closePath(); ctx3d.fillStyle = f.fill; ctx3d.fill(); ctx3d.strokeStyle = f.stroke; ctx3d.stroke();
+            ctx3d.closePath();
+            ctx3d.fillStyle = f.fill; ctx3d.fill();
+            ctx3d.lineWidth = f.lineW || 0.75;
+            ctx3d.strokeStyle = f.stroke; ctx3d.stroke();
 
             if (f.label) {
                 ctx3d.font = `bold ${f.label.fontPx}px Arial`;
@@ -1777,7 +1805,6 @@
                 ctx3d.strokeText(f.label.text, f.label.cx, f.label.cy + 0.5);
                 ctx3d.fillStyle = '#26140c';
                 ctx3d.fillText(f.label.text, f.label.cx, f.label.cy + 0.5);
-                ctx3d.lineWidth = 0.75;
             }
         }
 
