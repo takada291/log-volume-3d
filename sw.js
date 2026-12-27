@@ -1,5 +1,5 @@
 // 丸太材積 v1.1（事務所PC・Log 3D JSON管理特化版）専用 Service Worker（超軽量＋OSM林道キャッシュ対応）
-const CACHE_NAME = 'log-volume-3d-v1.1.1-office';
+const CACHE_NAME = 'log-volume-3d-v1.1.1';
 const RINDO_CACHE_NAME = 'log-volume-3d-rindo-cache';
 
 const PRECACHE_URLS = [
